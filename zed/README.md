@@ -57,7 +57,7 @@ cp guttenbergovitz-theme/zed/guttenbergovitz.json ~/.config/zed/themes/
 1. Open Zed
 2. Open Settings (`Cmd + ,` on macOS)
 3. Navigate to "Themes"
-4. Select "Guttenbergovitz" from the list
+4. Select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal" from the list
 
 ## Color Palette
 

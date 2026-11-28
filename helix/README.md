@@ -35,6 +35,18 @@ mkdir -p ~/.config/helix/themes
 curl -o ~/.config/helix/themes/guttenbergovitz.toml https://raw.githubusercontent.com/guttenbergovitz/guttenbergovitz-theme/main/helix/guttenbergovitz.toml
 ```
 
+### Variants
+
+Three variants are available:
+
+| File | Theme name |
+|------|------------|
+| `guttenbergovitz.toml` | `guttenbergovitz` (Dark, default) |
+| `guttenbergovitz-light.toml` | `guttenbergovitz-light` (Light) |
+| `guttenbergovitz-royal.toml` | `guttenbergovitz-royal` (Royal, purple) |
+
+Download or copy the matching file into `~/.config/helix/themes/` and set its theme name in `config.toml`.
+
 ### Manual Installation (Alternative)
 
 1. Clone this repository:

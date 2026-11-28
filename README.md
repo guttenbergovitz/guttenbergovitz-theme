@@ -2,7 +2,7 @@
 
 > *"It's not the notes you play, it's the notes you don't play."* — Miles Davis
 
-A warm, low-contrast color theme inspired by vintage book printing, aged paper, and late-night jazz aesthetics. Designed to cut harsh blue light and visual noise without sacrificing clarity — available in **Dark** and **Light** variants across 20 editors, terminals, multiplexers, browsers, and AI coding tools.
+A warm, low-contrast color theme inspired by vintage book printing, aged paper, and late-night jazz aesthetics. Designed to cut harsh blue light and visual noise without sacrificing clarity — available in **Dark**, **Light**, and purple-toned **Royal** variants across 20 editors, terminals, multiplexers, browsers, and AI coding tools.
 
 ---
 
@@ -68,20 +68,34 @@ python3 scripts/install_theme.py herdr light
 | ![#956d7e](https://placehold.co/16x16/956d7e/956d7e.png) | `#956d7e` | Booleans, attributes, decorators |
 | ![#6b958f](https://placehold.co/16x16/6b958f/6b958f.png) | `#6b958f` | Macros, regex |
 
+### Royal
+
+| Swatch | Hex | Role |
+|--------|-----|------|
+| ![#32243f](https://placehold.co/16x16/32243f/32243f.png) | `#32243f` | Background |
+| ![#e2d2bc](https://placehold.co/16x16/e2d2bc/e2d2bc.png) | `#e2d2bc` | Foreground, variables, punctuation |
+| ![#6f6178](https://placehold.co/16x16/6f6178/6f6178.png) | `#6f6178` | Comments, docstrings *(italic)* |
+| ![#c47f8a](https://placehold.co/16x16/c47f8a/c47f8a.png) | `#c47f8a` | Keywords, operators, tags |
+| ![#9cb583](https://placehold.co/16x16/9cb583/9cb583.png) | `#9cb583` | Strings |
+| ![#dcbe8c](https://placehold.co/16x16/dcbe8c/dcbe8c.png) | `#dcbe8c` | Types, classes, constants, numbers |
+| ![#d29a72](https://placehold.co/16x16/d29a72/d29a72.png) | `#d29a72` | Functions, methods |
+| ![#c79bcd](https://placehold.co/16x16/c79bcd/c79bcd.png) | `#c79bcd` | Booleans, attributes, decorators |
+| ![#93b8b0](https://placehold.co/16x16/93b8b0/93b8b0.png) | `#93b8b0` | Macros, regex |
+
 ## Language & Semantic Support
 
 First-class TextMate, Tree-sitter, and LSP semantic token rules for **Rust, Go, Python, Ruby, PHP, Java, C#, TypeScript/TSX, Lua, Shell, YAML, JSON, TOML, CSS, and Regex**.
 
-- **Warm ANSI remap** *(dark variant only)*: blue → orange, magenta → red, cyan → green so terminal output stays warm and cohesive. Light keeps standard ANSI mappings.
+- **Warm ANSI remap** *(dark and royal variants)*: blue → orange, magenta → red, cyan → green so terminal output stays warm and cohesive. Light keeps standard ANSI mappings.
 - **Italics**: Comments and docstrings use italics across editors. In Neovim, set `vim.g.guttenbergovitz_italics = true` before `:colorscheme guttenbergovitz`.
 
 ## Development & Validation
 
 ```bash
-make validate        # Verify color consistency across all 17 theme families
+make validate        # Verify color consistency across all theme families
 make check.palette   # Ensure all theme files only use palette.json colors
 make gen.iterm       # Regenerate terminal, Zed, VS Code, and Firefox themes from palette.json
-make package.firefox # Build Firefox .xpi packages (dark & light)
+make package.firefox # Build Firefox .xpi packages (dark, light & royal)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding ports or modifying colors.

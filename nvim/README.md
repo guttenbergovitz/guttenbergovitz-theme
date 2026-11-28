@@ -76,11 +76,14 @@ vim.cmd.colorscheme('guttenbergovitz')
 
 -- Light theme
 vim.cmd.colorscheme('guttenbergovitz-light')
+
+-- Royal theme
+vim.cmd.colorscheme('guttenbergovitz-royal')
 ```
 
 ## Theme Variants
 
-The Guttenbergovitz theme is available in both **dark** and **light** variants:
+The Guttenbergovitz theme is available in **dark**, **light**, and **royal** variants:
 
 ### Dark Theme (Default)
 ```lua
@@ -94,6 +97,12 @@ require("guttenbergovitz").setup()
 vim.cmd.colorscheme("guttenbergovitz-light")
 ```
 
+### Royal Theme
+```lua
+require("guttenbergovitz").setup()
+vim.cmd.colorscheme("guttenbergovitz-royal")
+```
+
 ### Switching Themes Programmatically
 
 You can also switch themes programmatically:
@@ -104,10 +113,13 @@ local guttenbergovitz = require("guttenbergovitz")
 -- Switch to light theme
 guttenbergovitz.set_variant("light")
 
+-- Switch to royal theme
+guttenbergovitz.set_variant("royal")
+
 -- Switch to dark theme
 guttenbergovitz.set_variant("dark")
 
--- Toggle between themes
+-- Toggle between light and dark themes
 guttenbergovitz.toggle()
 ```
 
@@ -127,21 +139,21 @@ require("guttenbergovitz").setup()
 
 #### Available Options
 
-- **`vim.g.guttenbergovitz_variant`**: `"dark"` (default) or `"light"`
+- **`vim.g.guttenbergovitz_variant`**: `"dark"` (default), `"light"`, or `"royal"`
 - **`vim.g.guttenbergovitz_italics`**: `false` (default) or `true`
   - When `true`, enables italics for comments, documentation comments, and text emphasis
   - Disabled by default for maximum terminal/font compatibility
 
 ## Features
 
-- **Dual variants**: Dark and light themes with the same vintage aesthetic
+- **Dual variants**: Dark and light themes with the same vintage aesthetic, plus a purple-toned Royal variant
 - Warm, ergonomic color palette designed for comfort
 - Optimized for readability and reduced eye strain
 - Minimal yet meaningful syntax highlighting
 - True color support
 - Inspired by traditional printing and jazz aesthetics
 - Programmatic theme switching with simple API
-- Consistent color harmony across both variants
+- Consistent color harmony across all variants
 - **Configurable italics**: Optional global enable for terminals/fonts that support italics well
 
 ## Design Notes

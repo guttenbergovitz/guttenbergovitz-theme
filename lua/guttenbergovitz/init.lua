@@ -3,8 +3,10 @@ local M = {}
 -- Function to get color palette based on variant
 local function get_colors(variant)
     variant = variant or vim.g.guttenbergovitz_variant or "dark"
-    
-    return variant == "light" and {
+
+    if variant == "light" then
+        -- >>> variant: light
+        return {
     -- Base colors (light theme)
     bg = "#f5f3f0",
     bg_dark = "#eae8e5",
@@ -12,7 +14,7 @@ local function get_colors(variant)
     fg = "#5a4a3a",
     fg_dark = "#7a6a5a",
     fg_light = "#3a2a1a",
-    
+
     -- Core colors (adjusted for light theme)
     red = "#8b4c4a",
     green = "#6b8860",
@@ -21,32 +23,32 @@ local function get_colors(variant)
     orange = "#b8784c",
     purple = "#956d7e",
     cyan = "#6b958f",
-    
+
     -- UI colors
     selection = "#e8e6e3",
     comment = "#a19f9e",
     cursor = "#5a4a3a",
     border = "#d8d6d3",
     type_hint = "#a4a2a0",
-    
+
     -- Status colors
     error = "#cc6666",
     warn = "#de935f",
     info = "#5e7ea5",
     hint = "#6b958f",
     ok = "#6b8860",
-    
+
     -- Diff colors
     diff_add = "#e8f0e8",
     diff_delete = "#f0e8e8",
     diff_change = "#f0f0e8",
     diff_text = "#e8e8d8",
-    
+
     -- Git colors
     git_add = "#6b8860",
     git_change = "#9c7d3e",
     git_delete = "#8b4c4a",
-    
+
     -- Terminal colors (16 ANSI colors)
     terminal = {
         black = "#3a2a1a",
@@ -66,7 +68,78 @@ local function get_colors(variant)
         bright_cyan = "#8abeb7",
         bright_white = "#f5f3f0",
     },
-} or {
+        }
+        -- <<< variant: light
+    elseif variant == "royal" then
+        -- >>> variant: royal
+        return {
+    -- Base colors (dark theme)
+    bg = "#32243f",
+    bg_dark = "#281c34",
+    bg_light = "#3b2b4a",
+    fg = "#e2d2bc",
+    fg_dark = "#b4a2ad",
+    fg_light = "#f0e0c8",
+
+    -- Core colors
+    red = "#c47f8a",
+    green = "#9cb583",
+    yellow = "#dcbe8c",
+    blue = "#9aa2d0",
+    orange = "#d29a72",
+    purple = "#c79bcd",
+    cyan = "#93b8b0",
+
+    -- UI colors
+    selection = "#473656",
+    comment = "#6f6178",
+    cursor = "#e2d2bc",
+    border = "#473656",
+    type_hint = "#4a3d56",
+
+    -- Status colors
+    error = "#d87b87",
+    warn = "#e3a874",
+    info = "#8fa8d8",
+    hint = "#9cc8c0",
+    ok = "#b9c98b",
+
+    -- Diff colors
+    diff_add = "#2f3d37",
+    diff_delete = "#482c3c",
+    diff_change = "#443a2e",
+    diff_text = "#54462f",
+
+    -- Git colors
+    git_add = "#9cb583",
+    git_change = "#dcbe8c",
+    git_delete = "#c47f8a",
+
+    -- Terminal colors (16 ANSI colors)
+    terminal = {
+        black = "#281c34",
+        red = "#c47f8a",
+        green = "#9cb583",
+        yellow = "#dcbe8c",
+        blue = "#9aa2d0",
+        magenta = "#c79bcd",
+        cyan = "#93b8b0",
+        white = "#e2d2bc",
+        bright_black = "#b4a2ad",
+        bright_red = "#c47f8a",
+        bright_green = "#9cb583",
+        bright_yellow = "#dcbe8c",
+        bright_blue = "#9aa2d0",
+        bright_magenta = "#c79bcd",
+        bright_cyan = "#93b8b0",
+        bright_white = "#f0e0c8",
+    },
+        }
+        -- <<< variant: royal
+    end
+
+    -- >>> variant: dark
+    return {
     -- Base colors (dark theme)
     bg = "#232326",
     bg_dark = "#1d1d20",
@@ -74,7 +147,7 @@ local function get_colors(variant)
     fg = "#d4be98",
     fg_dark = "#a69a88",
     fg_light = "#e0d2a6",
-    
+
     -- Core colors
     red = "#a96b69",
     green = "#89a87d",
@@ -83,32 +156,32 @@ local function get_colors(variant)
     orange = "#d79969",
     purple = "#b194a3",
     cyan = "#89b4ac",
-    
+
     -- UI colors
     selection = "#3a3a3d",
     comment = "#5e5e62",
     cursor = "#d4be98",
     border = "#3a3a3d",
     type_hint = "#44444b",
-    
+
     -- Status colors
     error = "#cc6666",
     warn = "#de935f",
     info = "#81a2be",
     hint = "#9cc5c0",
     ok = "#b5bd68",
-    
+
     -- Diff colors
     diff_add = "#2d3c2d",
     diff_delete = "#3c2d2d",
     diff_change = "#3c3c2d",
     diff_text = "#4c4c2d",
-    
+
     -- Git colors
     git_add = "#89a87d",
     git_change = "#d6b986",
     git_delete = "#a96b69",
-    
+
     -- Terminal colors (16 ANSI colors)
     terminal = {
         black = "#1d1d20",
@@ -128,14 +201,15 @@ local function get_colors(variant)
         bright_cyan = "#89b4ac",
         bright_white = "#e0d2a6",
     },
-}
+    }
+    -- <<< variant: dark
 end
 
 -- Function to get highlight groups based on colors
 local function get_groups(colors)
     -- Check if italics should be enabled (default is false)
     local use_italics = vim.g.guttenbergovitz_italics == true
-    
+
     return {
     -- Editor
     Normal = { fg = colors.fg, bg = colors.bg },
@@ -157,7 +231,7 @@ local function get_groups(colors)
     Keyword = { fg = colors.red },
     Type = { fg = colors.yellow },
     Special = { fg = colors.orange },
-    
+
     -- Extra comment groups for fallback
     CommentLine = { fg = colors.comment, italic = use_italics },
     CommentBlock = { fg = colors.comment, italic = use_italics },
@@ -221,7 +295,7 @@ local function get_groups(colors)
     ["@comment.warning"] = { fg = colors.warn, italic = use_italics },
     ["@comment.todo"] = { fg = colors.info, italic = use_italics },
     ["@comment.note"] = { fg = colors.hint, italic = use_italics },
-    
+
     -- Additional comment groups for better coverage
     ["@comment.line"] = { fg = colors.comment, italic = use_italics },
     ["@comment.block"] = { fg = colors.comment, italic = use_italics },
@@ -342,28 +416,28 @@ local function get_groups(colors)
     DiagnosticInfo = { fg = colors.info },
     DiagnosticHint = { fg = colors.hint },
     DiagnosticOk = { fg = colors.ok },
-    
+
     -- LSP Diagnostic Virtual Text
     DiagnosticVirtualTextError = { fg = colors.error, bg = colors.bg },
     DiagnosticVirtualTextWarn = { fg = colors.warn, bg = colors.bg },
     DiagnosticVirtualTextInfo = { fg = colors.info, bg = colors.bg },
     DiagnosticVirtualTextHint = { fg = colors.hint, bg = colors.bg },
     DiagnosticVirtualTextOk = { fg = colors.ok, bg = colors.bg },
-    
+
     -- LSP Diagnostic Underline
     DiagnosticUnderlineError = { sp = colors.error, undercurl = true },
     DiagnosticUnderlineWarn = { sp = colors.warn, undercurl = true },
     DiagnosticUnderlineInfo = { sp = colors.info, undercurl = true },
     DiagnosticUnderlineHint = { sp = colors.hint, undercurl = true },
     DiagnosticUnderlineOk = { sp = colors.ok, undercurl = true },
-    
+
     -- LSP Diagnostic Floating Window
     DiagnosticFloatingError = { fg = colors.error, bg = colors.bg_dark },
     DiagnosticFloatingWarn = { fg = colors.warn, bg = colors.bg_dark },
     DiagnosticFloatingInfo = { fg = colors.info, bg = colors.bg_dark },
     DiagnosticFloatingHint = { fg = colors.hint, bg = colors.bg_dark },
     DiagnosticFloatingOk = { fg = colors.ok, bg = colors.bg_dark },
-    
+
     -- LSP Diagnostic Signs
     DiagnosticSignError = { fg = colors.error, bg = colors.bg },
     DiagnosticSignWarn = { fg = colors.warn, bg = colors.bg },
@@ -406,7 +480,7 @@ local function get_groups(colors)
     ["@punctuation.bracket.typescript"] = { fg = colors.fg },
     ["@punctuation.delimiter.typescript"] = { fg = colors.fg },
     ["@operator.typescript"] = { fg = colors.red },
-    
+
     -- JavaScript/TypeScript specific tokens
     ["@variable.builtin.javascript"] = { fg = colors.purple },
     ["@variable.builtin.typescript"] = { fg = colors.purple },
@@ -414,7 +488,7 @@ local function get_groups(colors)
     ["@function.call.typescript"] = { fg = colors.orange },
     ["@method.call.typescript"] = { fg = colors.orange },
     ["@constructor.typescript"] = { fg = colors.yellow },
-    
+
     -- Python specific highlighting
     ["@function.call.python"] = { fg = colors.orange },
     ["@method.call.python"] = { fg = colors.orange },
@@ -541,7 +615,7 @@ local function get_groups(colors)
     ["@comment.documentation.typescript"] = { fg = colors.comment, italic = use_italics },
     ["@comment.documentation.tsx"] = { fg = colors.comment, italic = use_italics },
     ["@comment.documentation.jsx"] = { fg = colors.comment, italic = use_italics },
-    
+
     -- Standard Vim syntax groups for JavaScript/TypeScript
     javascriptComment = { fg = colors.comment, italic = use_italics },
     javascriptLineComment = { fg = colors.comment, italic = use_italics },
@@ -551,7 +625,7 @@ local function get_groups(colors)
     typescriptreactLineComment = { fg = colors.comment, italic = use_italics },
     javascriptreactComment = { fg = colors.comment, italic = use_italics },
     javascriptreactLineComment = { fg = colors.comment, italic = use_italics },
-    
+
     -- Additional TypeScript/JavaScript groups
     ["@keyword.import"] = { fg = colors.red },
     ["@keyword.export"] = { fg = colors.red },
@@ -571,10 +645,10 @@ local function get_groups(colors)
     LspReferenceText = { bg = colors.selection },
     LspReferenceRead = { bg = colors.selection },
     LspReferenceWrite = { bg = colors.selection },
-    
+
     -- LSP Signature Help
     LspSignatureActiveParameter = { bg = colors.selection, bold = true },
-    
+
     -- LSP Inlay Hints (type hints)
     LspInlayHint = { fg = colors.type_hint, bg = colors.bg },
 
@@ -583,7 +657,7 @@ local function get_groups(colors)
     NormalFloat = { fg = colors.fg, bg = colors.bg_dark },
     FloatBorder = { fg = colors.border, bg = colors.bg_dark },
     FloatTitle = { fg = colors.orange, bg = colors.bg_dark, bold = true },
-    
+
     -- Popups
     Pmenu = { fg = colors.fg, bg = colors.bg_dark },
     PmenuSel = { fg = colors.fg, bg = colors.selection },
@@ -593,73 +667,73 @@ local function get_groups(colors)
     PmenuKindSel = { fg = colors.yellow, bg = colors.selection },
     PmenuExtra = { fg = colors.fg_dark, bg = colors.bg_dark },
     PmenuExtraSel = { fg = colors.fg_dark, bg = colors.selection },
-    
+
     -- Wild menu
     WildMenu = { fg = colors.fg, bg = colors.selection },
-    
+
     -- Cursor
     Cursor = { fg = colors.bg, bg = colors.cursor },
     CursorIM = { fg = colors.bg, bg = colors.cursor },
-    
+
     -- Folding
     Folded = { fg = colors.fg_dark, bg = colors.bg_light },
     FoldColumn = { fg = colors.fg_dark, bg = colors.bg },
-    
+
     -- Spell checking
     SpellBad = { sp = colors.error, undercurl = true },
     SpellCap = { sp = colors.warn, undercurl = true },
     SpellLocal = { sp = colors.info, undercurl = true },
     SpellRare = { sp = colors.hint, undercurl = true },
-    
+
     -- Diff
     DiffAdd = { fg = colors.git_add, bg = colors.diff_add },
     DiffChange = { fg = colors.blue, bg = colors.diff_change },
     DiffDelete = { fg = colors.git_delete, bg = colors.diff_delete },
     DiffText = { fg = colors.blue, bg = colors.diff_text },
-    
+
     -- Messages
     MsgArea = { fg = colors.fg, bg = colors.bg },
     MsgSeparator = { fg = colors.border, bg = colors.bg },
-    
+
     -- Question
     Question = { fg = colors.green },
-    
+
     -- QuickFix
     QuickFixLine = { bg = colors.selection },
-    
+
     -- Error messages
     ErrorMsg = { fg = colors.error },
     WarningMsg = { fg = colors.warn },
-    
+
     -- More prompt
     MoreMsg = { fg = colors.green },
-    
+
     -- Mode messages
     ModeMsg = { fg = colors.fg },
-    
+
     -- Directory
     Directory = { fg = colors.yellow },
-    
+
     -- Title
     Title = { fg = colors.orange, bold = true },
-    
+
     -- Substitute
     Substitute = { fg = colors.bg, bg = colors.orange },
-    
+
     -- Whitespace
     Whitespace = { fg = colors.bg_light },
     NonText = { fg = colors.bg_light },
     SpecialKey = { fg = colors.bg_light },
-    
+
     -- Concealed
     Conceal = { fg = colors.fg_dark },
-    
+
     -- Color column
     ColorColumn = { bg = colors.bg_light },
-    
+
     -- Sign column
     SignColumn = { fg = colors.fg_dark, bg = colors.bg },
-    
+
     -- Matching
     MatchParen = { fg = colors.orange, bold = true },
 
@@ -811,7 +885,8 @@ function M.setup()
         vim.cmd('syntax reset')
     end
     vim.o.termguicolors = true
-    vim.g.colors_name = M.variant == "light" and 'guttenbergovitz-light' or 'guttenbergovitz'
+    vim.g.colors_name = M.variant == "dark" and "guttenbergovitz"
+        or "guttenbergovitz-" .. M.variant
 
     -- Apply highlight groups with error handling
     local function safe_set_hl(group, settings)
@@ -827,7 +902,7 @@ function M.setup()
     for group, settings in pairs(M.groups) do
         safe_set_hl(group, settings)
     end
-    
+
     -- Set terminal colors with version check
     if nvim_version.major > 0 or nvim_version.minor >= 7 then
         vim.g.terminal_color_0 = M.colors.terminal.black
@@ -862,11 +937,11 @@ end
 
 -- Function to set specific variant
 function M.set_variant(variant)
-    if variant == "light" or variant == "dark" then
+    if variant == "light" or variant == "dark" or variant == "royal" then
         vim.g.guttenbergovitz_variant = variant
         M.setup()
     else
-        vim.notify("guttenbergovitz.nvim: Invalid variant. Use 'light' or 'dark'", vim.log.levels.ERROR)
+        vim.notify("guttenbergovitz.nvim: Invalid variant. Use 'light', 'dark' or 'royal'", vim.log.levels.ERROR)
     end
 end
 

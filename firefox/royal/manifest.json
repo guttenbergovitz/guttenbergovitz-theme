@@ -1,0 +1,57 @@
+{
+  "manifest_version": 2,
+  "name": "Guttenbergovitz Royal",
+  "version": "2.0.0",
+  "description": "A minimalist, ergonomic theme inspired by vintage printing and jazz aesthetics",
+  "author": "Guttenbergovitz",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "guttenbergovitz-royal@guttenbergovitz.dev"
+    }
+  },
+  "theme": {
+    "properties": {
+      "color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#281c34",
+      "frame_inactive": "#281c34",
+      "tab_background_text": "#b4a2ad",
+      "tab_text": "#f0e0c8",
+      "tab_selected": "#32243f",
+      "tab_line": "#d29a72",
+      "tab_loading": "#d29a72",
+      "toolbar": "#32243f",
+      "toolbar_text": "#e2d2bc",
+      "toolbar_field": "#281c34",
+      "toolbar_field_text": "#e2d2bc",
+      "toolbar_field_border": "#473656",
+      "toolbar_field_focus": "#3b2b4a",
+      "toolbar_field_text_focus": "#f0e0c8",
+      "toolbar_field_border_focus": "#d29a72",
+      "toolbar_field_highlight": "#473656",
+      "toolbar_field_highlight_text": "#f0e0c8",
+      "toolbar_top_separator": "#473656",
+      "toolbar_bottom_separator": "#473656",
+      "toolbar_vertical_separator": "#473656",
+      "bookmark_text": "#e2d2bc",
+      "icons": "#b4a2ad",
+      "icons_attention": "#d29a72",
+      "button_background_hover": "#473656",
+      "button_background_active": "#473656",
+      "popup": "#3b2b4a",
+      "popup_text": "#e2d2bc",
+      "popup_border": "#473656",
+      "popup_highlight": "#473656",
+      "popup_highlight_text": "#f0e0c8",
+      "sidebar": "#281c34",
+      "sidebar_text": "#e2d2bc",
+      "sidebar_border": "#473656",
+      "sidebar_highlight": "#473656",
+      "sidebar_highlight_text": "#f0e0c8",
+      "ntp_background": "#32243f",
+      "ntp_text": "#e2d2bc",
+      "ntp_card_background": "#3b2b4a"
+    }
+  }
+}

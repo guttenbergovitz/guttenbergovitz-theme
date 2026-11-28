@@ -5,6 +5,7 @@ Generates terminal themes (Kitty, Ghostty, Warp, Zellij, iTerm) and renders
 editor templates (VS Code, Cursor, Kiro, Zed) for both dark and light variants.
 """
 
+import copy
 import json
 import re
 from pathlib import Path
@@ -12,6 +13,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 PALETTE_FILE = ROOT / "palette.json"
 TEMPLATES_DIR = ROOT / "templates"
+
+VARIANTS = ("dark", "light", "royal")
+
+
+def variant_suffix(variant: str) -> str:
+    """Return the filename suffix for a palette variant."""
+    return "" if variant == "dark" else f"-{variant}"
+
+
+def variant_name(variant: str) -> str:
+    """Return the human-readable theme name for a palette variant."""
+    return {
+        "dark": "Guttenbergovitz",
+        "light": "Guttenbergovitz Light",
+        "royal": "Guttenbergovitz Royal",
+    }[variant]
+
+
+def is_light(variant: str) -> bool:
+    """Royal is a dark-like variant; only light uses light UI semantics."""
+    return variant == "light"
+
 
 # plist templates for iTerm colors generation
 ITERM_HEADER = """<?xml version="1.0" encoding="UTF-8"?>
@@ -25,13 +48,15 @@ ITERM_FOOTER = """
 </plist>
 """
 
+
 def hex_to_rgb_f(c: str):
     """Convert hex string (e.g. #ff0000) to float RGB tuple."""
-    c = c.lstrip('#')
+    c = c.lstrip("#")
     r = int(c[0:2], 16) / 255.0
     g = int(c[2:4], 16) / 255.0
     b = int(c[4:6], 16) / 255.0
     return r, g, b
+
 
 def iterm_color_block(key: str, hex_color: str) -> str:
     """Generate a single color entry for iTerm plist format."""
@@ -51,68 +76,69 @@ def iterm_color_block(key: str, hex_color: str) -> str:
 \t</dict>
 """
 
+
 def generate_kitty(palette: dict, variant: str) -> str:
     """Generate theme contents for Kitty terminal configuration."""
-    base = palette[variant]['base']
-    ansi = palette[variant]['terminal']['ansi']
-    ansi_bright = palette[variant]['terminal']['ansi_bright']
-    ui = palette[variant]['ui']
-    accents = palette[variant]['accents']
-    
-    inactive_tab_bg = ansi['black'] if variant == 'dark' else base['bg_dark']
-    inactive_tab_fg = base['fg'] if variant == 'light' else base['fg_dim']
-    active_tab_bg = base['fg']
-    active_tab_fg = base['bg']
-    
+    base = palette[variant]["base"]
+    ansi = palette[variant]["terminal"]["ansi"]
+    ansi_bright = palette[variant]["terminal"]["ansi_bright"]
+    ui = palette[variant]["ui"]
+    accents = palette[variant]["accents"]
+
+    inactive_tab_bg = base["bg_dark"] if is_light(variant) else ansi["black"]
+    inactive_tab_fg = base["fg"] if is_light(variant) else base["fg_dim"]
+    active_tab_bg = base["fg"]
+    active_tab_fg = base["bg"]
+
     return f"""# Guttenbergovitz theme for Kitty terminal ({variant} variant)
 # Inspired by vintage printing and jazz aesthetics
 
 # Base colors
-foreground {base['fg']}
-background {base['bg']}
-selection_foreground {base['bg']}
-selection_background {ui['selection']}
-cursor {ui['cursor']}
-cursor_text_color {base['bg']}
+foreground {base["fg"]}
+background {base["bg"]}
+selection_foreground {base["bg"]}
+selection_background {ui["selection"]}
+cursor {ui["cursor"]}
+cursor_text_color {base["bg"]}
 
 # Black
-color0 {ansi['black']}
-color8 {ansi_bright['black']}
+color0 {ansi["black"]}
+color8 {ansi_bright["black"]}
 
 # Red
-color1 {ansi['red']}
-color9 {ansi_bright['red']}
+color1 {ansi["red"]}
+color9 {ansi_bright["red"]}
 
 # Green
-color2  {ansi['green']}
-color10 {ansi_bright['green']}
+color2  {ansi["green"]}
+color10 {ansi_bright["green"]}
 
 # Yellow
-color3  {ansi['yellow']}
-color11 {ansi_bright['yellow']}
+color3  {ansi["yellow"]}
+color11 {ansi_bright["yellow"]}
 
 # Blue
-color4  {ansi['blue']}
-color12 {ansi_bright['blue']}
+color4  {ansi["blue"]}
+color12 {ansi_bright["blue"]}
 
 # Magenta
-color5  {ansi['magenta']}
-color13 {ansi_bright['magenta']}
+color5  {ansi["magenta"]}
+color13 {ansi_bright["magenta"]}
 
 # Cyan
-color6  {ansi['cyan']}
-color14 {ansi_bright['cyan']}
+color6  {ansi["cyan"]}
+color14 {ansi_bright["cyan"]}
 
 # White
-color7  {ansi['white']}
-color15 {ansi_bright['white']}
+color7  {ansi["white"]}
+color15 {ansi_bright["white"]}
 
 # URL underline color when hovering with mouse
-url_color {accents['green']}
+url_color {accents["green"]}
 
 # Border colors
-active_border_color {ui['cursor']}
-inactive_border_color {ui['border']}
+active_border_color {ui["cursor"]}
+inactive_border_color {ui["border"]}
 
 # Tab bar colors
 active_tab_foreground {active_tab_fg}
@@ -121,78 +147,82 @@ inactive_tab_foreground {inactive_tab_fg}
 inactive_tab_background {inactive_tab_bg}
 """
 
+
 def generate_ghostty(palette: dict, variant: str) -> str:
     """Generate configuration content for Ghostty terminal."""
-    base = palette[variant]['base']
-    ansi = palette[variant]['terminal']['ansi']
-    ansi_bright = palette[variant]['terminal']['ansi_bright']
-    ui = palette[variant]['ui']
-    
-    return f"""# Guttenbergovitz theme for Ghostty terminal ({variant} variant)
-background = {base['bg']}
-foreground = {base['fg']}
-cursor-color = {ui['cursor']}
-selection-background = {ui['selection']}
-selection-foreground = {base['bg']}
+    base = palette[variant]["base"]
+    ansi = palette[variant]["terminal"]["ansi"]
+    ansi_bright = palette[variant]["terminal"]["ansi_bright"]
+    ui = palette[variant]["ui"]
 
-palette = 0={ansi['black']}
-palette = 1={ansi['red']}
-palette = 2={ansi['green']}
-palette = 3={ansi['yellow']}
-palette = 4={ansi['blue']}
-palette = 5={ansi['magenta']}
-palette = 6={ansi['cyan']}
-palette = 7={ansi['white']}
-palette = 8={ansi_bright['black']}
-palette = 9={ansi_bright['red']}
-palette = 10={ansi_bright['green']}
-palette = 11={ansi_bright['yellow']}
-palette = 12={ansi_bright['blue']}
-palette = 13={ansi_bright['magenta']}
-palette = 14={ansi_bright['cyan']}
-palette = 15={ansi_bright['white']}
+    return f"""# Guttenbergovitz theme for Ghostty terminal ({variant} variant)
+background = {base["bg"]}
+foreground = {base["fg"]}
+cursor-color = {ui["cursor"]}
+selection-background = {ui["selection"]}
+selection-foreground = {base["bg"]}
+
+palette = 0={ansi["black"]}
+palette = 1={ansi["red"]}
+palette = 2={ansi["green"]}
+palette = 3={ansi["yellow"]}
+palette = 4={ansi["blue"]}
+palette = 5={ansi["magenta"]}
+palette = 6={ansi["cyan"]}
+palette = 7={ansi["white"]}
+palette = 8={ansi_bright["black"]}
+palette = 9={ansi_bright["red"]}
+palette = 10={ansi_bright["green"]}
+palette = 11={ansi_bright["yellow"]}
+palette = 12={ansi_bright["blue"]}
+palette = 13={ansi_bright["magenta"]}
+palette = 14={ansi_bright["cyan"]}
+palette = 15={ansi_bright["white"]}
 """
+
 
 def generate_warp(palette: dict, variant: str) -> str:
     """Generate configuration content for Warp terminal."""
-    base = palette[variant]['base']
-    ansi = palette[variant]['terminal']['ansi']
-    ansi_bright = palette[variant]['terminal']['ansi_bright']
-    accents = palette[variant]['accents']
-    
-    details = "darker" if variant == "dark" else "lighter"
-    
-    return f"""name: "Guttenbergovitz{' Light' if variant == 'light' else ''}"
-accent: "{accents['orange']}"
-background: "{base['bg']}"
-cursor: "{base['fg']}"
+    base = palette[variant]["base"]
+    ansi = palette[variant]["terminal"]["ansi"]
+    ansi_bright = palette[variant]["terminal"]["ansi_bright"]
+    accents = palette[variant]["accents"]
+
+    details = "lighter" if is_light(variant) else "darker"
+
+    return f"""name: "{variant_name(variant)}"
+accent: "{accents["orange"]}"
+background: "{base["bg"]}"
+cursor: "{base["fg"]}"
 details: {details}
-foreground: "{base['fg']}"
+foreground: "{base["fg"]}"
 terminal_colors:
   bright:
-    black: "{ansi_bright['black']}"
-    blue: "{ansi_bright['blue']}"
-    cyan: "{ansi_bright['cyan']}"
-    green: "{ansi_bright['green']}"
-    magenta: "{ansi_bright['magenta']}"
-    red: "{ansi_bright['red']}"
-    white: "{ansi_bright['white']}"
-    yellow: "{ansi_bright['yellow']}"
+    black: "{ansi_bright["black"]}"
+    blue: "{ansi_bright["blue"]}"
+    cyan: "{ansi_bright["cyan"]}"
+    green: "{ansi_bright["green"]}"
+    magenta: "{ansi_bright["magenta"]}"
+    red: "{ansi_bright["red"]}"
+    white: "{ansi_bright["white"]}"
+    yellow: "{ansi_bright["yellow"]}"
   normal:
-    black: "{ansi['black']}"
-    blue: "{ansi['blue']}"
-    cyan: "{ansi['cyan']}"
-    green: "{ansi['green']}"
-    magenta: "{ansi['magenta']}"
-    red: "{ansi['red']}"
-    white: "{ansi['white']}"
-    yellow: "{ansi['yellow']}"
+    black: "{ansi["black"]}"
+    blue: "{ansi["blue"]}"
+    cyan: "{ansi["cyan"]}"
+    green: "{ansi["green"]}"
+    magenta: "{ansi["magenta"]}"
+    red: "{ansi["red"]}"
+    white: "{ansi["white"]}"
+    yellow: "{ansi["yellow"]}"
 """
+
 
 def _rgb(hex_color: str) -> str:
     """Convert #rrggbb hex color to Zellij's 'r g b' space-separated format."""
-    c = hex_color.lstrip('#')
+    c = hex_color.lstrip("#")
     return f"{int(c[0:2], 16)} {int(c[2:4], 16)} {int(c[4:6], 16)}"
+
 
 def generate_zellij(palette: dict, variant: str) -> str:
     """Generate KDL configuration content for Zellij multiplexer.
@@ -200,25 +230,25 @@ def generate_zellij(palette: dict, variant: str) -> str:
     Uses the current Zellij theme spec (UI components with base/background
     and emphasis_0..3 attributes), not the legacy fg/bg ANSI syntax.
     """
-    base = palette[variant]['base']
-    accents = palette[variant]['accents']
-    ui = palette[variant]['ui']
+    base = palette[variant]["base"]
+    accents = palette[variant]["accents"]
+    ui = palette[variant]["ui"]
 
-    theme_name = "guttenbergovitz-light" if variant == "light" else "guttenbergovitz"
+    theme_name = f"guttenbergovitz{variant_suffix(variant)}"
 
-    fg = base['fg']
-    bg = base['bg']
-    bg_dark = base['bg_dark']
-    bg_light = base['bg_light']
-    selection = ui['selection']
-    border = ui['border']
-    red = accents['red']
-    green = accents['green']
-    yellow = accents['yellow']
-    orange = accents['orange']
-    blue = accents['blue']
-    purple = accents['purple']
-    cyan = accents['cyan']
+    fg = base["fg"]
+    bg = base["bg"]
+    bg_dark = base["bg_dark"]
+    bg_light = base["bg_light"]
+    selection = ui["selection"]
+    border = ui["border"]
+    red = accents["red"]
+    green = accents["green"]
+    yellow = accents["yellow"]
+    orange = accents["orange"]
+    blue = accents["blue"]
+    purple = accents["purple"]
+    cyan = accents["cyan"]
 
     em0, em1, em2, em3 = orange, blue, green, purple
 
@@ -264,36 +294,37 @@ def generate_zellij(palette: dict, variant: str) -> str:
 }}
 """
 
+
 def generate_herdr(palette: dict, variant: str) -> str:
     """Generate TOML fragment for Herdr's [theme.custom] section.
 
     Herdr has no external theme files; colors are configured inline in
     ~/.config/herdr/config.toml via [theme.custom].
     """
-    base = palette[variant]['base']
-    accents = palette[variant]['accents']
-    ui = palette[variant]['ui']
-    status = palette[variant]['status']
+    base = palette[variant]["base"]
+    accents = palette[variant]["accents"]
+    ui = palette[variant]["ui"]
+    status = palette[variant]["status"]
 
-    theme_name = "guttenbergovitz-light" if variant == "light" else "guttenbergovitz"
+    theme_name = f"guttenbergovitz{variant_suffix(variant)}"
 
     tokens = {
-        'accent': accents['orange'],
-        'panel_bg': base['bg'],
-        'surface0': base['bg_light'],
-        'surface1': ui['selection'],
-        'surface_dim': base['bg_dark'],
-        'overlay0': base['fg_dim'],
-        'overlay1': base['fg_dark'],
-        'text': base['fg'],
-        'subtext0': base['fg_dim'],
-        'mauve': accents['purple'],
-        'green': accents['green'],
-        'yellow': accents['yellow'],
-        'red': status['error'],
-        'blue': accents['blue'],
-        'teal': accents['cyan'],
-        'peach': accents['orange'],
+        "accent": accents["orange"],
+        "panel_bg": base["bg"],
+        "surface0": base["bg_light"],
+        "surface1": ui["selection"],
+        "surface_dim": base["bg_dark"],
+        "overlay0": base["fg_dim"],
+        "overlay1": base["fg_dark"],
+        "text": base["fg"],
+        "subtext0": base["fg_dim"],
+        "mauve": accents["purple"],
+        "green": accents["green"],
+        "yellow": accents["yellow"],
+        "red": status["error"],
+        "blue": accents["blue"],
+        "teal": accents["cyan"],
+        "peach": accents["orange"],
     }
 
     custom_lines = "\n".join(f'{key} = "{color}"' for key, color in tokens.items())
@@ -308,61 +339,59 @@ name = "terminal"
 {custom_lines}
 """
 
+
 def generate_iterm(palette: dict, variant: str) -> str:
     """Generate PLIST content for iTerm colors."""
-    base = palette[variant]['base']
-    ansi = palette[variant]['terminal']['ansi']
-    ansi_bright = palette[variant]['terminal']['ansi_bright']
-    ui = palette[variant]['ui']
-    
+    base = palette[variant]["base"]
+    ansi = palette[variant]["terminal"]["ansi"]
+    ansi_bright = palette[variant]["terminal"]["ansi_bright"]
+    ui = palette[variant]["ui"]
+
     out = [ITERM_HEADER]
-    
-    out.append(iterm_color_block('Background Color', base['bg']))
-    out.append(iterm_color_block('Foreground Color', base['fg']))
-    out.append(iterm_color_block('Cursor Color', ui['cursor']))
-    out.append(iterm_color_block('Selection Color', ui['selection']))
-    out.append(iterm_color_block('Selected Text Color', base['bg']))
-    
+
+    out.append(iterm_color_block("Background Color", base["bg"]))
+    out.append(iterm_color_block("Foreground Color", base["fg"]))
+    out.append(iterm_color_block("Cursor Color", ui["cursor"]))
+    out.append(iterm_color_block("Selection Color", ui["selection"]))
+    out.append(iterm_color_block("Selected Text Color", base["bg"]))
+
     order = [
-        ('Ansi 0 Color', ansi['black']),
-        ('Ansi 1 Color', ansi['red']),
-        ('Ansi 2 Color', ansi['green']),
-        ('Ansi 3 Color', ansi['yellow']),
-        ('Ansi 4 Color', ansi['blue']),
-        ('Ansi 5 Color', ansi['magenta']),
-        ('Ansi 6 Color', ansi['cyan']),
-        ('Ansi 7 Color', ansi['white']),
-        ('Ansi 8 Color', ansi_bright['black']),
-        ('Ansi 9 Color', ansi_bright['red']),
-        ('Ansi 10 Color', ansi_bright['green']),
-        ('Ansi 11 Color', ansi_bright['yellow']),
-        ('Ansi 12 Color', ansi_bright['blue']),
-        ('Ansi 13 Color', ansi_bright['magenta']),
-        ('Ansi 14 Color', ansi_bright['cyan']),
-        ('Ansi 15 Color', ansi_bright['white']),
+        ("Ansi 0 Color", ansi["black"]),
+        ("Ansi 1 Color", ansi["red"]),
+        ("Ansi 2 Color", ansi["green"]),
+        ("Ansi 3 Color", ansi["yellow"]),
+        ("Ansi 4 Color", ansi["blue"]),
+        ("Ansi 5 Color", ansi["magenta"]),
+        ("Ansi 6 Color", ansi["cyan"]),
+        ("Ansi 7 Color", ansi["white"]),
+        ("Ansi 8 Color", ansi_bright["black"]),
+        ("Ansi 9 Color", ansi_bright["red"]),
+        ("Ansi 10 Color", ansi_bright["green"]),
+        ("Ansi 11 Color", ansi_bright["yellow"]),
+        ("Ansi 12 Color", ansi_bright["blue"]),
+        ("Ansi 13 Color", ansi_bright["magenta"]),
+        ("Ansi 14 Color", ansi_bright["cyan"]),
+        ("Ansi 15 Color", ansi_bright["white"]),
     ]
-    
+
     for key, val in order:
         out.append(iterm_color_block(key, val))
-        
+
     out.append(ITERM_FOOTER)
-    return ''.join(out)
+    return "".join(out)
+
 
 def generate_firefox(palette: dict, variant: str) -> str:
     """Generate Firefox static WebExtension theme manifest.json."""
-    base = palette[variant]['base']
-    accents = palette[variant]['accents']
-    ui = palette[variant]['ui']
-    meta = palette['meta']
+    base = palette[variant]["base"]
+    accents = palette[variant]["accents"]
+    ui = palette[variant]["ui"]
+    meta = palette["meta"]
 
-    is_light = variant == 'light'
-    name = "Guttenbergovitz Light" if is_light else "Guttenbergovitz"
-    gecko_id = (
-        "guttenbergovitz-light@guttenbergovitz.dev"
-        if is_light
-        else "guttenbergovitz-dark@guttenbergovitz.dev"
-    )
-    toolbar_field_bg = base['bg_light'] if is_light else base['bg_dark']
+    light = is_light(variant)
+    name = variant_name(variant)
+    gecko_id = f"guttenbergovitz-{variant}@guttenbergovitz.dev"
+    toolbar_field_bg = base["bg_light"] if light else base["bg_dark"]
 
     manifest = {
         "manifest_version": 2,
@@ -377,7 +406,7 @@ def generate_firefox(palette: dict, variant: str) -> str:
         },
         "theme": {
             "properties": {
-                "color_scheme": "light" if is_light else "dark",
+                "color_scheme": "light" if light else "dark",
             },
             "colors": {
                 "frame": base["bg_dark"],
@@ -423,14 +452,23 @@ def generate_firefox(palette: dict, variant: str) -> str:
     }
     return json.dumps(manifest, indent=2) + "\n"
 
-def generate_opencode(palette: dict) -> str:
-    """Generate OpenCode theme JSON with both dark and light variants."""
+
+def generate_opencode(palette: dict, palette_variants=("dark", "light")) -> str:
+    """Generate OpenCode theme JSON with both theme slots filled.
+
+    For the standard file the slots hold dark and light colors. The Royal file
+    passes ("royal", "royal") so either theme mode shows the Royal palette.
+    """
+    dark_variant, light_variant = palette_variants
 
     def c(variant: str, section: str, key: str) -> str:
         return palette[variant][section][key]
 
     def pair(section: str, key: str) -> dict:
-        return {"dark": c("dark", section, key), "light": c("light", section, key)}
+        return {
+            "dark": c(dark_variant, section, key),
+            "light": c(light_variant, section, key),
+        }
 
     theme = {
         "$schema": "https://opencode.ai/theme.json",
@@ -449,14 +487,29 @@ def generate_opencode(palette: dict) -> str:
             "backgroundPanel": pair("base", "bg_light"),
             "backgroundElement": pair("base", "bg_dark"),
             "border": pair("ui", "border"),
-            "borderActive": {"dark": c("dark", "accents", "cyan"), "light": c("light", "accents", "cyan")},
+            "borderActive": {
+                "dark": c(dark_variant, "accents", "cyan"),
+                "light": c(light_variant, "accents", "cyan"),
+            },
             "borderSubtle": pair("ui", "border"),
-            "diffAdded": {"dark": c("dark", "git", "added"), "light": c("light", "git", "added")},
-            "diffRemoved": {"dark": c("dark", "git", "deleted"), "light": c("light", "git", "deleted")},
+            "diffAdded": {
+                "dark": c(dark_variant, "git", "added"),
+                "light": c(light_variant, "git", "added"),
+            },
+            "diffRemoved": {
+                "dark": c(dark_variant, "git", "deleted"),
+                "light": c(light_variant, "git", "deleted"),
+            },
             "diffContext": pair("base", "fg_dim"),
             "diffHunkHeader": pair("ui", "border"),
-            "diffHighlightAdded": {"dark": c("dark", "git", "added"), "light": c("light", "git", "added")},
-            "diffHighlightRemoved": {"dark": c("dark", "git", "deleted"), "light": c("light", "git", "deleted")},
+            "diffHighlightAdded": {
+                "dark": c(dark_variant, "git", "added"),
+                "light": c(light_variant, "git", "added"),
+            },
+            "diffHighlightRemoved": {
+                "dark": c(dark_variant, "git", "deleted"),
+                "light": c(light_variant, "git", "deleted"),
+            },
             "diffAddedBg": pair("diff", "add"),
             "diffRemovedBg": pair("diff", "delete"),
             "diffContextBg": pair("base", "bg"),
@@ -486,26 +539,28 @@ def generate_opencode(palette: dict) -> str:
             "syntaxType": pair("semantic", "type"),
             "syntaxOperator": pair("semantic", "operator"),
             "syntaxPunctuation": pair("semantic", "punctuation"),
-        }
+        },
     }
     return json.dumps(theme, indent=4) + "\n"
 
+
 def get_nested_val(data, path_str):
     """Retrieve nested dictionary value using a dot-separated path string."""
-    parts = path_str.split('.')
+    parts = path_str.split(".")
     cur = data
     for part in parts:
         cur = cur[part]
     return cur
 
+
 def render_template_obj(obj, palette, variant):
     """Recursively render template placeholders in dict or list structures."""
     if isinstance(obj, str):
-        if obj.startswith('{{') and obj.endswith('}}'):
+        if obj.startswith("{{") and obj.endswith("}}"):
             path = obj[2:-2]
             return get_nested_val(palette[variant], path)
-        elif '{{' in obj:
-            m = re.match(r'\{\{([^}]+)\}\}(.*)', obj)
+        elif "{{" in obj:
+            m = re.match(r"\{\{([^}]+)\}\}(.*)", obj)
             if m:
                 path = m.group(1)
                 suffix = m.group(2)
@@ -518,55 +573,56 @@ def render_template_obj(obj, palette, variant):
         return [render_template_obj(x, palette, variant) for x in obj]
     return obj
 
+
 def main():
     if not PALETTE_FILE.exists():
         print(f"Error: reference palette not found at {PALETTE_FILE}")
         return
-        
+
     palette = json.loads(PALETTE_FILE.read_text())
-    
+
     # 1. Generate Terminal Themes
-    for variant in ['dark', 'light']:
+    for variant in VARIANTS:
         print(f"Generating terminal configs for '{variant}' variant...")
-        
+
         # Kitty
-        kitty_suffix = "-light" if variant == "light" else ""
+        kitty_suffix = variant_suffix(variant)
         kitty_content = generate_kitty(palette, variant)
         kitty_path = ROOT / "kitty" / f"guttenbergovitz{kitty_suffix}.conf"
         kitty_path.write_text(kitty_content)
         print(f"  ✔ Kitty: {kitty_path.name}")
-        
+
         # Ghostty
-        ghostty_suffix = "-light" if variant == "light" else ""
+        ghostty_suffix = variant_suffix(variant)
         ghostty_content = generate_ghostty(palette, variant)
         ghostty_path = ROOT / "ghostty" / f"guttenbergovitz{ghostty_suffix}"
         ghostty_path.write_text(ghostty_content)
         print(f"  ✔ Ghostty: {ghostty_path.name}")
-        
+
         # Warp
-        warp_suffix = "-light" if variant == "light" else ""
+        warp_suffix = variant_suffix(variant)
         warp_content = generate_warp(palette, variant)
         warp_path = ROOT / "warp" / f"guttenbergovitz{warp_suffix}.yaml"
         warp_path.write_text(warp_content)
         print(f"  ✔ Warp: {warp_path.name}")
-        
+
         # Zellij
-        zellij_suffix = "-light" if variant == "light" else ""
+        zellij_suffix = variant_suffix(variant)
         zellij_content = generate_zellij(palette, variant)
         zellij_path = ROOT / "zellij" / f"guttenbergovitz{zellij_suffix}.kdl"
         zellij_path.write_text(zellij_content)
         print(f"  ✔ Zellij: {zellij_path.name}")
 
         # Herdr
-        herdr_suffix = "-light" if variant == "light" else ""
+        herdr_suffix = variant_suffix(variant)
         herdr_content = generate_herdr(palette, variant)
         herdr_path = ROOT / "herdr" / f"guttenbergovitz{herdr_suffix}.toml"
         herdr_path.parent.mkdir(exist_ok=True)
         herdr_path.write_text(herdr_content)
         print(f"  ✔ Herdr: {herdr_path.name}")
-        
+
         # iTerm
-        iterm_name = "Guttenbergovitz-Light" if variant == "light" else "Guttenbergovitz"
+        iterm_name = variant_name(variant).replace(" ", "-")
         iterm_content = generate_iterm(palette, variant)
         iterm_path = ROOT / "iterm" / f"{iterm_name}.itermcolors"
         iterm_path.write_text(iterm_content)
@@ -574,30 +630,34 @@ def main():
 
     # 2. Render Editor Themes from Templates
     print("\nRendering editor themes from templates...")
-    
-    # VS Code (dark & light)
-    for variant in ['dark', 'light']:
-        suffix = "-light" if variant == "light" else ""
+
+    # VS Code (dark, light, royal)
+    for variant in VARIANTS:
+        suffix = variant_suffix(variant)
         tmpl_file = TEMPLATES_DIR / f"vscode-{variant}.json.tmpl"
         if tmpl_file.exists():
             tmpl_data = json.loads(tmpl_file.read_text())
             rendered = render_template_obj(tmpl_data, palette, variant)
-            dest_file = ROOT / "vscode" / "themes" / f"guttenbergovitz{suffix}-color-theme.json"
+            dest_file = (
+                ROOT / "vscode" / "themes" / f"guttenbergovitz{suffix}-color-theme.json"
+            )
             dest_file.write_text(json.dumps(rendered, indent=4))
             print(f"  ✔ VS Code ({variant}): {dest_file.name}")
-            
-    # 3. Generate OpenCode Theme
-    print("\nGenerating OpenCode theme...")
-    opencode_content = generate_opencode(palette)
+
+    # 3. Generate OpenCode Themes
+    print("\nGenerating OpenCode themes...")
     opencode_dir = ROOT / "opencode"
     opencode_dir.mkdir(exist_ok=True)
     opencode_path = opencode_dir / "guttenbergovitz.json"
-    opencode_path.write_text(opencode_content)
+    opencode_path.write_text(generate_opencode(palette))
     print(f"  ✔ OpenCode: {opencode_path.name}")
+    opencode_royal_path = opencode_dir / "guttenbergovitz-royal.json"
+    opencode_royal_path.write_text(generate_opencode(palette, ("royal", "royal")))
+    print(f"  ✔ OpenCode Royal: {opencode_royal_path.name}")
 
     # 4. Generate Firefox Themes
     print("\nGenerating Firefox themes...")
-    for variant in ['dark', 'light']:
+    for variant in VARIANTS:
         firefox_dir = ROOT / "firefox" / variant
         firefox_dir.mkdir(parents=True, exist_ok=True)
         firefox_path = firefox_dir / "manifest.json"
@@ -608,12 +668,29 @@ def main():
     zed_tmpl_file = TEMPLATES_DIR / "zed.json.tmpl"
     if zed_tmpl_file.exists():
         zed_tmpl = json.loads(zed_tmpl_file.read_text())
+        royal_source = next(
+            theme
+            for theme in zed_tmpl.get("themes", [])
+            if theme.get("appearance") == "dark"
+        )
+        royal_style_template = copy.deepcopy(royal_source["style"])
+
         for theme in zed_tmpl.get("themes", []):
             theme_variant = theme.get("appearance", "dark")
             theme["style"] = render_template_obj(theme["style"], palette, theme_variant)
+
+        royal_theme = copy.deepcopy(royal_source)
+        royal_theme["name"] = variant_name("royal")
+        royal_theme["appearance"] = "dark"
+        royal_theme["style"] = render_template_obj(
+            royal_style_template, palette, "royal"
+        )
+        zed_tmpl.setdefault("themes", []).append(royal_theme)
+
         dest_file = ROOT / "zed" / "guttenbergovitz.json"
         dest_file.write_text(json.dumps(zed_tmpl, indent=4))
         print(f"  ✔ Zed (combined): {dest_file.name}")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()

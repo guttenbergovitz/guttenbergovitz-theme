@@ -1,0 +1,23 @@
+# guttenbergovitz-royal theme for Herdr
+# Herdr has no external theme files - paste this into ~/.config/herdr/config.toml
+# (or install with: make install). Existing [theme.custom] entries are replaced.
+[theme]
+name = "terminal"
+
+[theme.custom]
+accent = "#d29a72"
+panel_bg = "#32243f"
+surface0 = "#3b2b4a"
+surface1 = "#473656"
+surface_dim = "#281c34"
+overlay0 = "#9c8fa4"
+overlay1 = "#b4a2ad"
+text = "#e2d2bc"
+subtext0 = "#9c8fa4"
+mauve = "#c79bcd"
+green = "#9cb583"
+yellow = "#dcbe8c"
+red = "#d87b87"
+blue = "#9aa2d0"
+teal = "#93b8b0"
+peach = "#d29a72"

@@ -1,0 +1,23 @@
+# Guttenbergovitz theme for Ghostty terminal (royal variant)
+background = #32243f
+foreground = #e2d2bc
+cursor-color = #e2d2bc
+selection-background = #473656
+selection-foreground = #32243f
+
+palette = 0=#281c34
+palette = 1=#c47f8a
+palette = 2=#9cb583
+palette = 3=#dcbe8c
+palette = 4=#d29a72
+palette = 5=#c47f8a
+palette = 6=#9cb583
+palette = 7=#e2d2bc
+palette = 8=#9c8fa4
+palette = 9=#c47f8a
+palette = 10=#9cb583
+palette = 11=#dcbe8c
+palette = 12=#d29a72
+palette = 13=#c47f8a
+palette = 14=#9cb583
+palette = 15=#e2d2bc

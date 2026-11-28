@@ -31,14 +31,19 @@ jobs:
           for f in [
             'vscode/themes/guttenbergovitz-color-theme.json',
             'vscode/themes/guttenbergovitz-light-color-theme.json',
+            'vscode/themes/guttenbergovitz-royal-color-theme.json',
             'zed/guttenbergovitz.json',
             'opencode/guttenbergovitz.json',
+            'opencode/guttenbergovitz-royal.json',
             'pi/guttenbergovitz.json',
             'pi/guttenbergovitz-light.json',
+            'pi/guttenbergovitz-royal.json',
             'claude-code/guttenbergovitz.json',
             'claude-code/guttenbergovitz-light.json',
+            'claude-code/guttenbergovitz-royal.json',
             'kimi/guttenbergovitz.json',
             'kimi/guttenbergovitz-light.json',
+            'kimi/guttenbergovitz-royal.json',
             'palette.json',
           ]:
               with open(f) as fh:
@@ -53,8 +58,10 @@ jobs:
           for f in [
             'helix/guttenbergovitz.toml',
             'helix/guttenbergovitz-light.toml',
+            'helix/guttenbergovitz-royal.toml',
             'herdr/guttenbergovitz.toml',
             'herdr/guttenbergovitz-light.toml',
+            'herdr/guttenbergovitz-royal.toml',
           ]:
               tomllib.loads(open(f, 'r').read())
               print('TOML OK:', f)

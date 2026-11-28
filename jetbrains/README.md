@@ -12,6 +12,18 @@ A warm, vintage-inspired theme for JetBrains IDEs (IntelliJ IDEA, PyCharm, WebSt
 
 **For most users:** Just install the Editor Color Scheme below. It's simple and gives you the beautiful Guttenbergovitz colors in your code editor!
 
+### Variants
+
+Three editor schemes ship with the theme:
+
+| Variant | Editor scheme | UI theme |
+|---------|---------------|----------|
+| Dark (default) | `Guttenbergovitz.icls` | `Guttenbergovitz UI` |
+| Light | `Guttenbergovitz-Light.icls` | `Guttenbergovitz Light UI` |
+| Royal | `Guttenbergovitz-Royal.icls` | `Guttenbergovitz Royal UI` |
+
+Import the `.icls` file for the variant you want; each appears under its own name in the color scheme dropdown. The optional UI plugin includes all three matching UI themes.
+
 ## About
 
 Guttenbergovitz was conceived during a deep dive into jazz history, evolving from a discussion about the parallels between music evolution and code aesthetics. Just as Miles Davis stripped jazz to its essence in "Kind of Blue", this theme aims to reduce visual noise while maintaining depth and character.

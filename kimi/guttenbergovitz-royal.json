@@ -1,0 +1,26 @@
+{
+  "name": "guttenbergovitz-royal",
+  "displayName": "Guttenbergovitz Royal",
+  "base": "dark",
+  "colors": {
+    "primary": "#d29a72",
+    "accent": "#93b8b0",
+    "text": "#e2d2bc",
+    "textStrong": "#f0e0c8",
+    "textDim": "#9c8fa4",
+    "textMuted": "#6f6178",
+    "border": "#473656",
+    "borderFocus": "#d29a72",
+    "success": "#b9c98b",
+    "warning": "#e3a874",
+    "error": "#d87b87",
+    "diffAdded": "#9cb583",
+    "diffRemoved": "#c47f8a",
+    "diffAddedStrong": "#b9c98b",
+    "diffRemovedStrong": "#d87b87",
+    "diffGutter": "#9c8fa4",
+    "diffMeta": "#b4a2ad",
+    "roleUser": "#dcbe8c",
+    "shellMode": "#c79bcd"
+  }
+}

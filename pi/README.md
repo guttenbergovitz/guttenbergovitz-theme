@@ -24,13 +24,14 @@ python3 scripts/install_theme.py pi
 mkdir -p ~/.pi/agent/themes
 cp pi/guttenbergovitz.json ~/.pi/agent/themes/
 cp pi/guttenbergovitz-light.json ~/.pi/agent/themes/
+cp pi/guttenbergovitz-royal.json ~/.pi/agent/themes/
 ```
 
 ### Activation
 
 1. Open Pi
 2. Run `/settings`
-3. Select `guttenbergovitz` (dark) or `guttenbergovitz-light` as your theme
+3. Select `guttenbergovitz` (dark), `guttenbergovitz-light`, or `guttenbergovitz-royal` as your theme
 
 Or set it in `~/.pi/agent/settings.json`:
 
@@ -47,3 +48,6 @@ Warm, vintage-inspired dark theme with reduced blue light. Background `#232326`,
 
 ### Guttenbergovitz Light
 Daylight variant with the same warm character. Background `#f5f3f0`, foreground `#5a4a3a`.
+
+### Guttenbergovitz Royal
+Purple-toned variant of the dark theme. Background `#32243f`, foreground `#e2d2bc`.

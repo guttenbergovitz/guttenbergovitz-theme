@@ -1,0 +1,22 @@
+{
+  "name": "Guttenbergovitz Royal",
+  "base": "dark",
+  "overrides": {
+    "background": "#32243f",
+    "text": "#e2d2bc",
+    "subtle": "#9c8fa4",
+    "promptBackground": "#281c34",
+    "userMessageBackground": "#3b2b4a",
+    "assistantMessageBackground": "#32243f",
+    "systemMessageBackground": "#281c34",
+    "accentPrimary": "#d29a72",
+    "accentSecondary": "#dcbe8c",
+    "success": "#9cb583",
+    "error": "#c47f8a",
+    "warning": "#dcbe8c",
+    "info": "#93b8b0",
+    "border": "#473656",
+    "selection": "#473656",
+    "highlight": "#d29a72"
+  }
+}

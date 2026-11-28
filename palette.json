@@ -193,5 +193,98 @@
       "ignored": "#a4a2a0",
       "conflict": "#cc6666"
     }
+  },
+  "royal": {
+    "base": {
+      "bg": "#32243f",
+      "bg_dark": "#281c34",
+      "bg_light": "#3b2b4a",
+      "fg": "#e2d2bc",
+      "fg_dim": "#9c8fa4",
+      "fg_light": "#f0e0c8",
+      "fg_dark": "#b4a2ad"
+    },
+    "accents": {
+      "red": "#c47f8a",
+      "green": "#9cb583",
+      "yellow": "#dcbe8c",
+      "orange": "#d29a72",
+      "purple": "#c79bcd",
+      "cyan": "#93b8b0",
+      "blue": "#9aa2d0"
+    },
+    "ui": {
+      "border": "#473656",
+      "line_number": "#9c8fa4",
+      "line_number_active": "#e2d2bc",
+      "line_highlight": "#3b2b4a",
+      "selection": "#473656",
+      "cursor": "#e2d2bc",
+      "whitespace": "#473656"
+    },
+    "semantic": {
+      "comment": "#6f6178",
+      "keyword": "#c47f8a",
+      "operator": "#c47f8a",
+      "function": "#d29a72",
+      "method": "#d29a72",
+      "string": "#9cb583",
+      "type": "#dcbe8c",
+      "class": "#dcbe8c",
+      "constant": "#dcbe8c",
+      "number": "#dcbe8c",
+      "boolean": "#c79bcd",
+      "variable": "#e2d2bc",
+      "parameter": "#e2d2bc",
+      "property": "#e2d2bc",
+      "punctuation": "#e2d2bc",
+      "tag": "#c47f8a",
+      "attribute": "#c79bcd",
+      "special": "#d29a72"
+    },
+    "status": {
+      "error": "#d87b87",
+      "warning": "#e3a874",
+      "info": "#8fa8d8",
+      "hint": "#9cc8c0",
+      "success": "#b9c98b"
+    },
+    "terminal": {
+      "ansi": {
+        "black": "#281c34",
+        "red": "#c47f8a",
+        "green": "#9cb583",
+        "yellow": "#dcbe8c",
+        "blue": "#d29a72",
+        "magenta": "#c47f8a",
+        "cyan": "#9cb583",
+        "white": "#e2d2bc"
+      },
+      "ansi_bright": {
+        "black": "#9c8fa4",
+        "red": "#c47f8a",
+        "green": "#9cb583",
+        "yellow": "#dcbe8c",
+        "blue": "#d29a72",
+        "magenta": "#c47f8a",
+        "cyan": "#9cb583",
+        "white": "#e2d2bc"
+      }
+    },
+    "diff": {
+      "add": "#2f3d37",
+      "delete": "#482c3c",
+      "change": "#443a2e",
+      "text": "#54462f"
+    },
+    "git": {
+      "added": "#9cb583",
+      "modified": "#dcbe8c",
+      "deleted": "#c47f8a",
+      "renamed": "#d29a72",
+      "untracked": "#9c8fa4",
+      "ignored": "#4a3d56",
+      "conflict": "#d87b87"
+    }
   }
 }

@@ -8,6 +8,7 @@ Copy themes to the Kimi Code themes directory:
 mkdir -p ~/.kimi-code/themes
 cp guttenbergovitz.json ~/.kimi-code/themes/
 cp guttenbergovitz-light.json ~/.kimi-code/themes/
+cp guttenbergovitz-royal.json ~/.kimi-code/themes/
 ```
 
 Or use the repo installer:
@@ -22,7 +23,7 @@ Then in Kimi Code:
 /theme
 ```
 
-Select `Custom: guttenbergovitz` or `Custom: guttenbergovitz-light`.
+Select `Custom: guttenbergovitz`, `Custom: guttenbergovitz-light`, or `Custom: guttenbergovitz-royal`.
 
 ## Alternative: tui.toml
 
@@ -34,5 +35,5 @@ theme = "guttenbergovitz"
 
 ## Notes
 
-- Both themes override all built-in color tokens (`primary`, `accent`, text, borders, diffs, `roleUser`, `shellMode`) with colors from [`palette.json`](../palette.json).
+- All three themes (dark, light, royal) override all built-in color tokens (`primary`, `accent`, text, borders, diffs, `roleUser`, `shellMode`) with colors from [`palette.json`](../palette.json).
 - Editing the active theme file requires `/reload-tui` (or switching themes back and forth) to apply changes.

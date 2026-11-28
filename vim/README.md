@@ -87,9 +87,9 @@ set termguicolors
 colorscheme guttenbergovitz
 ```
 
-### Switching between Dark and Light Variants
+### Switching between Dark, Light, and Royal Variants
 
-The theme dynamically branches on Vim's `background` setting (`light` vs `dark`). You can switch variants dynamically or configure your preferred default variant in your `~/.vimrc`:
+The theme dynamically branches on Vim's `background` setting (`light` vs `dark`). For the purple-toned Royal variant, use the dedicated colorscheme. You can switch variants dynamically or configure your preferred default variant in your `~/.vimrc`:
 
 ```vim
 " To use the Dark variant (default)
@@ -99,6 +99,9 @@ colorscheme guttenbergovitz
 " To use the Light variant
 set background=light
 colorscheme guttenbergovitz
+
+" To use the Royal variant
+colorscheme guttenbergovitz-royal
 ```
 
 ### Recommended Settings

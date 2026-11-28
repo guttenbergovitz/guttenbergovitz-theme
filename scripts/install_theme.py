@@ -30,58 +30,96 @@ PLATFORMS = {
         "dest_dir": Path("~/.config/helix/themes").expanduser(),
         "files": [
             (ROOT / "helix" / "guttenbergovitz.toml", "guttenbergovitz.toml"),
-            (ROOT / "helix" / "guttenbergovitz-light.toml", "guttenbergovitz-light.toml")
+            (
+                ROOT / "helix" / "guttenbergovitz-light.toml",
+                "guttenbergovitz-light.toml",
+            ),
+            (
+                ROOT / "helix" / "guttenbergovitz-royal.toml",
+                "guttenbergovitz-royal.toml",
+            ),
         ],
-        "instructions": "Add `theme = \"guttenbergovitz\"` (or `theme = \"guttenbergovitz-light\"`) to your ~/.config/helix/config.toml"
+        "instructions": 'Add `theme = "guttenbergovitz"` (or `theme = "guttenbergovitz-light"` / `"guttenbergovitz-royal"`) to your ~/.config/helix/config.toml',
     },
     "2": {
         "name": "Zed",
         "dest_dir": Path("~/.config/zed/themes").expanduser(),
         "files": [(ROOT / "zed" / "guttenbergovitz.json", "guttenbergovitz.json")],
-        "instructions": "Open Zed, switch themes (`cmd+k cmd+t`) and select \"Guttenbergovitz\""
+        "instructions": 'Open Zed, switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
     },
     "3": {
         "name": "Ghostty",
         "dest_dir": Path("~/.config/ghostty/themes").expanduser(),
         "files": [
             (ROOT / "ghostty" / "guttenbergovitz", "guttenbergovitz"),
-            (ROOT / "ghostty" / "guttenbergovitz-light", "guttenbergovitz-light")
+            (ROOT / "ghostty" / "guttenbergovitz-light", "guttenbergovitz-light"),
+            (ROOT / "ghostty" / "guttenbergovitz-royal", "guttenbergovitz-royal"),
         ],
-        "instructions": "Add `theme = guttenbergovitz` (or `theme = guttenbergovitz-light`) to your ~/.config/ghostty/config"
+        "instructions": "Add `theme = guttenbergovitz` (or `theme = guttenbergovitz-light` / `guttenbergovitz-royal`) to your ~/.config/ghostty/config",
     },
     "4": {
         "name": "Kitty",
         "dest_dir": Path("~/.config/kitty/themes").expanduser(),
         "files": [
             (ROOT / "kitty" / "guttenbergovitz.conf", "guttenbergovitz.conf"),
-            (ROOT / "kitty" / "guttenbergovitz-light.conf", "guttenbergovitz-light.conf")
+            (
+                ROOT / "kitty" / "guttenbergovitz-light.conf",
+                "guttenbergovitz-light.conf",
+            ),
+            (
+                ROOT / "kitty" / "guttenbergovitz-royal.conf",
+                "guttenbergovitz-royal.conf",
+            ),
         ],
-        "instructions": "Add `include themes/guttenbergovitz.conf` (or `themes/guttenbergovitz-light.conf`) to your ~/.config/kitty/kitty.conf"
+        "instructions": "Add `include themes/guttenbergovitz.conf` (or `themes/guttenbergovitz-light.conf` / `themes/guttenbergovitz-royal.conf`) to your ~/.config/kitty/kitty.conf",
     },
     "5": {
         "name": "Zellij",
         "dest_dir": Path("~/.config/zellij/themes").expanduser(),
         "files": [
             (ROOT / "zellij" / "guttenbergovitz.kdl", "guttenbergovitz.kdl"),
-            (ROOT / "zellij" / "guttenbergovitz-light.kdl", "guttenbergovitz-light.kdl")
+            (
+                ROOT / "zellij" / "guttenbergovitz-light.kdl",
+                "guttenbergovitz-light.kdl",
+            ),
+            (
+                ROOT / "zellij" / "guttenbergovitz-royal.kdl",
+                "guttenbergovitz-royal.kdl",
+            ),
         ],
-        "instructions": "Add `theme \"guttenbergovitz\"` (or `theme \"guttenbergovitz-light\"`) to your ~/.config/zellij/config.kdl"
+        "instructions": 'Add `theme "guttenbergovitz"` (or `theme "guttenbergovitz-light"` / `theme "guttenbergovitz-royal"`) to your ~/.config/zellij/config.kdl',
     },
     "6": {
         "name": "Vim",
         "dest_dir": Path("~/.vim/colors").expanduser(),
-        "files": [(ROOT / "vim" / "colors" / "guttenbergovitz.vim", "guttenbergovitz.vim")],
-        "instructions": "Open Vim and run `:colorscheme guttenbergovitz` (or add to your ~/.vimrc)"
+        "files": [
+            (ROOT / "vim" / "colors" / "guttenbergovitz.vim", "guttenbergovitz.vim"),
+            (
+                ROOT / "vim" / "colors" / "guttenbergovitz-royal.vim",
+                "guttenbergovitz-royal.vim",
+            ),
+        ],
+        "instructions": "Open Vim and run `:colorscheme guttenbergovitz` (or `:colorscheme guttenbergovitz-royal`)",
     },
     "7": {
         "name": "Neovim",
         "dest_dir": Path("~/.config/nvim").expanduser(),
         "files": [
             (ROOT / "colors" / "guttenbergovitz.lua", "colors/guttenbergovitz.lua"),
-            (ROOT / "colors" / "guttenbergovitz-light.lua", "colors/guttenbergovitz-light.lua"),
-            (ROOT / "lua" / "guttenbergovitz" / "init.lua", "lua/guttenbergovitz/init.lua")
+            (
+                ROOT / "colors" / "guttenbergovitz-light.lua",
+                "colors/guttenbergovitz-light.lua",
+            ),
+            (
+                ROOT / "colors" / "guttenbergovitz-royal.lua",
+                "colors/guttenbergovitz-royal.lua",
+            ),
+            (
+                ROOT / "lua" / "guttenbergovitz" / "init.lua",
+                "lua/guttenbergovitz/init.lua",
+            ),
         ],
-        "instructions": "Open Neovim and run `:colorscheme guttenbergovitz` (or `:colorscheme guttenbergovitz-light`)\nTo enable italicized comments: `vim.g.guttenbergovitz_italics = true`"
+        "instructions": "Open Neovim and run `:colorscheme guttenbergovitz` (or `:colorscheme guttenbergovitz-light` / `:colorscheme guttenbergovitz-royal`)\nTo enable italicized comments: `vim.g.guttenbergovitz_italics = true`",
     },
     "8": {
         "name": "VS Code",
@@ -90,10 +128,20 @@ PLATFORMS = {
             (ROOT / "vscode" / "package.json", "package.json"),
             (ROOT / "vscode" / "README.md", "README.md"),
             (ROOT / "vscode" / "assets" / "icon.png", "assets/icon.png"),
-            (ROOT / "vscode" / "themes" / "guttenbergovitz-color-theme.json", "themes/guttenbergovitz-color-theme.json"),
-            (ROOT / "vscode" / "themes" / "guttenbergovitz-light-color-theme.json", "themes/guttenbergovitz-light-color-theme.json")
+            (
+                ROOT / "vscode" / "themes" / "guttenbergovitz-color-theme.json",
+                "themes/guttenbergovitz-color-theme.json",
+            ),
+            (
+                ROOT / "vscode" / "themes" / "guttenbergovitz-light-color-theme.json",
+                "themes/guttenbergovitz-light-color-theme.json",
+            ),
+            (
+                ROOT / "vscode" / "themes" / "guttenbergovitz-royal-color-theme.json",
+                "themes/guttenbergovitz-royal-color-theme.json",
+            ),
         ],
-        "instructions": "Restart VS Code, then switch themes (`cmd+k cmd+t`) and select \"Guttenbergovitz\" or \"Guttenbergovitz Light\""
+        "instructions": 'Restart VS Code, then switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
     },
     "9": {
         "name": "Kiro",
@@ -102,10 +150,20 @@ PLATFORMS = {
             (ROOT / "vscode" / "package.json", "package.json"),
             (ROOT / "vscode" / "README.md", "README.md"),
             (ROOT / "vscode" / "assets" / "icon.png", "assets/icon.png"),
-            (ROOT / "vscode" / "themes" / "guttenbergovitz-color-theme.json", "themes/guttenbergovitz-color-theme.json"),
-            (ROOT / "vscode" / "themes" / "guttenbergovitz-light-color-theme.json", "themes/guttenbergovitz-light-color-theme.json")
+            (
+                ROOT / "vscode" / "themes" / "guttenbergovitz-color-theme.json",
+                "themes/guttenbergovitz-color-theme.json",
+            ),
+            (
+                ROOT / "vscode" / "themes" / "guttenbergovitz-light-color-theme.json",
+                "themes/guttenbergovitz-light-color-theme.json",
+            ),
+            (
+                ROOT / "vscode" / "themes" / "guttenbergovitz-royal-color-theme.json",
+                "themes/guttenbergovitz-royal-color-theme.json",
+            ),
         ],
-        "instructions": "Restart Kiro, then switch themes (`cmd+k cmd+t`) and select \"Guttenbergovitz\" or \"Guttenbergovitz Light\""
+        "instructions": 'Restart Kiro, then switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
     },
     "10": {
         "name": "Cursor",
@@ -114,119 +172,193 @@ PLATFORMS = {
             (ROOT / "vscode" / "package.json", "package.json"),
             (ROOT / "vscode" / "README.md", "README.md"),
             (ROOT / "vscode" / "assets" / "icon.png", "assets/icon.png"),
-            (ROOT / "vscode" / "themes" / "guttenbergovitz-color-theme.json", "themes/guttenbergovitz-color-theme.json"),
-            (ROOT / "vscode" / "themes" / "guttenbergovitz-light-color-theme.json", "themes/guttenbergovitz-light-color-theme.json")
+            (
+                ROOT / "vscode" / "themes" / "guttenbergovitz-color-theme.json",
+                "themes/guttenbergovitz-color-theme.json",
+            ),
+            (
+                ROOT / "vscode" / "themes" / "guttenbergovitz-light-color-theme.json",
+                "themes/guttenbergovitz-light-color-theme.json",
+            ),
+            (
+                ROOT / "vscode" / "themes" / "guttenbergovitz-royal-color-theme.json",
+                "themes/guttenbergovitz-royal-color-theme.json",
+            ),
         ],
-        "instructions": "Restart Cursor, then switch themes (`cmd+k cmd+t`) and select \"Guttenbergovitz\" or \"Guttenbergovitz Light\""
+        "instructions": 'Restart Cursor, then switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
     },
     "11": {
         "name": "Warp",
         "dest_dir": Path("~/.warp/themes").expanduser(),
         "files": [
             (ROOT / "warp" / "guttenbergovitz.yaml", "guttenbergovitz.yaml"),
-            (ROOT / "warp" / "guttenbergovitz-light.yaml", "guttenbergovitz-light.yaml")
+            (
+                ROOT / "warp" / "guttenbergovitz-light.yaml",
+                "guttenbergovitz-light.yaml",
+            ),
+            (
+                ROOT / "warp" / "guttenbergovitz-royal.yaml",
+                "guttenbergovitz-royal.yaml",
+            ),
         ],
-        "instructions": "Open Warp, navigate to Settings → Appearance → Theme, and select \"Guttenbergovitz\" or \"Guttenbergovitz Light\""
+        "instructions": 'Open Warp, navigate to Settings → Appearance → Theme, and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
     },
     "12": {
         "name": "JetBrains",
         "dest_dir": None,
         "files": [
             (ROOT / "jetbrains" / "Guttenbergovitz.icls", "Guttenbergovitz.icls"),
-            (ROOT / "jetbrains" / "Guttenbergovitz-Light.icls", "Guttenbergovitz-Light.icls")
+            (
+                ROOT / "jetbrains" / "Guttenbergovitz-Light.icls",
+                "Guttenbergovitz-Light.icls",
+            ),
+            (
+                ROOT / "jetbrains" / "Guttenbergovitz-Royal.icls",
+                "Guttenbergovitz-Royal.icls",
+            ),
         ],
-        "instructions": "Restart your IDE, navigate to Settings → Editor → Color Scheme, and select \"Guttenbergovitz\" or \"Guttenbergovitz Light\"\nTo build/install the UI Theme plugin, run: make zip.jetbrains-ui"
+        "instructions": 'Restart your IDE, navigate to Settings → Editor → Color Scheme, and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"\nTo build/install the UI Theme plugin, run: make zip.jetbrains-ui',
     },
     "13": {
         "name": "OpenCode",
         "dest_dir": Path("~/.config/opencode/themes").expanduser(),
         "files": [
-            (ROOT / "opencode" / "guttenbergovitz.json", "guttenbergovitz.json")
+            (ROOT / "opencode" / "guttenbergovitz.json", "guttenbergovitz.json"),
+            (
+                ROOT / "opencode" / "guttenbergovitz-royal.json",
+                "guttenbergovitz-royal.json",
+            ),
         ],
-        "instructions": "Open OpenCode, then switch themes and select \"Guttenbergovitz\""
+        "instructions": 'Open OpenCode, then switch themes and select "Guttenbergovitz" or "Guttenbergovitz Royal"',
     },
     "14": {
         "name": "Pi",
         "dest_dir": Path("~/.pi/agent/themes").expanduser(),
         "files": [
             (ROOT / "pi" / "guttenbergovitz.json", "guttenbergovitz.json"),
-            (ROOT / "pi" / "guttenbergovitz-light.json", "guttenbergovitz-light.json")
+            (ROOT / "pi" / "guttenbergovitz-light.json", "guttenbergovitz-light.json"),
+            (ROOT / "pi" / "guttenbergovitz-royal.json", "guttenbergovitz-royal.json"),
         ],
-        "instructions": "Open Pi, run `/settings` and select \"guttenbergovitz\" or \"guttenbergovitz-light\""
+        "instructions": 'Open Pi, run `/settings` and select "guttenbergovitz", "guttenbergovitz-light", or "guttenbergovitz-royal"',
     },
     "15": {
         "name": "Herdr",
         "dest_dir": None,
         "files": [
             (ROOT / "herdr" / "guttenbergovitz.toml", "guttenbergovitz.toml"),
-            (ROOT / "herdr" / "guttenbergovitz-light.toml", "guttenbergovitz-light.toml")
+            (
+                ROOT / "herdr" / "guttenbergovitz-light.toml",
+                "guttenbergovitz-light.toml",
+            ),
+            (
+                ROOT / "herdr" / "guttenbergovitz-royal.toml",
+                "guttenbergovitz-royal.toml",
+            ),
         ],
-        "instructions": "Config updated. Run `herdr server reload-config` (or the installer does it automatically). To switch variants: `python3 scripts/install_theme.py herdr dark` or `python3 scripts/install_theme.py herdr light`."
+        "instructions": "Config updated. Run `herdr server reload-config` (or the installer does it automatically). To switch variants: `python3 scripts/install_theme.py herdr dark`, `python3 scripts/install_theme.py herdr light`, or `python3 scripts/install_theme.py herdr royal`.",
     },
     "16": {
         "name": "tmux",
         "dest_dir": Path("~/.tmux/themes").expanduser(),
         "files": [
             (ROOT / "tmux" / "guttenbergovitz.tmux.conf", "guttenbergovitz.tmux.conf"),
-            (ROOT / "tmux" / "guttenbergovitz-light.tmux.conf", "guttenbergovitz-light.tmux.conf")
+            (
+                ROOT / "tmux" / "guttenbergovitz-light.tmux.conf",
+                "guttenbergovitz-light.tmux.conf",
+            ),
+            (
+                ROOT / "tmux" / "guttenbergovitz-royal.tmux.conf",
+                "guttenbergovitz-royal.tmux.conf",
+            ),
         ],
-        "instructions": "Add `source-file ~/.tmux/themes/guttenbergovitz.tmux.conf` to your ~/.tmux.conf, then `tmux source-file ~/.tmux.conf`"
+        "instructions": "Add `source-file ~/.tmux/themes/guttenbergovitz.tmux.conf` to your ~/.tmux.conf, then `tmux source-file ~/.tmux.conf`",
     },
     "17": {
         "name": "Claude Code",
         "dest_dir": Path("~/.claude/themes").expanduser(),
         "files": [
             (ROOT / "claude-code" / "guttenbergovitz.json", "guttenbergovitz.json"),
-            (ROOT / "claude-code" / "guttenbergovitz-light.json", "guttenbergovitz-light.json")
+            (
+                ROOT / "claude-code" / "guttenbergovitz-light.json",
+                "guttenbergovitz-light.json",
+            ),
+            (
+                ROOT / "claude-code" / "guttenbergovitz-royal.json",
+                "guttenbergovitz-royal.json",
+            ),
         ],
-        "instructions": "Run `/theme` in Claude Code and select \"Guttenbergovitz\" or \"Guttenbergovitz Light\""
+        "instructions": 'Run `/theme` in Claude Code and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
     },
     "18": {
         "name": "Kimi Code",
         "dest_dir": Path("~/.kimi-code/themes").expanduser(),
         "files": [
             (ROOT / "kimi" / "guttenbergovitz.json", "guttenbergovitz.json"),
-            (ROOT / "kimi" / "guttenbergovitz-light.json", "guttenbergovitz-light.json")
+            (
+                ROOT / "kimi" / "guttenbergovitz-light.json",
+                "guttenbergovitz-light.json",
+            ),
+            (
+                ROOT / "kimi" / "guttenbergovitz-royal.json",
+                "guttenbergovitz-royal.json",
+            ),
         ],
-        "instructions": "Run `/theme` in Kimi Code and select \"Custom: guttenbergovitz\" or \"Custom: guttenbergovitz-light\"\nAlternatively, set `theme = \"guttenbergovitz\"` in ~/.kimi-code/tui.toml"
+        "instructions": 'Run `/theme` in Kimi Code and select "Custom: guttenbergovitz", "Custom: guttenbergovitz-light", or "Custom: guttenbergovitz-royal"\nAlternatively, set `theme = "guttenbergovitz"` in ~/.kimi-code/tui.toml',
     },
     "19": {
         "name": "iTerm",
         "dest_dir": None,
         "files": [
-            (ROOT / "iterm" / "Guttenbergovitz.itermcolors", "Guttenbergovitz.itermcolors"),
-            (ROOT / "iterm" / "Guttenbergovitz-Light.itermcolors", "Guttenbergovitz-Light.itermcolors")
+            (
+                ROOT / "iterm" / "Guttenbergovitz.itermcolors",
+                "Guttenbergovitz.itermcolors",
+            ),
+            (
+                ROOT / "iterm" / "Guttenbergovitz-Light.itermcolors",
+                "Guttenbergovitz-Light.itermcolors",
+            ),
+            (
+                ROOT / "iterm" / "Guttenbergovitz-Royal.itermcolors",
+                "Guttenbergovitz-Royal.itermcolors",
+            ),
         ],
-        "instructions": "Open iTerm2 → Preferences → Profiles → Colors → Color Presets → Import, then select the .itermcolors file"
-    }
+        "instructions": "Open iTerm2 → Preferences → Profiles → Colors → Color Presets → Import, then select the .itermcolors file",
+    },
 }
 
+
 def clear_screen():
-    os.system('clear' if os.name == 'posix' else 'cls')
+    os.system("clear" if os.name == "posix" else "cls")
+
 
 def print_success(message):
     print(f"{GREEN}✔ {message}{RESET}")
 
+
 def print_info(message):
     print(f"{BLUE}ℹ {message}{RESET}")
+
 
 def print_warning(message):
     print(f"{YELLOW}⚠ {message}{RESET}")
 
+
 def print_error(message):
     print(f"{RED}✘ {message}{RESET}")
+
 
 def find_jetbrains_dirs():
     """Scan standard locations for installed JetBrains IDE configuration folders."""
     jb_base = Path("~/Library/Application Support/JetBrains").expanduser()
     if not jb_base.exists():
         return []
-    
+
     dirs = []
     for p in jb_base.iterdir():
-        if p.is_dir() and not p.name.startswith('.'):
+        if p.is_dir() and not p.name.startswith("."):
             dirs.append(p)
     return dirs
+
 
 def merge_herdr_theme(config_path: Path, fragment_path: Path) -> None:
     """Merge the [theme.custom] block from a Herdr theme fragment into config.toml.
@@ -237,10 +369,10 @@ def merge_herdr_theme(config_path: Path, fragment_path: Path) -> None:
     fragment = fragment_path.read_text()
 
     # Extract the body right after the [theme.custom] section header
-    m = re.search(r'(?m)^\[theme\.custom\]\s*$', fragment)
+    m = re.search(r"(?m)^\[theme\.custom\]\s*$", fragment)
     if not m:
         raise ValueError(f"No [theme.custom] section in {fragment_path}")
-    custom_body = fragment[m.end():].strip().splitlines()
+    custom_body = fragment[m.end() :].strip().splitlines()
     new_block = ["[theme.custom]"] + [line for line in custom_body if line.strip()]
 
     theme_name = None
@@ -256,10 +388,10 @@ def merge_herdr_theme(config_path: Path, fragment_path: Path) -> None:
     custom_start = None
     custom_end = len(lines)
     for i, line in enumerate(lines):
-        if re.match(r'^\s*\[theme\.custom\]\s*$', line):
+        if re.match(r"^\s*\[theme\.custom\]\s*$", line):
             custom_start = i
             continue
-        if custom_start is not None and i > custom_start and re.match(r'^\s*\[', line):
+        if custom_start is not None and i > custom_start and re.match(r"^\s*\[", line):
             custom_end = i
             break
 
@@ -270,38 +402,44 @@ def merge_herdr_theme(config_path: Path, fragment_path: Path) -> None:
             lines.append("")
         lines.extend(new_block)
 
-    if theme_name and not any(re.match(r'^\s*\[theme\]\s*$', l) for l in lines):
+    if theme_name and not any(re.match(r"^\s*\[theme\]\s*$", l) for l in lines):
         lines.extend(["", "[theme]", f'name = "{theme_name}"'])
 
     config_path.parent.mkdir(parents=True, exist_ok=True)
     config_path.write_text("\n".join(lines) + "\n")
+
 
 def install_platform(key, variant=None):
     platform = PLATFORMS[key]
     name = platform["name"]
     dest_dir = platform["dest_dir"]
     files = platform["files"]
-    
+
     print(f"\n{BOLD}{CYAN}Installing theme for: {name}...{RESET}")
-    
+
     try:
         if name == "Herdr":
             variant = (variant or "dark").lower()
-            if variant not in ("dark", "light"):
-                print_error(f"Unknown Herdr variant: {variant} (expected 'dark' or 'light')")
+            if variant not in ("dark", "light", "royal"):
+                print_error(
+                    f"Unknown Herdr variant: {variant} (expected 'dark', 'light', or 'royal')"
+                )
                 return
             config_path = Path("~/.config/herdr/config.toml").expanduser()
-            frag_idx = 0 if variant == "dark" else 1
+            frag_idx = {"dark": 0, "light": 1, "royal": 2}[variant]
             merge_herdr_theme(config_path, files[frag_idx][0])
             print_success(f"{name}: Installed successfully! ({config_path}, {variant})")
             print(f"{BOLD}Activation:{RESET} {platform['instructions']}")
-            result = subprocess.run(["herdr", "server", "reload-config"],
-                                    capture_output=True, text=True)
+            result = subprocess.run(
+                ["herdr", "server", "reload-config"], capture_output=True, text=True
+            )
             if result.returncode == 0 and '"status":"applied"' in result.stdout:
                 print_success("Herdr config reloaded, theme is active.")
             else:
-                print_warning("Could not reload the running Herdr server (is it running?). "
-                              "Reload manually with `herdr server reload-config`.")
+                print_warning(
+                    "Could not reload the running Herdr server (is it running?). "
+                    "Reload manually with `herdr server reload-config`."
+                )
             return
 
         if name == "iTerm":
@@ -315,10 +453,14 @@ def install_platform(key, variant=None):
         if name == "JetBrains":
             jb_dirs = find_jetbrains_dirs()
             if not jb_dirs:
-                print_warning("No active JetBrains IDE configuration directories found under ~/Library/Application Support/JetBrains/")
-                print_info("Please import the scheme manually inside your IDE using File -> Settings -> Editor -> Color Scheme -> Import Scheme.")
+                print_warning(
+                    "No active JetBrains IDE configuration directories found under ~/Library/Application Support/JetBrains/"
+                )
+                print_info(
+                    "Please import the scheme manually inside your IDE using File -> Settings -> Editor -> Color Scheme -> Import Scheme."
+                )
                 return
-                
+
             for jb_dir in jb_dirs:
                 colors_dir = jb_dir / "colors"
                 colors_dir.mkdir(parents=True, exist_ok=True)
@@ -326,8 +468,10 @@ def install_platform(key, variant=None):
                     dest = colors_dir / rel_dest
                     shutil.copy2(src, dest)
                     print_success(f"Copied to {jb_dir.name}: {src.name} -> {dest}")
-                    
-            print_success(f"{name}: Installed successfully on {len(jb_dirs)} IDE directories!")
+
+            print_success(
+                f"{name}: Installed successfully on {len(jb_dirs)} IDE directories!"
+            )
             print(f"{BOLD}Activation:{RESET} {platform['instructions']}")
             return
 
@@ -335,25 +479,26 @@ def install_platform(key, variant=None):
         if not dest_dir.exists():
             dest_dir.mkdir(parents=True, exist_ok=True)
             print_info(f"Created directory: {dest_dir}")
-            
+
         for src, rel_dest in files:
             dest = dest_dir / rel_dest
-            
+
             # Ensure nested subdirectories are created (for Neovim colors/ and lua/)
             dest.parent.mkdir(parents=True, exist_ok=True)
-            
+
             shutil.copy2(src, dest)
             print_success(f"Copied: {src.name} -> {dest}")
-            
+
         print_success(f"{name}: Installed successfully!")
         print(f"{BOLD}Activation:{RESET} {platform['instructions']}")
     except Exception as e:
         print_error(f"Error during installation of {name}: {e}")
 
+
 def main():
     clear_screen()
     print(BANNER)
-    
+
     # If platform arguments are passed via command line
     if len(sys.argv) > 1:
         targets = sys.argv[1:]
@@ -366,14 +511,19 @@ def main():
             key = name_to_key.get(target.lower())
             if key:
                 variant = None
-                if target.lower() == "herdr" and i + 1 < len(targets) \
-                        and targets[i + 1].lower() in ("dark", "light"):
+                if (
+                    target.lower() == "herdr"
+                    and i + 1 < len(targets)
+                    and targets[i + 1].lower() in ("dark", "light", "royal")
+                ):
                     variant = targets[i + 1]
                     i += 1
                 install_platform(key, variant)
             else:
                 print_error(f"Unknown platform: {target}")
-                print(f"Available platforms: {', '.join(p['name'] for p in PLATFORMS.values())}")
+                print(
+                    f"Available platforms: {', '.join(p['name'] for p in PLATFORMS.values())}"
+                )
             i += 1
         return
 
@@ -381,17 +531,19 @@ def main():
     while True:
         print(f"\nSelect editors/terminals to install the theme for:")
         for key, p in PLATFORMS.items():
-            dest_label = p['dest_dir'] if p['dest_dir'] is not None else "manual / config merge"
+            dest_label = (
+                p["dest_dir"] if p["dest_dir"] is not None else "manual / config merge"
+            )
             print(f"  {BOLD}{key}{RESET}. {p['name']} ({dest_label})")
         print(f"  {BOLD}A{RESET}. Install for all")
         print(f"  {BOLD}Q{RESET}. Quit")
-        
+
         choice = input(f"\nEnter numbers (e.g. 1 3 4), 'A' or 'Q': ").strip().upper()
-        
-        if choice == 'Q':
+
+        if choice == "Q":
             print("Installation aborted.")
             break
-        elif choice == 'A':
+        elif choice == "A":
             for key in sorted(PLATFORMS.keys(), key=int):
                 install_platform(key)
             break
@@ -403,11 +555,17 @@ def main():
                 continue
             for key in valid_keys:
                 if key == "15":
-                    variant = input("Herdr variant (dark/light, default dark): ").strip().lower() or "dark"
+                    variant = (
+                        input("Herdr variant (dark/light/royal, default dark): ")
+                        .strip()
+                        .lower()
+                        or "dark"
+                    )
                     install_platform(key, variant)
                 else:
                     install_platform(key)
             break
+
 
 if __name__ == "__main__":
     main()

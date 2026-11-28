@@ -1,0 +1,2163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<scheme name="Guttenbergovitz Royal" version="142" parent_scheme="Darcula">
+  <metaInfo>
+    <property name="created">2024-01-04</property>
+    <property name="description">A purple-inspired vintage theme matching royal book printing and jazz aesthetics</property>
+    <property name="ide">JetBrains IDEs</property>
+    <property name="ideVersion">2023.3.0.0</property>
+    <property name="modified">2024-01-04</property>
+    <property name="originalScheme">Guttenbergovitz Royal</property>
+    <property name="vendorMail">guttenbergovitz@github.com</property>
+    <property name="vendorUrl">https://github.com/guttenbergovitz/guttenbergovitz-theme</property>
+  </metaInfo>
+  <colors>
+    <!-- Base Colors -->
+    <option name="ADDED_LINES_COLOR" value="9cb583" />
+    <option name="CARET_COLOR" value="e2d2bc" />
+    <option name="CARET_ROW_COLOR" value="3b2b4a" />
+    <option name="CONSOLE_BACKGROUND_KEY" value="32243f" />
+    <option name="DELETED_LINES_COLOR" value="c47f8a" />
+    <option name="DOCUMENTATION_COLOR" value="32243f" />
+    <option name="ERROR_HINT" value="c47f8a" />
+    <option name="FILESTATUS_ADDED" value="9cb583" />
+    <option name="FILESTATUS_DELETED" value="c47f8a" />
+    <option name="FILESTATUS_MODIFIED" value="d29a72" />
+    <option name="FILESTATUS_IDEA_FILESTATUS_IGNORED" value="4a3d56" />
+    <option name="FILESTATUS_IGNORE.PROJECT_VIEW.IGNORED" value="4a3d56" />
+    <option name="FILESTATUS_RENAMED" value="dcbe8c" />
+    <option name="GUTTER_BACKGROUND" value="32243f" />
+    <option name="INDENT_GUIDE" value="473656" />
+    <option name="LINE_NUMBERS_COLOR" value="9c8fa4" />
+    <option name="METHOD_SEPARATORS_COLOR" value="473656" />
+    <option name="MODIFIED_LINES_COLOR" value="d29a72" />
+    <option name="NOTIFICATION_BACKGROUND" value="32243f" />
+    <option name="QUESTION_HINT" value="d29a72" />
+    <option name="RECURSIVE_CALL_ATTRIBUTES" value="e2d2bc" />
+    <option name="RIGHT_MARGIN_COLOR" value="473656" />
+    <option name="SELECTED_INDENT_GUIDE" value="e2d2bc" />
+    <option name="SELECTED_TEARLINE_COLOR" value="473656" />
+    <option name="SELECTION_BACKGROUND" value="473656" />
+    <option name="SELECTION_FOREGROUND" value="e2d2bc" />
+    <option name="TEARLINE_COLOR" value="473656" />
+    <option name="WHITESPACES" value="473656" />
+
+    <!-- New JetBrains UI Elements -->
+    <option name="EDITOR_GUTTER_BACKGROUND" value="32243f" />
+    <option name="VISUAL_INDENT_GUIDE" value="473656" />
+    <option name="FOLDED_TEXT_BORDER_COLOR" value="473656" />
+    <option name="INFORMATION_HINT" value="281c34" />
+    <option name="WARNING_HINT" value="dcbe8c" />
+
+    <!-- Tool Windows -->
+    <option name="TOOL_WINDOW_BACKGROUND" value="281c34" />
+    <option name="TOOL_WINDOW_HEADER_BACKGROUND" value="281c34" />
+    <option name="TOOL_WINDOW_HEADER_ACTIVE_BACKGROUND" value="281c34" />
+    <option name="TOOL_WINDOW_HEADER_BORDER_BACKGROUND" value="281c34" />
+    <option name="TOOL_WINDOW_TEXT" value="e2d2bc" />
+
+    <!-- Sidebar and Navigation -->
+    <option name="SIDEBAR_COLOR" value="281c34" />
+    <option name="SIDEBAR_HEADING_COLOR" value="281c34" />
+    <option name="NAVIGATION_BAR_BORDER_COLOR" value="281c34" />
+    <option name="NAVIGATION_BAR_SELECTED_BACKGROUND" value="32243f" />
+    <option name="NAVIGATION_BAR_SELECTED_INACTIVE_BACKGROUND" value="281c34" />
+
+    <!-- Tabs -->
+    <option name="TAB_UNDERLINE" value="d29a72" />
+    <option name="TAB_UNDERLINE_INACTIVE" value="473656" />
+    <option name="TABS_BACKGROUND" value="281c34" />
+    <option name="TABS_BORDER_COLOR" value="281c34" />
+
+    <!-- Status Bar -->
+    <option name="STATUSBAR_BACKGROUND" value="281c34" />
+    <option name="STATUSBAR_BORDER_COLOR" value="281c34" />
+    <option name="STATUSBAR_TEXT" value="e2d2bc" />
+    <option name="STATUSBAR_DISABLED_TEXT" value="9c8fa4" />
+
+    <!-- Scrollbars -->
+    <option name="SCROLLBAR_TRACK_COLOR" value="281c34" />
+    <option name="SCROLLBAR_THUMB_COLOR" value="473656" />
+    <option name="SCROLLBAR_THUMB_BORDER_COLOR" value="473656" />
+    <option name="SCROLLBAR_TRACK_BORDER_COLOR" value="281c34" />
+  </colors>
+  <attributes>
+    <!-- Comments -->
+    <option name="DEFAULT_BLOCK_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="DEFAULT_LINE_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="DEFAULT_DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="DEFAULT_DOC_COMMENT_TAG">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="DEFAULT_DOC_MARKUP">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+
+    <!-- Classes and Types -->
+    <option name="DEFAULT_CLASS_NAME">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="DEFAULT_CLASS_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="DEFAULT_INTERFACE_NAME">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="DEFAULT_ENUM_NAME">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="DEFAULT_ENTITY">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="DEFAULT_TYPE_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="DEFAULT_LABEL">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+
+    <!-- Constants and Numbers -->
+    <option name="DEFAULT_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="DEFAULT_PREDEFINED_SYMBOL">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="DEFAULT_STATIC_FIELD">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="DEFAULT_STATIC_METHOD">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="DEFAULT_NUMBER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+
+    <!-- Functions and Methods -->
+    <option name="DEFAULT_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="DEFAULT_FUNCTION_DECLARATION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="DEFAULT_INSTANCE_METHOD">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="DEFAULT_METADATA">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+
+    <!-- Variables and Parameters -->
+    <option name="DEFAULT_IDENTIFIER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_LOCAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_INSTANCE_FIELD">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_GLOBAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_REASSIGNED_LOCAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="EFFECT_COLOR" value="e2d2bc" />
+        <option name="EFFECT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="DEFAULT_REASSIGNED_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="EFFECT_COLOR" value="e2d2bc" />
+        <option name="EFFECT_TYPE" value="1" />
+      </value>
+    </option>
+
+    <!-- Keywords and Operators -->
+    <option name="DEFAULT_KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="DEFAULT_OPERATION_SIGN">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="DEFAULT_BRACES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_BRACKETS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_PARENTHS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_SEMICOLON">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_DOT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="DEFAULT_COMMA">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+
+    <!-- Strings -->
+    <option name="DEFAULT_STRING">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="DEFAULT_VALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="DEFAULT_INVALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d87b87" />
+        <option name="EFFECT_COLOR" value="d87b87" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="DEFAULT_TEMPLATE_LANGUAGE_COLOR">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+
+    <!-- HTML/XML -->
+    <option name="HTML_TAG_NAME">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="HTML_ATTRIBUTE_NAME">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="HTML_ATTRIBUTE_VALUE">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="HTML_ENTITY_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="HTML_TAG">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="XML_TAG_NAME">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="XML_ATTRIBUTE_NAME">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="XML_TAG">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="XML_ENTITY_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+
+    <!-- Markup (Markdown, etc.) -->
+    <option name="MARKDOWN_HEADING">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+        <option name="FONT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="MARKDOWN_LINK_TEXT">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+        <option name="EFFECT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="MARKDOWN_BOLD">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="FONT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="MARKDOWN_ITALIC">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="MARKDOWN_CODE_SPAN">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+        <option name="BACKGROUND" value="281c34" />
+      </value>
+    </option>
+    <option name="MARKDOWN_CODE_BLOCK">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+        <option name="BACKGROUND" value="281c34" />
+      </value>
+    </option>
+
+    <!-- JavaScript/TypeScript -->
+    <option name="JS.KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="JS.FUNCTION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="JS.CLASS">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="JS.GLOBAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="JS.INSTANCE_MEMBER_FUNCTION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="JS.REGEXP">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="TS.CLASS">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="TS.INTERFACE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="TS.TYPE_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+
+    <!-- Python -->
+    <option name="PY.LINE_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="PY.DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="PY.DOC_COMMENT_TAG">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="PY.KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="PY.OPERATION_SIGN">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="PY.BRACES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PY.BRACKETS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PY.PARENTHS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PY.COMMA">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PY.DOT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PY.STRING.U">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="PY.STRING.B">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="PY.FSTRING_FRAGMENT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PY.FSTRING_REPLACEMENT_WRAPPER">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="PY.VALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="PY.INVALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d87b87" />
+        <option name="EFFECT_COLOR" value="d87b87" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="PY.NUMBER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="PY.CLASS_DEFINITION">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="PY.ANNOTATION">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="PY.DECORATOR">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="PY.SELF_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="PY.PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PY.KEYWORD_ARGUMENT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PY.BUILTIN_NAME">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="PY.PREDEFINED_DEFINITION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="PY.PREDEFINED_USAGE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="PY.FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="PY.METHOD_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="PY.FUNC_DEFINITION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+
+    <!-- Go -->
+    <option name="go.keyword">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="go.string">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="go.number">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="go.type.name">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="go.const">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="go.variable">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="go.brackets">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="go.operators">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="go.line.comment">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="go.block.comment">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="GO_LINE_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="GO_BLOCK_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="GO_DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="GO_COMMENT_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="GO_KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="GO_SCOPE_KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="GO_TYPE_GUARD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="GO_OPERATOR">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="GO_BRACES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_BRACKETS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_PARENTHESES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_COMMA">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_DOT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_SEMICOLON">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_STRING">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="GO_VALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="GO_INVALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d87b87" />
+        <option name="EFFECT_COLOR" value="d87b87" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="GO_FORMAT_SPECIFIER">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="GO_NUMBER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_BUILTIN_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="GO_EXPORTED_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="GO_LOCAL_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="GO_EXPORTED_METHOD_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="GO_LOCAL_METHOD_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="GO_EXPORTED_FUNCTION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="GO_LOCAL_FUNCTION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="GO_TYPE_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_BUILTIN_TYPE_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_EXPORTED_TYPE_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_LOCAL_TYPE_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_EXPORTED_STRUCT_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_LOCAL_STRUCT_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_EXPORTED_INTERFACE_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_LOCAL_INTERFACE_REFERENCE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_TYPE_SPECIFICATION">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_PACKAGE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_FUNCTION_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_METHOD_RECEIVER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_LOCAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_PACKAGE_EXPORTED_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_PACKAGE_LOCAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_STRUCT_EXPORTED_MEMBER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_STRUCT_LOCAL_MEMBER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_SHADOWING_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="GO_EXPORTED_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_LOCAL_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="GO_BUILTIN_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="GO_BUILTIN_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="GO_LABEL">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+
+    <!-- Java/Kotlin -->
+    <option name="KOTLIN_LINE_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="KOTLIN_BLOCK_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="KOTLIN_DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="KOTLIN_KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="KOTLIN_OPERATION_SIGN">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="KOTLIN_BRACES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_BRACKETS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_PARENTHESIS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_COMMA">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_DOT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_SEMICOLON">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_COLON">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_STRING">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="KOTLIN_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="KOTLIN_INVALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d87b87" />
+        <option name="EFFECT_COLOR" value="d87b87" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="KOTLIN_NUMBER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_ANNOTATION">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="KOTLIN_BUILTIN_ANNOTATION">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="KOTLIN_CLASS">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_OBJECT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_INTERFACE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_ENUM">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_ENUM_ENTRY">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_TYPE_ALIAS">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_TYPE_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_FUNCTION_DECLARATION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="KOTLIN_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="KOTLIN_EXTENSION_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="KOTLIN_PACKAGE_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="KOTLIN_SUSPEND_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="KOTLIN_CONSTRUCTOR">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="KOTLIN_LOCAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_INSTANCE_PROPERTY">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_PACKAGE_PROPERTY">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_BACKING_FIELD_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_MUTABLE_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="EFFECT_COLOR" value="e2d2bc" />
+        <option name="EFFECT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="KOTLIN_FUNCTION_LITERAL_BRACES_AND_ARROW">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="KOTLIN_LABEL">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_NAMED_ARGUMENT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="KOTLIN_SMART_CAST_RECEIVER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="BACKGROUND" value="3b2b4a" />
+      </value>
+    </option>
+    <option name="KOTLIN_SMART_CAST_VALUE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="BACKGROUND" value="3b2b4a" />
+      </value>
+    </option>
+    <option name="KOTLIN_SMART_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+
+    <!-- New JetBrains UI Elements -->
+    <option name="BREADCRUMBS_CURRENT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="BACKGROUND" value="3b2b4a" />
+      </value>
+    </option>
+    <option name="BREADCRUMBS_DEFAULT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="BREADCRUMBS_HOVERED">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="BACKGROUND" value="473656" />
+      </value>
+    </option>
+    <option name="BREADCRUMBS_INACTIVE">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+      </value>
+    </option>
+    <option name="DELETED_TEXT_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+        <option name="EFFECT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="DEPRECATED_ATTRIBUTES">
+      <value>
+        <option name="EFFECT_COLOR" value="e2d2bc" />
+        <option name="EFFECT_TYPE" value="3" />
+      </value>
+    </option>
+    <option name="DIFF_CONFLICT">
+      <value>
+        <option name="BACKGROUND" value="c47f8a" />
+        <option name="ERROR_STRIPE_COLOR" value="c47f8a" />
+      </value>
+    </option>
+    <option name="DIFF_DELETED">
+      <value>
+        <option name="BACKGROUND" value="c47f8a" />
+        <option name="ERROR_STRIPE_COLOR" value="c47f8a" />
+      </value>
+    </option>
+    <option name="DIFF_INSERTED">
+      <value>
+        <option name="BACKGROUND" value="9cb583" />
+        <option name="ERROR_STRIPE_COLOR" value="9cb583" />
+      </value>
+    </option>
+    <option name="DIFF_MODIFIED">
+      <value>
+        <option name="BACKGROUND" value="d29a72" />
+        <option name="ERROR_STRIPE_COLOR" value="d29a72" />
+      </value>
+    </option>
+    <option name="ERRORS_ATTRIBUTES">
+      <value>
+        <option name="EFFECT_COLOR" value="c47f8a" />
+        <option name="ERROR_STRIPE_COLOR" value="c47f8a" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="FOLDED_TEXT_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+      </value>
+    </option>
+    <option name="FOLLOWED_HYPERLINK_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+        <option name="EFFECT_COLOR" value="9cb583" />
+        <option name="EFFECT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="HYPERLINK_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+        <option name="EFFECT_COLOR" value="9cb583" />
+        <option name="EFFECT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="IDENTIFIER_UNDER_CARET_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="473656" />
+      </value>
+    </option>
+    <option name="INFORMATION_ATTRIBUTES">
+      <value>
+        <option name="EFFECT_COLOR" value="d29a72" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="LOG_ERROR_OUTPUT">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="LOG_WARNING_OUTPUT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="MATCHED_BRACE_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="473656" />
+      </value>
+    </option>
+    <option name="NOT_USED_ELEMENT_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+      </value>
+    </option>
+    <option name="SEARCH_RESULT_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="473656" />
+      </value>
+    </option>
+    <option name="TEXT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="BACKGROUND" value="32243f" />
+      </value>
+    </option>
+    <option name="TEXT_SEARCH_RESULT_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="473656" />
+      </value>
+    </option>
+    <option name="TODO_DEFAULT_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="WARNING_ATTRIBUTES">
+      <value>
+        <option name="EFFECT_COLOR" value="dcbe8c" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="WRITE_IDENTIFIER_UNDER_CARET_ATTRIBUTES">
+      <value>
+        <option name="BACKGROUND" value="473656" />
+      </value>
+    </option>
+    <option name="WRONG_REFERENCES_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+
+    <!-- Rust (RustRover / IntelliJ Rust) -->
+    <option name="org.rust.LINE_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="org.rust.BLOCK_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="org.rust.DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="org.rust.DOC_HEADING">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+        <option name="FONT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="org.rust.DOC_LINK">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="org.rust.DOC_CODE">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="org.rust.DOC_EMPHASIS">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="org.rust.DOC_STRONG">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+        <option name="FONT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="org.rust.KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="org.rust.SELF_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="org.rust.UNSAFE_CODE">
+      <value>
+        <option name="BACKGROUND" value="3b2b4a" />
+      </value>
+    </option>
+    <option name="org.rust.CFG_DISABLED_CODE">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+      </value>
+    </option>
+    <option name="org.rust.OPERATORS">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="org.rust.Q_OPERATOR">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="org.rust.BRACES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.BRACKETS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.PARENTHESES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.COMMA">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.DOT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.SEMICOLON">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.STRING">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="org.rust.BYTE_STRING">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="org.rust.RAW_STRING">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="org.rust.CHAR">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="org.rust.VALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="org.rust.INVALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d87b87" />
+        <option name="EFFECT_COLOR" value="d87b87" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="org.rust.FORMAT_SPECIFIER">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="org.rust.NUMBER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.STRUCT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.ENUM">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.ENUM_VARIANT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.TRAIT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.UNION">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.TYPE_ALIAS">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.TYPE_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.PRIMITIVE_TYPE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.SELF_TYPE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.CRATE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.MODULE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.FUNCTION_DECLARATION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="org.rust.FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="org.rust.METHOD_DECLARATION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="org.rust.METHOD_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="org.rust.ASSOC_FUNCTION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="org.rust.ASSOC_FUNCTION_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="org.rust.MACRO">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="org.rust.PROC_MACRO">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="org.rust.GENERATED_ITEM">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.MUT_BINDING">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+        <option name="EFFECT_COLOR" value="e2d2bc" />
+        <option name="EFFECT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="org.rust.PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.FIELD">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="org.rust.CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.STATIC">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+        <option name="FONT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="org.rust.STATIC_MUT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+        <option name="FONT_TYPE" value="1" />
+        <option name="EFFECT_COLOR" value="dcbe8c" />
+        <option name="EFFECT_TYPE" value="1" />
+      </value>
+    </option>
+    <option name="org.rust.ASSOC_CONSTANT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="org.rust.ATTRIBUTE">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="org.rust.LIFETIME">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="org.rust.LABEL">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="RUST_ATTRIBUTE">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="RUST_LIFETIME">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="RUST_MACRO">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="RUST_MACRO_CALL">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+
+    <!-- Ruby -->
+    <option name="RUBY_SYMBOL">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="RUBY_INSTANCE_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="RUBY_CLASS_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="RUBY_SPECIFIC_CALL">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+
+    <!-- PHP -->
+    <option name="PHP_VAR">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PHP_NAMESPACE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="PHP_ATTRIBUTE">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+
+    <!-- Java -->
+    <option name="JAVA_LINE_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="JAVA_BLOCK_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="JAVA_DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="JAVA_DOC_TAG">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="JAVA_DOC_MARKUP">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="JAVA_KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="JAVA_OPERATION_SIGN">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="JAVA_BRACES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="JAVA_BRACKETS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="JAVA_PARENTH">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="JAVA_COMMA">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="JAVA_DOT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="JAVA_SEMICOLON">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="JAVA_STRING">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="JAVA_VALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="JAVA_INVALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d87b87" />
+        <option name="EFFECT_COLOR" value="d87b87" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="JAVA_NUMBER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="CLASS_NAME_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="INTERFACE_NAME_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="ENUM_NAME_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="ABSTRACT_CLASS_NAME_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="ANONYMOUS_CLASS_NAME_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="RECORD_NAME_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="TYPE_PARAMETER_NAME_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="METHOD_DECLARATION_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="METHOD_CALL_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="STATIC_METHOD_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="CONSTRUCTOR_DECLARATION_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="CONSTRUCTOR_CALL_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="INSTANCE_FIELD_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="INSTANCE_FINAL_FIELD_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="STATIC_FIELD_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="STATIC_FINAL_FIELD_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="LOCAL_VARIABLE_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="PARAMETER_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="LAMBDA_PARAMETER_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="RECORD_COMPONENT_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="ANNOTATION_NAME_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="ANNOTATION_ATTRIBUTE_NAME_ATTRIBUTES">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+
+    <!-- C / C++ (CLion) -->
+    <option name="OC.LINE_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="OC.BLOCK_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="OC.DOC_COMMENT">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="OC.DOC_COMMENT_TAG">
+      <value>
+        <option name="FOREGROUND" value="6f6178" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="OC.KEYWORD">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="OC.OPERATION_SIGN">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="OC.BRACES">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="OC.BRACKETS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="OC.PARENTHS">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="OC.COMMA">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="OC.DOT">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="OC.SEMICOLON">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="OC.DIRECTIVE">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="OC.HEADER_PATH">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="OC.CONDITIONALLY_NOT_COMPILED">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+      </value>
+    </option>
+    <option name="OC.MACRONAME">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="OC.MACRO_PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="OC.STRING">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="OC.VALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="OC.INVALID_STRING_ESCAPE">
+      <value>
+        <option name="FOREGROUND" value="d87b87" />
+        <option name="EFFECT_COLOR" value="d87b87" />
+        <option name="EFFECT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="OC.FORMAT_SPECIFIER">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="OC.NUMBER">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="OC.STRUCT_LIKE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="OC.ENUM">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="OC.ENUM_CONST">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="OC.TYPEDEF">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="OC.TEMPLATE_TYPE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="OC.CONCEPT">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="OC.NAMESPACE">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="OC.LABEL">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="OC.FUNCTION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="OC.FUNCTION_DECLARATION">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="OC.OVERLOADED_OPERATOR">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+    <option name="OC.LOCAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="OC.GLOBAL_VARIABLE">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="OC.PARAMETER">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+    <option name="OC.STRUCT_FIELD">
+      <value>
+        <option name="FOREGROUND" value="e2d2bc" />
+      </value>
+    </option>
+
+    <!-- C# -->
+    <option name="CSHARP_ATTRIBUTE">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="CSHARP_NAMESPACE">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="CSHARP_PREPROCESSOR">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+      </value>
+    </option>
+
+    <!-- Shell/Bash -->
+    <option name="BASH.VAR_USE">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="BASH.VAR_DEF">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="BASH.SHEBANG">
+      <value>
+        <option name="FOREGROUND" value="9c8fa4" />
+        <option name="FONT_TYPE" value="2" />
+      </value>
+    </option>
+    <option name="BASH.INTERNAL_COMMAND">
+      <value>
+        <option name="FOREGROUND" value="d29a72" />
+      </value>
+    </option>
+
+    <!-- YAML -->
+    <option name="YAML_ANCHOR">
+      <value>
+        <option name="FOREGROUND" value="c79bcd" />
+      </value>
+    </option>
+    <option name="YAML_SCALAR_KEY">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="YAML_SCALAR_VALUE">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+
+    <!-- JSON -->
+    <option name="JSON.PROPERTY_KEY">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="JSON.STRING">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+
+    <!-- TOML -->
+    <option name="org.toml.KEY">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+    <option name="org.toml.TABLE_HEADER">
+      <value>
+        <option name="FOREGROUND" value="c47f8a" />
+      </value>
+    </option>
+
+    <!-- CSS -->
+    <option name="CSS.PROPERTY_NAME">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="CSS.PROPERTY_VALUE">
+      <value>
+        <option name="FOREGROUND" value="9cb583" />
+      </value>
+    </option>
+    <option name="CSS.CLASS_NAME">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+    <option name="CSS.ID_SELECTOR">
+      <value>
+        <option name="FOREGROUND" value="dcbe8c" />
+      </value>
+    </option>
+
+    <!-- Regex -->
+    <option name="REGEXP.BRACES">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+    <option name="REGEXP.META">
+      <value>
+        <option name="FOREGROUND" value="93b8b0" />
+      </value>
+    </option>
+  </attributes>
+</scheme> 

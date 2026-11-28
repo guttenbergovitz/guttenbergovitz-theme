@@ -1,0 +1,25 @@
+name: "Guttenbergovitz Royal"
+accent: "#d29a72"
+background: "#32243f"
+cursor: "#e2d2bc"
+details: darker
+foreground: "#e2d2bc"
+terminal_colors:
+  bright:
+    black: "#9c8fa4"
+    blue: "#d29a72"
+    cyan: "#9cb583"
+    green: "#9cb583"
+    magenta: "#c47f8a"
+    red: "#c47f8a"
+    white: "#e2d2bc"
+    yellow: "#dcbe8c"
+  normal:
+    black: "#281c34"
+    blue: "#d29a72"
+    cyan: "#9cb583"
+    green: "#9cb583"
+    magenta: "#c47f8a"
+    red: "#c47f8a"
+    white: "#e2d2bc"
+    yellow: "#dcbe8c"

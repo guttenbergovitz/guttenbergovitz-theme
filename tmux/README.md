@@ -10,6 +10,9 @@ source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz.tmux.conf
 
 # Or light theme
 source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-light.tmux.conf
+
+# Or royal theme
+source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-royal.tmux.conf
 ```
 
 Then reload: `tmux source-file ~/.tmux.conf`

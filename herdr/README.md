@@ -31,11 +31,12 @@ Herdr has no external theme files. Colors are configured inline in `~/.config/he
 make install
 ```
 
-Choose **Herdr** from the list (you'll be asked for the dark or light variant), or pass it directly:
+Choose **Herdr** from the list (you'll be asked for the dark, light, or royal variant), or pass it directly:
 
 ```bash
 python3 scripts/install_theme.py herdr          # dark (default)
 python3 scripts/install_theme.py herdr light    # light
+python3 scripts/install_theme.py herdr royal    # royal
 python3 scripts/install_theme.py herdr dark     # back to dark
 ```
 
@@ -43,7 +44,7 @@ The installer merges the `[theme.custom]` block into your existing `config.toml`
 
 ### Manual Installation
 
-Append the contents of `herdr/guttenbergovitz.toml` (dark) or `herdr/guttenbergovitz-light.toml` (light) to `~/.config/herdr/config.toml`. If you already have a `[theme.custom]` table, replace its contents instead.
+Append the contents of `herdr/guttenbergovitz.toml` (dark), `herdr/guttenbergovitz-light.toml` (light), or `herdr/guttenbergovitz-royal.toml` (royal) to `~/.config/herdr/config.toml`. If you already have a `[theme.custom]` table, replace its contents instead.
 
 ## Activation
 
@@ -53,12 +54,13 @@ The theme applies after reloading the config:
 herdr server reload-config
 ```
 
-## Dark and light variants
+## Dark, light, and Royal variants
 
-Both `herdr/guttenbergovitz.toml` (dark) and `herdr/guttenbergovitz-light.toml` (light) are shipped. Herdr 0.8.0 keeps exactly one active `[theme.custom]` table, and its `auto_switch` (`dark_name`/`light_name`) only selects built-in themes — so the two variants cannot auto-follow your terminal's light/dark appearance. Switch between them with:
+All three fragments are shipped: `herdr/guttenbergovitz.toml` (dark), `herdr/guttenbergovitz-light.toml` (light), and `herdr/guttenbergovitz-royal.toml` (royal). Herdr 0.8.0 keeps exactly one active `[theme.custom]` table, and its `auto_switch` (`dark_name`/`light_name`) only selects built-in themes — so the variants cannot auto-follow your terminal's light/dark appearance. Switch between them with:
 
 ```bash
 python3 scripts/install_theme.py herdr light
+python3 scripts/install_theme.py herdr royal
 python3 scripts/install_theme.py herdr dark
 ```
 

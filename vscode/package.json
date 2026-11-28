@@ -29,6 +29,11 @@
                 "label": "Guttenbergovitz Light",
                 "uiTheme": "vs",
                 "path": "./themes/guttenbergovitz-light-color-theme.json"
+            },
+            {
+                "label": "Guttenbergovitz Royal",
+                "uiTheme": "vs-dark",
+                "path": "./themes/guttenbergovitz-royal-color-theme.json"
             }
         ]
     },
