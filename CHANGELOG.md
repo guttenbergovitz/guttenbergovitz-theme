@@ -5,6 +5,8 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-11-28
+
 ### Added
 - **Royal variant**: Added a purple-toned dark theme variant (`palette.json` `royal`) across every port — VS Code, Neovim, Vim, Helix, Zed, JetBrains (.icls + UI plugin), Kitty, iTerm2, Ghostty, Warp, tmux, Zellij, Claude Code, Pi, Herdr, OpenCode, Kimi Code, and Firefox — with installer support, validation, palette checks, CI coverage, and documentation.
 - **Kimi Code theme**: Added custom themes (`kimi/guttenbergovitz.json` and `kimi/guttenbergovitz-light.json`) covering all built-in color tokens, derived from `palette.json`, with install support in `scripts/install_theme.py`, `validate_kimi()` in `scripts/validate_consistency.py`, palette checks in `scripts/check_palette.py`, CI coverage, and documentation in `kimi/README.md` and `README.md`.

@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Guttenbergovitz",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "description": "A minimalist, ergonomic theme inspired by vintage printing and jazz aesthetics",
   "author": "Guttenbergovitz",
   "browser_specific_settings": {
