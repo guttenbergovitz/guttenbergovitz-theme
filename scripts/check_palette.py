@@ -49,6 +49,7 @@ FILES = [
     ROOT / "pi/guttenbergovitz-royal.json",
     ROOT / "opencode/guttenbergovitz.json",
     ROOT / "opencode/guttenbergovitz-royal.json",
+    ROOT / "kiro-cli/guttenbergovitz.json",
     # AI Tools
     ROOT / "claude-code/guttenbergovitz.json",
     ROOT / "claude-code/guttenbergovitz-light.json",

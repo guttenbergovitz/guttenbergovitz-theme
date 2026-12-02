@@ -44,6 +44,7 @@ jobs:
             'kimi/guttenbergovitz.json',
             'kimi/guttenbergovitz-light.json',
             'kimi/guttenbergovitz-royal.json',
+            'kiro-cli/guttenbergovitz.json',
             'palette.json',
           ]:
               with open(f) as fh:

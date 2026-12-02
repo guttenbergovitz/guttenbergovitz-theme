@@ -21,7 +21,7 @@ A warm, low-contrast color theme inspired by vintage book printing, aged paper, 
 | [Vim](vim/README.md) | [Ghostty](ghostty/README.md) | | [Herdr](herdr/README.md) | |
 | [Helix](helix/README.md) | [Warp](warp/README.md) | | [OpenCode](opencode/README.md) | |
 | [Zed](zed/README.md) | | | [Kimi Code](kimi/README.md) | |
-| [JetBrains](jetbrains/README.md) | | | | |
+| [JetBrains](jetbrains/README.md) | | | [Kiro CLI](kiro-cli/README.md) | |
 
 ## Quick Install
 
@@ -31,7 +31,7 @@ cd guttenbergovitz-theme
 make install
 ```
 
-Interactive CLI installer supporting all 19 platforms. You can also target a single platform directly:
+Interactive CLI installer supporting all 20 platforms. You can also target a single platform directly:
 
 ```bash
 python3 scripts/install_theme.py neovim

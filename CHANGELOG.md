@@ -5,6 +5,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **Kiro CLI theme**: Added `kiro-cli/guttenbergovitz.json` with Dark, Light, and Royal variants, installer support, validation, palette checks, CI coverage, and documentation. Custom themes require Kiro CLI 3.7.1+ with `KIRO_ENABLED_FEATURES='["themes_v2"]'`.
+
 ## [1.5.0] - 2026-11-28
 
 ### Added

@@ -324,6 +324,17 @@ PLATFORMS = {
         ],
         "instructions": "Open iTerm2 → Preferences → Profiles → Colors → Color Presets → Import, then select the .itermcolors file",
     },
+    "20": {
+        "name": "Kiro CLI",
+        "dest_dir": Path("~/.kiro/themes").expanduser(),
+        "files": [
+            (
+                ROOT / "kiro-cli" / "guttenbergovitz.json",
+                "guttenbergovitz.json",
+            ),
+        ],
+        "instructions": "Enable custom themes with `export KIRO_ENABLED_FEATURES='[\"themes_v2\"]'`, then run `kiro-cli _ theme set guttenbergovitz dark` (or `light` / `royal`). See kiro-cli/README.md.",
+    },
 }
 
 

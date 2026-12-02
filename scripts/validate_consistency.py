@@ -1190,6 +1190,128 @@ class ColorValidator:
         )
         return all_ok
 
+    def validate_kiro_cli(self) -> bool:
+        """Validate the Kiro CLI theme variants against the reference palette."""
+        print("\n🔍 Validating Kiro CLI themes...")
+        kiro_file = ROOT / "kiro-cli" / "guttenbergovitz.json"
+
+        if not kiro_file.exists():
+            self.issues.append(
+                {
+                    "severity": "error",
+                    "implementation": "Kiro CLI",
+                    "color_name": "theme file",
+                    "expected": "File exists",
+                    "actual": "NOT FOUND",
+                    "context": str(kiro_file),
+                }
+            )
+            return False
+
+        data = json.loads(kiro_file.read_text())
+        variants = data.get("variants", {})
+        all_ok = True
+
+        for field, expected in (
+            ("version", 1),
+            ("extends", "classic"),
+            ("defaultVariant", "dark"),
+        ):
+            if data.get(field) != expected:
+                self.issues.append(
+                    {
+                        "severity": "error",
+                        "implementation": "Kiro CLI",
+                        "color_name": field,
+                        "expected": expected,
+                        "actual": data.get(field, "MISSING"),
+                        "context": str(kiro_file),
+                    }
+                )
+                all_ok = False
+
+        for variant in VARIANTS:
+            tokens = variants.get(variant)
+            if not isinstance(tokens, dict):
+                self.issues.append(
+                    {
+                        "severity": "error",
+                        "implementation": f"Kiro CLI ({variant})",
+                        "color_name": "variant",
+                        "expected": "Token map present",
+                        "actual": "MISSING",
+                        "context": str(kiro_file),
+                    }
+                )
+                all_ok = False
+                continue
+
+            print(f"  🔍 Validating Kiro CLI theme ({variant})...")
+            palette = self.palette[variant]
+            checks = {
+                "brand": palette["accents"]["orange"],
+                "text": palette["base"]["fg"],
+                "muted": palette["base"]["fg_dim"],
+                "secondary": palette["accents"]["purple"],
+                "accent": palette["accents"]["red"],
+                "prompt": palette["accents"]["red"],
+                "promptAgent": palette["accents"]["orange"],
+                "success": palette["accents"]["green"],
+                "warning": palette["accents"]["yellow"],
+                "attention": palette["accents"]["orange"],
+                "error": palette["accents"]["red"],
+                "info": palette["accents"]["cyan"],
+                "link": palette["accents"]["green"],
+                "code": palette["accents"]["yellow"],
+                "rule": palette["ui"]["border"],
+                "contextUsage.low": palette["accents"]["green"],
+                "contextUsage.medium": palette["accents"]["yellow"],
+                "contextUsage.high": palette["accents"]["red"],
+                "diff.added.fg": palette["git"]["added"],
+                "diff.added.bg": palette["diff"]["add"],
+                "diff.added.gutter": palette["git"]["added"],
+                "diff.removed.fg": palette["git"]["deleted"],
+                "diff.removed.bg": palette["diff"]["delete"],
+                "diff.removed.gutter": palette["git"]["deleted"],
+                "syntax.keyword": palette["semantic"]["keyword"],
+                "syntax.string": palette["semantic"]["string"],
+                "syntax.comment": palette["semantic"]["comment"],
+                "syntax.number": palette["semantic"]["number"],
+                "syntax.function": palette["semantic"]["function"],
+                "syntax.type": palette["semantic"]["type"],
+                "syntax.variable": palette["semantic"]["variable"],
+            }
+
+            unknown = sorted(set(tokens) - set(checks))
+            for token in unknown:
+                self.issues.append(
+                    {
+                        "severity": "error",
+                        "implementation": f"Kiro CLI ({variant})",
+                        "color_name": token,
+                        "expected": "Known Kiro CLI token",
+                        "actual": "UNKNOWN",
+                        "context": str(kiro_file),
+                    }
+                )
+                all_ok = False
+
+            for token, expected in checks.items():
+                if not self.check_color(
+                    f"Kiro CLI ({variant})",
+                    token,
+                    expected,
+                    tokens.get(token, ""),
+                ):
+                    all_ok = False
+
+        print(
+            "  ✅ Kiro CLI themes are consistent"
+            if all_ok
+            else "  ❌ Kiro CLI themes have inconsistencies"
+        )
+        return all_ok
+
     def validate_jetbrains(self) -> bool:
         """Validate both dark and light JetBrains .icls schemes against the palette."""
         print("\n🔍 Validating JetBrains themes...")
@@ -1398,6 +1520,7 @@ class ColorValidator:
         results.append(self.validate_claude_code())
         results.append(self.validate_pi())
         results.append(self.validate_kimi())
+        results.append(self.validate_kiro_cli())
         results.append(self.validate_firefox())
 
         # Print summary
