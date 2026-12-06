@@ -1,0 +1,22 @@
+{
+  "name": "Guttenbergovitz Royal Monochrome",
+  "base": "dark",
+  "overrides": {
+    "background": "#32243f",
+    "text": "#d7d1de",
+    "subtle": "#97939c",
+    "promptBackground": "#281c34",
+    "userMessageBackground": "#3b2b4a",
+    "assistantMessageBackground": "#32243f",
+    "systemMessageBackground": "#281c34",
+    "accentPrimary": "#b1a5bd",
+    "accentSecondary": "#c6bcd1",
+    "success": "#b3aabc",
+    "error": "#9b90a6",
+    "warning": "#c6bcd1",
+    "info": "#bcb3c7",
+    "border": "#403d43",
+    "selection": "#403d43",
+    "highlight": "#b1a5bd"
+  }
+}

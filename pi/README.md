@@ -25,13 +25,16 @@ mkdir -p ~/.pi/agent/themes
 cp pi/guttenbergovitz.json ~/.pi/agent/themes/
 cp pi/guttenbergovitz-light.json ~/.pi/agent/themes/
 cp pi/guttenbergovitz-royal.json ~/.pi/agent/themes/
+cp pi/guttenbergovitz-monochrome.json ~/.pi/agent/themes/
+cp pi/guttenbergovitz-light-monochrome.json ~/.pi/agent/themes/
+cp pi/guttenbergovitz-royal-monochrome.json ~/.pi/agent/themes/
 ```
 
 ### Activation
 
 1. Open Pi
 2. Run `/settings`
-3. Select `guttenbergovitz` (dark), `guttenbergovitz-light`, or `guttenbergovitz-royal` as your theme
+3. Select `guttenbergovitz` (dark), `guttenbergovitz-light`, `guttenbergovitz-royal`, or a `*-monochrome` variant as your theme
 
 Or set it in `~/.pi/agent/settings.json`:
 
@@ -51,3 +54,12 @@ Daylight variant with the same warm character. Background `#f5f3f0`, foreground 
 
 ### Guttenbergovitz Royal
 Purple-toned variant of the dark theme. Background `#32243f`, foreground `#e2d2bc`.
+
+### Guttenbergovitz Monochrome
+Low-saturation tonal variant. Background `#232326`, foreground `#c3c3d0`.
+
+### Guttenbergovitz Light Monochrome
+Warm low-saturation light variant. Background `#f5f3f0`, foreground `#534c41`.
+
+### Guttenbergovitz Royal Monochrome
+Lavender-toned monochrome variant. Background `#32243f`, foreground `#d7d1de`.

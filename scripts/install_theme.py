@@ -39,13 +39,13 @@ PLATFORMS = {
                 "guttenbergovitz-royal.toml",
             ),
         ],
-        "instructions": 'Add `theme = "guttenbergovitz"` (or `theme = "guttenbergovitz-light"` / `"guttenbergovitz-royal"`) to your ~/.config/helix/config.toml',
+        "instructions": 'Add `theme = "guttenbergovitz"` (or `"guttenbergovitz-light"` / `"guttenbergovitz-royal"` / `"guttenbergovitz-monochrome"` / `"guttenbergovitz-light-monochrome"` / `"guttenbergovitz-royal-monochrome"`) to your ~/.config/helix/config.toml',
     },
     "2": {
         "name": "Zed",
         "dest_dir": Path("~/.config/zed/themes").expanduser(),
         "files": [(ROOT / "zed" / "guttenbergovitz.json", "guttenbergovitz.json")],
-        "instructions": 'Open Zed, switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
+        "instructions": 'Open Zed, switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", "Guttenbergovitz Royal", or one of the Monochrome variants',
     },
     "3": {
         "name": "Ghostty",
@@ -55,7 +55,7 @@ PLATFORMS = {
             (ROOT / "ghostty" / "guttenbergovitz-light", "guttenbergovitz-light"),
             (ROOT / "ghostty" / "guttenbergovitz-royal", "guttenbergovitz-royal"),
         ],
-        "instructions": "Add `theme = guttenbergovitz` (or `theme = guttenbergovitz-light` / `guttenbergovitz-royal`) to your ~/.config/ghostty/config",
+        "instructions": "Add `theme = guttenbergovitz` (or `guttenbergovitz-light` / `guttenbergovitz-royal` / `guttenbergovitz-monochrome` / `guttenbergovitz-light-monochrome` / `guttenbergovitz-royal-monochrome`) to your ~/.config/ghostty/config",
     },
     "4": {
         "name": "Kitty",
@@ -71,7 +71,7 @@ PLATFORMS = {
                 "guttenbergovitz-royal.conf",
             ),
         ],
-        "instructions": "Add `include themes/guttenbergovitz.conf` (or `themes/guttenbergovitz-light.conf` / `themes/guttenbergovitz-royal.conf`) to your ~/.config/kitty/kitty.conf",
+        "instructions": "Add `include themes/guttenbergovitz.conf` (or the `-light`, `-royal`, `-monochrome`, `-light-monochrome`, or `-royal-monochrome` file) to your ~/.config/kitty/kitty.conf",
     },
     "5": {
         "name": "Zellij",
@@ -87,7 +87,7 @@ PLATFORMS = {
                 "guttenbergovitz-royal.kdl",
             ),
         ],
-        "instructions": 'Add `theme "guttenbergovitz"` (or `theme "guttenbergovitz-light"` / `theme "guttenbergovitz-royal"`) to your ~/.config/zellij/config.kdl',
+        "instructions": 'Add `theme "guttenbergovitz"` (or `guttenbergovitz-light` / `guttenbergovitz-royal` / `guttenbergovitz-monochrome` / `guttenbergovitz-light-monochrome` / `guttenbergovitz-royal-monochrome`) to your ~/.config/zellij/config.kdl',
     },
     "6": {
         "name": "Vim",
@@ -99,7 +99,7 @@ PLATFORMS = {
                 "guttenbergovitz-royal.vim",
             ),
         ],
-        "instructions": "Open Vim and run `:colorscheme guttenbergovitz` (or `:colorscheme guttenbergovitz-royal`)",
+        "instructions": "Open Vim and run `:colorscheme guttenbergovitz` (or `guttenbergovitz-royal`, `guttenbergovitz-monochrome`, `guttenbergovitz-light-monochrome`, `guttenbergovitz-royal-monochrome`)",
     },
     "7": {
         "name": "Neovim",
@@ -119,7 +119,7 @@ PLATFORMS = {
                 "lua/guttenbergovitz/init.lua",
             ),
         ],
-        "instructions": "Open Neovim and run `:colorscheme guttenbergovitz` (or `:colorscheme guttenbergovitz-light` / `:colorscheme guttenbergovitz-royal`)\nTo enable italicized comments: `vim.g.guttenbergovitz_italics = true`",
+        "instructions": "Open Neovim and run `:colorscheme guttenbergovitz` (or `guttenbergovitz-light`, `guttenbergovitz-royal`, `guttenbergovitz-monochrome`, `guttenbergovitz-light-monochrome`, `guttenbergovitz-royal-monochrome`)\nTo enable italicized comments: `vim.g.guttenbergovitz_italics = true`",
     },
     "8": {
         "name": "VS Code",
@@ -141,7 +141,7 @@ PLATFORMS = {
                 "themes/guttenbergovitz-royal-color-theme.json",
             ),
         ],
-        "instructions": 'Restart VS Code, then switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
+        "instructions": 'Restart VS Code, then switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", "Guttenbergovitz Royal", or one of the Monochrome variants',
     },
     "9": {
         "name": "Kiro",
@@ -163,7 +163,7 @@ PLATFORMS = {
                 "themes/guttenbergovitz-royal-color-theme.json",
             ),
         ],
-        "instructions": 'Restart Kiro, then switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
+        "instructions": 'Restart Kiro, then switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", "Guttenbergovitz Royal", or one of the Monochrome variants',
     },
     "10": {
         "name": "Cursor",
@@ -185,7 +185,7 @@ PLATFORMS = {
                 "themes/guttenbergovitz-royal-color-theme.json",
             ),
         ],
-        "instructions": 'Restart Cursor, then switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
+        "instructions": 'Restart Cursor, then switch themes (`cmd+k cmd+t`) and select "Guttenbergovitz", "Guttenbergovitz Light", "Guttenbergovitz Royal", or one of the Monochrome variants',
     },
     "11": {
         "name": "Warp",
@@ -201,7 +201,7 @@ PLATFORMS = {
                 "guttenbergovitz-royal.yaml",
             ),
         ],
-        "instructions": 'Open Warp, navigate to Settings → Appearance → Theme, and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
+        "instructions": 'Open Warp, navigate to Settings → Appearance → Theme, and select "Guttenbergovitz", "Guttenbergovitz Light", "Guttenbergovitz Royal", or one of the Monochrome variants',
     },
     "12": {
         "name": "JetBrains",
@@ -217,7 +217,7 @@ PLATFORMS = {
                 "Guttenbergovitz-Royal.icls",
             ),
         ],
-        "instructions": 'Restart your IDE, navigate to Settings → Editor → Color Scheme, and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"\nTo build/install the UI Theme plugin, run: make zip.jetbrains-ui',
+        "instructions": 'Restart your IDE, navigate to Settings → Editor → Color Scheme, and select "Guttenbergovitz", "Guttenbergovitz Light", "Guttenbergovitz Royal", or one of the Monochrome variants\nTo build/install the UI Theme plugin, run: make zip.jetbrains-ui',
     },
     "13": {
         "name": "OpenCode",
@@ -229,7 +229,7 @@ PLATFORMS = {
                 "guttenbergovitz-royal.json",
             ),
         ],
-        "instructions": 'Open OpenCode, then switch themes and select "Guttenbergovitz" or "Guttenbergovitz Royal"',
+        "instructions": 'Open OpenCode, then switch themes and select "Guttenbergovitz", "Guttenbergovitz Royal", "Guttenbergovitz Monochrome", or "Guttenbergovitz Royal Monochrome"',
     },
     "14": {
         "name": "Pi",
@@ -239,7 +239,7 @@ PLATFORMS = {
             (ROOT / "pi" / "guttenbergovitz-light.json", "guttenbergovitz-light.json"),
             (ROOT / "pi" / "guttenbergovitz-royal.json", "guttenbergovitz-royal.json"),
         ],
-        "instructions": 'Open Pi, run `/settings` and select "guttenbergovitz", "guttenbergovitz-light", or "guttenbergovitz-royal"',
+        "instructions": 'Open Pi, run `/settings` and select `guttenbergovitz`, `guttenbergovitz-light`, `guttenbergovitz-royal`, or a `*-monochrome` variant',
     },
     "15": {
         "name": "Herdr",
@@ -255,7 +255,7 @@ PLATFORMS = {
                 "guttenbergovitz-royal.toml",
             ),
         ],
-        "instructions": "Config updated. Run `herdr server reload-config` (or the installer does it automatically). To switch variants: `python3 scripts/install_theme.py herdr dark`, `python3 scripts/install_theme.py herdr light`, or `python3 scripts/install_theme.py herdr royal`.",
+        "instructions": "Config updated. Run `herdr server reload-config` (or the installer does it automatically). To switch variants use e.g. `python3 scripts/install_theme.py herdr monochrome`, `... herdr light-monochrome`, or `... herdr royal-monochrome`.",
     },
     "16": {
         "name": "tmux",
@@ -271,7 +271,7 @@ PLATFORMS = {
                 "guttenbergovitz-royal.tmux.conf",
             ),
         ],
-        "instructions": "Add `source-file ~/.tmux/themes/guttenbergovitz.tmux.conf` to your ~/.tmux.conf, then `tmux source-file ~/.tmux.conf`",
+        "instructions": "Add `source-file ~/.tmux/themes/guttenbergovitz.tmux.conf` (or a Monochrome variant) to your ~/.tmux.conf, then `tmux source-file ~/.tmux.conf`",
     },
     "17": {
         "name": "Claude Code",
@@ -287,7 +287,7 @@ PLATFORMS = {
                 "guttenbergovitz-royal.json",
             ),
         ],
-        "instructions": 'Run `/theme` in Claude Code and select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal"',
+        "instructions": 'Run `/theme` in Claude Code and select "Guttenbergovitz", "Guttenbergovitz Light", "Guttenbergovitz Royal", or one of the Monochrome variants',
     },
     "18": {
         "name": "Kimi Code",
@@ -303,7 +303,7 @@ PLATFORMS = {
                 "guttenbergovitz-royal.json",
             ),
         ],
-        "instructions": 'Run `/theme` in Kimi Code and select "Custom: guttenbergovitz", "Custom: guttenbergovitz-light", or "Custom: guttenbergovitz-royal"\nAlternatively, set `theme = "guttenbergovitz"` in ~/.kimi-code/tui.toml',
+        "instructions": 'Run `/theme` in Kimi Code and select a `guttenbergovitz` variant, including the Monochrome files\nAlternatively, set `theme = "guttenbergovitz"` in ~/.kimi-code/tui.toml',
     },
     "19": {
         "name": "iTerm",
@@ -333,9 +333,92 @@ PLATFORMS = {
                 "guttenbergovitz.json",
             ),
         ],
-        "instructions": "Enable custom themes with `export KIRO_ENABLED_FEATURES='[\"themes_v2\"]'`, then run `kiro-cli _ theme set guttenbergovitz dark` (or `light` / `royal`). See kiro-cli/README.md.",
+        "instructions": "Enable custom themes with `export KIRO_ENABLED_FEATURES='[\"themes_v2\"]'`, then run `kiro-cli _ theme set guttenbergovitz dark` (or `light`, `royal`, `monochrome`, `light-monochrome`, `royal-monochrome`). See kiro-cli/README.md.",
     },
 }
+
+
+# Add monochrome variants to every platform whose theme files are separate.
+MONO_SUFFIXES = ("monochrome", "light-monochrome", "royal-monochrome")
+MONO_FILE_SPECS = {
+    "1": ("helix", "guttenbergovitz{suffix}.toml", "guttenbergovitz{suffix}.toml"),
+    "3": ("ghostty", "guttenbergovitz{suffix}", "guttenbergovitz{suffix}"),
+    "4": ("kitty", "guttenbergovitz{suffix}.conf", "guttenbergovitz{suffix}.conf"),
+    "5": ("zellij", "guttenbergovitz{suffix}.kdl", "guttenbergovitz{suffix}.kdl"),
+    "6": ("vim/colors", "guttenbergovitz{suffix}.vim", "guttenbergovitz{suffix}.vim"),
+    "8": (
+        "vscode/themes",
+        "guttenbergovitz{suffix}-color-theme.json",
+        "themes/guttenbergovitz{suffix}-color-theme.json",
+    ),
+    "9": (
+        "vscode/themes",
+        "guttenbergovitz{suffix}-color-theme.json",
+        "themes/guttenbergovitz{suffix}-color-theme.json",
+    ),
+    "10": (
+        "vscode/themes",
+        "guttenbergovitz{suffix}-color-theme.json",
+        "themes/guttenbergovitz{suffix}-color-theme.json",
+    ),
+    "11": ("warp", "guttenbergovitz{suffix}.yaml", "guttenbergovitz{suffix}.yaml"),
+    "12": ("jetbrains", "Guttenbergovitz{suffix}.icls", "Guttenbergovitz{suffix}.icls"),
+    "13": ("opencode", "guttenbergovitz{suffix}.json", "guttenbergovitz{suffix}.json"),
+    "14": ("pi", "guttenbergovitz{suffix}.json", "guttenbergovitz{suffix}.json"),
+    "15": ("herdr", "guttenbergovitz{suffix}.toml", "guttenbergovitz{suffix}.toml"),
+    "16": (
+        "tmux",
+        "guttenbergovitz{suffix}.tmux.conf",
+        "guttenbergovitz{suffix}.tmux.conf",
+    ),
+    "17": (
+        "claude-code",
+        "guttenbergovitz{suffix}.json",
+        "guttenbergovitz{suffix}.json",
+    ),
+    "18": ("kimi", "guttenbergovitz{suffix}.json", "guttenbergovitz{suffix}.json"),
+}
+
+# Display suffixes used by the hand-written JetBrains and iTerm filenames.
+MONO_DISPLAY_SUFFIX = {
+    "monochrome": "Monochrome",
+    "light-monochrome": "Light-Monochrome",
+    "royal-monochrome": "Royal-Monochrome",
+}
+
+for _key, (_src_dir, _src_fmt, _dst_fmt) in MONO_FILE_SPECS.items():
+    _files = PLATFORMS[_key]["files"]
+    for _mono in MONO_SUFFIXES:
+        if _key == "13" and _mono == "light-monochrome":
+            # OpenCode's standard monochrome file already contains both
+            # dark and light slots, so there is no separate light-only file.
+            continue
+        _suffix = f"-{_mono}"
+        if _key == "12":
+            _suffix = f"-{MONO_DISPLAY_SUFFIX[_mono]}"
+        _files.append(
+            (
+                ROOT / _src_dir / _src_fmt.format(suffix=_suffix),
+                _dst_fmt.format(suffix=_suffix),
+            )
+        )
+
+# Neovim wrapper files and iTerm presets need their own names.
+for _mono in MONO_SUFFIXES:
+    PLATFORMS["7"]["files"].append(
+        (
+            ROOT / "colors" / f"guttenbergovitz-{_mono}.lua",
+            f"colors/guttenbergovitz-{_mono}.lua",
+        )
+    )
+    PLATFORMS["19"]["files"].append(
+        (
+            ROOT
+            / "iterm"
+            / f"Guttenbergovitz-{MONO_DISPLAY_SUFFIX[_mono]}.itermcolors",
+            f"Guttenbergovitz-{MONO_DISPLAY_SUFFIX[_mono]}.itermcolors",
+        )
+    )
 
 
 def clear_screen():
@@ -431,13 +514,27 @@ def install_platform(key, variant=None):
     try:
         if name == "Herdr":
             variant = (variant or "dark").lower()
-            if variant not in ("dark", "light", "royal"):
+            if variant not in (
+                "dark",
+                "light",
+                "royal",
+                "monochrome",
+                "light-monochrome",
+                "royal-monochrome",
+            ):
                 print_error(
-                    f"Unknown Herdr variant: {variant} (expected 'dark', 'light', or 'royal')"
+                    f"Unknown Herdr variant: {variant} (expected 'dark', 'light', 'royal', 'monochrome', 'light-monochrome', or 'royal-monochrome')"
                 )
                 return
             config_path = Path("~/.config/herdr/config.toml").expanduser()
-            frag_idx = {"dark": 0, "light": 1, "royal": 2}[variant]
+            frag_idx = {
+                "dark": 0,
+                "light": 1,
+                "royal": 2,
+                "monochrome": 3,
+                "light-monochrome": 4,
+                "royal-monochrome": 5,
+            }[variant]
             merge_herdr_theme(config_path, files[frag_idx][0])
             print_success(f"{name}: Installed successfully! ({config_path}, {variant})")
             print(f"{BOLD}Activation:{RESET} {platform['instructions']}")
@@ -525,7 +622,15 @@ def main():
                 if (
                     target.lower() == "herdr"
                     and i + 1 < len(targets)
-                    and targets[i + 1].lower() in ("dark", "light", "royal")
+                    and targets[i + 1].lower()
+                    in (
+                        "dark",
+                        "light",
+                        "royal",
+                        "monochrome",
+                        "light-monochrome",
+                        "royal-monochrome",
+                    )
                 ):
                     variant = targets[i + 1]
                     i += 1
@@ -567,7 +672,9 @@ def main():
             for key in valid_keys:
                 if key == "15":
                     variant = (
-                        input("Herdr variant (dark/light/royal, default dark): ")
+                        input(
+                            "Herdr variant (dark/light/royal/monochrome/light-monochrome/royal-monochrome, default dark): "
+                        )
                         .strip()
                         .lower()
                         or "dark"

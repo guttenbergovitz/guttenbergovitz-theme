@@ -26,8 +26,8 @@ if exists('syntax_on')
 endif
 
 " Determine variant: explicit g:guttenbergovitz_variant wins over 'background'
-if exists('g:guttenbergovitz_variant') && g:guttenbergovitz_variant ==# 'royal'
-    let s:variant = 'royal'
+if exists('g:guttenbergovitz_variant') && index(['light', 'royal', 'monochrome', 'light-monochrome', 'royal-monochrome'], g:guttenbergovitz_variant) >= 0
+    let s:variant = g:guttenbergovitz_variant
 elseif &background ==# 'light'
     let s:variant = 'light'
 else
@@ -35,12 +35,10 @@ else
 endif
 
 " Set colorscheme name
-if s:variant ==# 'light'
-    let g:colors_name = 'guttenbergovitz-light'
-elseif s:variant ==# 'royal'
-    let g:colors_name = 'guttenbergovitz-royal'
-else
+if s:variant ==# 'dark'
     let g:colors_name = 'guttenbergovitz'
+else
+    let g:colors_name = 'guttenbergovitz-' . s:variant
 endif
 
 " Enable true color support
@@ -151,6 +149,159 @@ elseif s:variant ==# 'royal'
             \ 'none': 'NONE'
         \ }
     " <<< variant: royal
+elseif s:variant ==# 'monochrome'
+    " >>> variant: monochrome
+        let s:colors = {
+            \ 'bg': '#232326',
+            \ 'bg_dark': '#1d1d20',
+            \ 'bg_light': '#2a2a2d',
+            \ 'fg': '#c3c3d0',
+            \ 'fg_dark': '#9d9da8',
+            \ 'fg_light': '#d2d2e3',
+            \ 'red': '#7e7e93',
+            \ 'green': '#9d9cae',
+            \ 'yellow': '#b5b5ca',
+            \ 'blue': '#8a8aa0',
+            \ 'orange': '#a8a8c0',
+            \ 'purple': '#908fa9',
+            \ 'cyan': '#a3a2b6',
+            \ 'selection': '#3a3a3f',
+            \ 'comment': '#606067',
+            \ 'cursor': '#c3c3d0',
+            \ 'border': '#3a3a3f',
+            \ 'error': '#8685a7',
+            \ 'warn': '#a5a4c3',
+            \ 'info': '#9999b1',
+            \ 'hint': '#bbbbd1',
+            \ 'ok': '#b1b1cd',
+            \ 'diff_add': '#37363f',
+            \ 'diff_delete': '#313137',
+            \ 'diff_change': '#3a3a41',
+            \ 'diff_text': '#494952',
+            \ 'git_add': '#9d9cae',
+            \ 'git_change': '#b5b5ca',
+            \ 'git_delete': '#7e7e93',
+            \ 't_black': '#1d1d20',
+            \ 't_red': '#7e7e93',
+            \ 't_green': '#9d9cae',
+            \ 't_yellow': '#b5b5ca',
+            \ 't_blue': '#aaaac2',
+            \ 't_magenta': '#908fa9',
+            \ 't_cyan': '#a3a2b6',
+            \ 't_white': '#c3c3d0',
+            \ 't_bright_black': '#6e6e76',
+            \ 't_bright_red': '#8d8ca5',
+            \ 't_bright_green': '#adadc2',
+            \ 't_bright_yellow': '#cccce0',
+            \ 't_bright_blue': '#bbbbd3',
+            \ 't_bright_magenta': '#9c9bb7',
+            \ 't_bright_cyan': '#afafc4',
+            \ 't_bright_white': '#d2d2e3',
+            \ 'none': 'NONE'
+        \ }
+    " <<< variant: monochrome
+elseif s:variant ==# 'light-monochrome'
+    " >>> variant: light-monochrome
+        let s:colors = {
+            \ 'bg': '#f5f3f0',
+            \ 'bg_dark': '#eae8e5',
+            \ 'bg_light': '#ffffff',
+            \ 'fg': '#534c41',
+            \ 'fg_dark': '#746e63',
+            \ 'fg_light': '#342d21',
+            \ 'red': '#6b5f4c',
+            \ 'green': '#877c6b',
+            \ 'yellow': '#8f816d',
+            \ 'blue': '#7d6f5b',
+            \ 'orange': '#958772',
+            \ 'purple': '#837560',
+            \ 'cyan': '#968a7a',
+            \ 'selection': '#e9e6e2',
+            \ 'comment': '#a29e98',
+            \ 'cursor': '#534c41',
+            \ 'border': '#d9d6d2',
+            \ 'error': '#7f6b4d',
+            \ 'warn': '#b7a588',
+            \ 'info': '#867863',
+            \ 'hint': '#968a78',
+            \ 'ok': '#897b65',
+            \ 'diff_add': '#f0ede8',
+            \ 'diff_delete': '#edeae4',
+            \ 'diff_change': '#f2efea',
+            \ 'diff_text': '#ebe6e0',
+            \ 'git_add': '#877c6b',
+            \ 'git_change': '#8f816d',
+            \ 'git_delete': '#6b5f4c',
+            \ 't_black': '#342d21',
+            \ 't_red': '#6b5f4c',
+            \ 't_green': '#877c6b',
+            \ 't_yellow': '#8f816d',
+            \ 't_blue': '#7d6f5b',
+            \ 't_magenta': '#837560',
+            \ 't_cyan': '#968a7a',
+            \ 't_white': '#746e63',
+            \ 't_bright_black': '#534c41',
+            \ 't_bright_red': '#98866b',
+            \ 't_bright_green': '#9d907d',
+            \ 't_bright_yellow': '#bcab92',
+            \ 't_bright_blue': '#9c8d76',
+            \ 't_bright_magenta': '#94846b',
+            \ 't_bright_cyan': '#a99d8a',
+            \ 't_bright_white': '#f5f3f0',
+            \ 'none': 'NONE'
+        \ }
+    " <<< variant: light-monochrome
+elseif s:variant ==# 'royal-monochrome'
+    " >>> variant: royal-monochrome
+        let s:colors = {
+            \ 'bg': '#32243f',
+            \ 'bg_dark': '#281c34',
+            \ 'bg_light': '#3b2b4a',
+            \ 'fg': '#d7d1de',
+            \ 'fg_dark': '#aaa5b0',
+            \ 'fg_light': '#e5deed',
+            \ 'red': '#9b90a6',
+            \ 'green': '#b3aabc',
+            \ 'yellow': '#c6bcd1',
+            \ 'blue': '#aa9fb7',
+            \ 'orange': '#b1a5bd',
+            \ 'purple': '#bbaec9',
+            \ 'cyan': '#bcb3c7',
+            \ 'selection': '#403d43',
+            \ 'comment': '#6b676f',
+            \ 'cursor': '#d7d1de',
+            \ 'border': '#403d43',
+            \ 'error': '#a494b4',
+            \ 'warn': '#bfb0ce',
+            \ 'info': '#ada2b9',
+            \ 'hint': '#c3b9cd',
+            \ 'ok': '#c8bbd6',
+            \ 'diff_add': '#3c3742',
+            \ 'diff_delete': '#39343e',
+            \ 'diff_change': '#3e3943',
+            \ 'diff_text': '#4b4552',
+            \ 'git_add': '#b3aabc',
+            \ 'git_change': '#c6bcd1',
+            \ 'git_delete': '#9b90a6',
+            \ 't_black': '#281c34',
+            \ 't_red': '#9b90a6',
+            \ 't_green': '#b3aabc',
+            \ 't_yellow': '#c6bcd1',
+            \ 't_blue': '#b1a5bd',
+            \ 't_magenta': '#bbaec9',
+            \ 't_cyan': '#bcb3c7',
+            \ 't_white': '#d7d1de',
+            \ 't_bright_black': '#97939c',
+            \ 't_bright_red': '#ab9fb8',
+            \ 't_bright_green': '#c3b9ce',
+            \ 't_bright_yellow': '#ddd3e7',
+            \ 't_bright_blue': '#cdc2da',
+            \ 't_bright_magenta': '#b8abc6',
+            \ 't_bright_cyan': '#c9bfd5',
+            \ 't_bright_white': '#e5deed',
+            \ 'none': 'NONE'
+        \ }
+    " <<< variant: royal-monochrome
 else
     " >>> variant: dark
         let s:colors = {

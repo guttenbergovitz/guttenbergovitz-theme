@@ -2,7 +2,7 @@
 """
 Unified theme generator from palette.json.
 Generates terminal themes (Kitty, Ghostty, Warp, Zellij, iTerm) and renders
-editor templates (VS Code, Cursor, Kiro, Zed) for both dark and light variants.
+editor templates (VS Code, Cursor, Kiro, Zed) for every palette variant.
 """
 
 import copy
@@ -14,7 +14,14 @@ ROOT = Path(__file__).resolve().parents[1]
 PALETTE_FILE = ROOT / "palette.json"
 TEMPLATES_DIR = ROOT / "templates"
 
-VARIANTS = ("dark", "light", "royal")
+VARIANTS = (
+    "dark",
+    "light",
+    "royal",
+    "monochrome",
+    "light-monochrome",
+    "royal-monochrome",
+)
 
 
 def variant_suffix(variant: str) -> str:
@@ -28,12 +35,24 @@ def variant_name(variant: str) -> str:
         "dark": "Guttenbergovitz",
         "light": "Guttenbergovitz Light",
         "royal": "Guttenbergovitz Royal",
+        "monochrome": "Guttenbergovitz Monochrome",
+        "light-monochrome": "Guttenbergovitz Light Monochrome",
+        "royal-monochrome": "Guttenbergovitz Royal Monochrome",
     }[variant]
 
 
 def is_light(variant: str) -> bool:
-    """Royal is a dark-like variant; only light uses light UI semantics."""
-    return variant == "light"
+    """Royal and Monochrome are dark-like; Light variants use light UI semantics."""
+    return variant in ("light", "light-monochrome")
+
+
+def template_variant(variant: str) -> str:
+    """Return the base palette variant whose editor template best fits the variant."""
+    if variant in ("light", "light-monochrome"):
+        return "light"
+    if variant in ("royal", "royal-monochrome"):
+        return "royal"
+    return "dark"
 
 
 # plist templates for iTerm colors generation
@@ -631,13 +650,15 @@ def main():
     # 2. Render Editor Themes from Templates
     print("\nRendering editor themes from templates...")
 
-    # VS Code (dark, light, royal)
+    # VS Code (dark, light, royal, monochrome variants)
     for variant in VARIANTS:
         suffix = variant_suffix(variant)
-        tmpl_file = TEMPLATES_DIR / f"vscode-{variant}.json.tmpl"
+        tmpl_variant = template_variant(variant)
+        tmpl_file = TEMPLATES_DIR / f"vscode-{tmpl_variant}.json.tmpl"
         if tmpl_file.exists():
             tmpl_data = json.loads(tmpl_file.read_text())
             rendered = render_template_obj(tmpl_data, palette, variant)
+            rendered["name"] = variant_name(variant)
             dest_file = (
                 ROOT / "vscode" / "themes" / f"guttenbergovitz{suffix}-color-theme.json"
             )
@@ -654,6 +675,16 @@ def main():
     opencode_royal_path = opencode_dir / "guttenbergovitz-royal.json"
     opencode_royal_path.write_text(generate_opencode(palette, ("royal", "royal")))
     print(f"  ✔ OpenCode Royal: {opencode_royal_path.name}")
+    opencode_mono_path = opencode_dir / "guttenbergovitz-monochrome.json"
+    opencode_mono_path.write_text(
+        generate_opencode(palette, ("monochrome", "light-monochrome"))
+    )
+    print(f"  ✔ OpenCode Monochrome: {opencode_mono_path.name}")
+    opencode_royal_mono_path = opencode_dir / "guttenbergovitz-royal-monochrome.json"
+    opencode_royal_mono_path.write_text(
+        generate_opencode(palette, ("royal-monochrome", "royal-monochrome"))
+    )
+    print(f"  ✔ OpenCode Royal Monochrome: {opencode_royal_mono_path.name}")
 
     # 4. Generate Firefox Themes
     print("\nGenerating Firefox themes...")
@@ -668,24 +699,43 @@ def main():
     zed_tmpl_file = TEMPLATES_DIR / "zed.json.tmpl"
     if zed_tmpl_file.exists():
         zed_tmpl = json.loads(zed_tmpl_file.read_text())
-        royal_source = next(
+        zed_source = next(
             theme
             for theme in zed_tmpl.get("themes", [])
             if theme.get("appearance") == "dark"
         )
-        royal_style_template = copy.deepcopy(royal_source["style"])
+        zed_light_source = next(
+            theme
+            for theme in zed_tmpl.get("themes", [])
+            if theme.get("appearance") == "light"
+        )
+        zed_style_template = copy.deepcopy(zed_source["style"])
+        zed_light_style_template = copy.deepcopy(zed_light_source["style"])
 
         for theme in zed_tmpl.get("themes", []):
             theme_variant = theme.get("appearance", "dark")
             theme["style"] = render_template_obj(theme["style"], palette, theme_variant)
 
-        royal_theme = copy.deepcopy(royal_source)
+        royal_theme = copy.deepcopy(zed_source)
         royal_theme["name"] = variant_name("royal")
         royal_theme["appearance"] = "dark"
-        royal_theme["style"] = render_template_obj(
-            royal_style_template, palette, "royal"
-        )
+        royal_theme["style"] = render_template_obj(zed_style_template, palette, "royal")
         zed_tmpl.setdefault("themes", []).append(royal_theme)
+
+        for mono_variant in ("monochrome", "light-monochrome", "royal-monochrome"):
+            source = zed_light_source if is_light(mono_variant) else zed_source
+            style_template = (
+                zed_light_style_template
+                if is_light(mono_variant)
+                else zed_style_template
+            )
+            mono_theme = copy.deepcopy(source)
+            mono_theme["name"] = variant_name(mono_variant)
+            mono_theme["appearance"] = "light" if is_light(mono_variant) else "dark"
+            mono_theme["style"] = render_template_obj(
+                style_template, palette, mono_variant
+            )
+            zed_tmpl.setdefault("themes", []).append(mono_theme)
 
         dest_file = ROOT / "zed" / "guttenbergovitz.json"
         dest_file.write_text(json.dumps(zed_tmpl, indent=4))

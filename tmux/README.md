@@ -13,6 +13,11 @@ source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-light.tmux.conf
 
 # Or royal theme
 source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-royal.tmux.conf
+
+# Or a monochrome theme
+source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-monochrome.tmux.conf
+source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-light-monochrome.tmux.conf
+source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-royal-monochrome.tmux.conf
 ```
 
 Then reload: `tmux source-file ~/.tmux.conf`

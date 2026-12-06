@@ -1,0 +1,26 @@
+{
+  "name": "guttenbergovitz-light-monochrome",
+  "displayName": "Guttenbergovitz Light Monochrome",
+  "base": "light",
+  "colors": {
+    "primary": "#958772",
+    "accent": "#968a7a",
+    "text": "#534c41",
+    "textStrong": "#342d21",
+    "textDim": "#746e63",
+    "textMuted": "#a29e98",
+    "border": "#d9d6d2",
+    "borderFocus": "#958772",
+    "success": "#897b65",
+    "warning": "#b7a588",
+    "error": "#7f6b4d",
+    "diffAdded": "#877c6b",
+    "diffRemoved": "#6b5f4c",
+    "diffAddedStrong": "#897b65",
+    "diffRemovedStrong": "#6b5f4c",
+    "diffGutter": "#a29e98",
+    "diffMeta": "#746e63",
+    "roleUser": "#8f816d",
+    "shellMode": "#837560"
+  }
+}

@@ -2,7 +2,7 @@
 
 > *"It's not the notes you play, it's the notes you don't play."* — Miles Davis
 
-A warm, low-contrast color theme inspired by vintage book printing, aged paper, and late-night jazz aesthetics. Designed to cut harsh blue light and visual noise without sacrificing clarity — available in **Dark**, **Light**, and purple-toned **Royal** variants across 20 editors, terminals, multiplexers, browsers, and AI coding tools.
+A warm, low-contrast color theme inspired by vintage book printing, aged paper, and late-night jazz aesthetics. Designed to cut harsh blue light and visual noise without sacrificing clarity — available in **Dark**, **Light**, purple-toned **Royal**, and low-saturation **Monochrome** variants across 20 editors, terminals, multiplexers, browsers, and AI coding tools.
 
 ---
 
@@ -82,11 +82,57 @@ python3 scripts/install_theme.py herdr light
 | ![#c79bcd](https://placehold.co/16x16/c79bcd/c79bcd.png) | `#c79bcd` | Booleans, attributes, decorators |
 | ![#93b8b0](https://placehold.co/16x16/93b8b0/93b8b0.png) | `#93b8b0` | Macros, regex |
 
+### Monochrome
+
+Low-saturation tonal siblings derived from each parent background hue. Lightness relationships are preserved, so contrast stays familiar while hue noise disappears.
+
+**Monochrome (dark)**
+
+| Swatch | Hex | Role |
+|--------|-----|------|
+| ![#232326](https://placehold.co/16x16/232326/232326.png) | `#232326` | Background |
+| ![#c3c3d0](https://placehold.co/16x16/c3c3d0/c3c3d0.png) | `#c3c3d0` | Foreground, variables, punctuation |
+| ![#606067](https://placehold.co/16x16/606067/606067.png) | `#606067` | Comments, docstrings *(italic)* |
+| ![#7e7e93](https://placehold.co/16x16/7e7e93/7e7e93.png) | `#7e7e93` | Keywords, operators, tags |
+| ![#9d9cae](https://placehold.co/16x16/9d9cae/9d9cae.png) | `#9d9cae` | Strings |
+| ![#b5b5ca](https://placehold.co/16x16/b5b5ca/b5b5ca.png) | `#b5b5ca` | Types, classes, constants, numbers |
+| ![#a8a8c0](https://placehold.co/16x16/a8a8c0/a8a8c0.png) | `#a8a8c0` | Functions, methods |
+| ![#908fa9](https://placehold.co/16x16/908fa9/908fa9.png) | `#908fa9` | Booleans, attributes, decorators |
+| ![#a3a2b6](https://placehold.co/16x16/a3a2b6/a3a2b6.png) | `#a3a2b6` | Macros, regex |
+
+**Light Monochrome**
+
+| Swatch | Hex | Role |
+|--------|-----|------|
+| ![#f5f3f0](https://placehold.co/16x16/f5f3f0/f5f3f0.png) | `#f5f3f0` | Background |
+| ![#534c41](https://placehold.co/16x16/534c41/534c41.png) | `#534c41` | Foreground, variables, punctuation |
+| ![#a29e98](https://placehold.co/16x16/a29e98/a29e98.png) | `#a29e98` | Comments, docstrings *(italic)* |
+| ![#6b5f4c](https://placehold.co/16x16/6b5f4c/6b5f4c.png) | `#6b5f4c` | Keywords, operators, tags |
+| ![#877c6b](https://placehold.co/16x16/877c6b/877c6b.png) | `#877c6b` | Strings |
+| ![#8f816d](https://placehold.co/16x16/8f816d/8f816d.png) | `#8f816d` | Types, classes, constants, numbers |
+| ![#958772](https://placehold.co/16x16/958772/958772.png) | `#958772` | Functions, methods |
+| ![#837560](https://placehold.co/16x16/837560/837560.png) | `#837560` | Booleans, attributes, decorators |
+| ![#968a7a](https://placehold.co/16x16/968a7a/968a7a.png) | `#968a7a` | Macros, regex |
+
+**Royal Monochrome**
+
+| Swatch | Hex | Role |
+|--------|-----|------|
+| ![#32243f](https://placehold.co/16x16/32243f/32243f.png) | `#32243f` | Background |
+| ![#d7d1de](https://placehold.co/16x16/d7d1de/d7d1de.png) | `#d7d1de` | Foreground, variables, punctuation |
+| ![#6b676f](https://placehold.co/16x16/6b676f/6b676f.png) | `#6b676f` | Comments, docstrings *(italic)* |
+| ![#9b90a6](https://placehold.co/16x16/9b90a6/9b90a6.png) | `#9b90a6` | Keywords, operators, tags |
+| ![#b3aabc](https://placehold.co/16x16/b3aabc/b3aabc.png) | `#b3aabc` | Strings |
+| ![#c6bcd1](https://placehold.co/16x16/c6bcd1/c6bcd1.png) | `#c6bcd1` | Types, classes, constants, numbers |
+| ![#b1a5bd](https://placehold.co/16x16/b1a5bd/b1a5bd.png) | `#b1a5bd` | Functions, methods |
+| ![#bbaec9](https://placehold.co/16x16/bbaec9/bbaec9.png) | `#bbaec9` | Booleans, attributes, decorators |
+| ![#bcb3c7](https://placehold.co/16x16/bcb3c7/bcb3c7.png) | `#bcb3c7` | Macros, regex |
+
 ## Language & Semantic Support
 
 First-class TextMate, Tree-sitter, and LSP semantic token rules for **Rust, Go, Python, Ruby, PHP, Java, C#, TypeScript/TSX, Lua, Shell, YAML, JSON, TOML, CSS, and Regex**.
 
-- **Warm ANSI remap** *(dark and royal variants)*: blue → orange, magenta → red, cyan → green so terminal output stays warm and cohesive. Light keeps standard ANSI mappings.
+- **Warm ANSI remap** *(dark and royal variants)*: blue → orange, magenta → red, cyan → green so terminal output stays warm and cohesive. Light keeps standard ANSI mappings. Monochrome variants use a low-saturation tonal ANSI ramp built from the same background hue.
 - **Italics**: Comments and docstrings use italics across editors. In Neovim, set `vim.g.guttenbergovitz_italics = true` before `:colorscheme guttenbergovitz`.
 
 ## Development & Validation
@@ -95,7 +141,7 @@ First-class TextMate, Tree-sitter, and LSP semantic token rules for **Rust, Go, 
 make validate        # Verify color consistency across all theme families
 make check.palette   # Ensure all theme files only use palette.json colors
 make gen.iterm       # Regenerate terminal, Zed, VS Code, and Firefox themes from palette.json
-make package.firefox # Build Firefox .xpi packages (dark, light & royal)
+make package.firefox # Build Firefox .xpi packages (all six variants)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding ports or modifying colors.

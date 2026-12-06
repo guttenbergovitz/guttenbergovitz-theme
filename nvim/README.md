@@ -79,11 +79,16 @@ vim.cmd.colorscheme('guttenbergovitz-light')
 
 -- Royal theme
 vim.cmd.colorscheme('guttenbergovitz-royal')
+
+-- Monochrome themes
+vim.cmd.colorscheme('guttenbergovitz-monochrome')
+vim.cmd.colorscheme('guttenbergovitz-light-monochrome')
+vim.cmd.colorscheme('guttenbergovitz-royal-monochrome')
 ```
 
 ## Theme Variants
 
-The Guttenbergovitz theme is available in **dark**, **light**, and **royal** variants:
+The Guttenbergovitz theme is available in **dark**, **light**, **royal**, and three **monochrome** variants:
 
 ### Dark Theme (Default)
 ```lua
@@ -103,6 +108,14 @@ require("guttenbergovitz").setup()
 vim.cmd.colorscheme("guttenbergovitz-royal")
 ```
 
+### Monochrome Themes
+```lua
+require("guttenbergovitz").setup()
+vim.cmd.colorscheme("guttenbergovitz-monochrome")
+vim.cmd.colorscheme("guttenbergovitz-light-monochrome")
+vim.cmd.colorscheme("guttenbergovitz-royal-monochrome")
+```
+
 ### Switching Themes Programmatically
 
 You can also switch themes programmatically:
@@ -115,6 +128,11 @@ guttenbergovitz.set_variant("light")
 
 -- Switch to royal theme
 guttenbergovitz.set_variant("royal")
+
+-- Switch to monochrome themes
+guttenbergovitz.set_variant("monochrome")
+guttenbergovitz.set_variant("light-monochrome")
+guttenbergovitz.set_variant("royal-monochrome")
 
 -- Switch to dark theme
 guttenbergovitz.set_variant("dark")
@@ -139,14 +157,14 @@ require("guttenbergovitz").setup()
 
 #### Available Options
 
-- **`vim.g.guttenbergovitz_variant`**: `"dark"` (default), `"light"`, or `"royal"`
+- **`vim.g.guttenbergovitz_variant`**: `"dark"` (default), `"light"`, `"royal"`, `"monochrome"`, `"light-monochrome"`, or `"royal-monochrome"`
 - **`vim.g.guttenbergovitz_italics`**: `false` (default) or `true`
   - When `true`, enables italics for comments, documentation comments, and text emphasis
   - Disabled by default for maximum terminal/font compatibility
 
 ## Features
 
-- **Dual variants**: Dark and light themes with the same vintage aesthetic, plus a purple-toned Royal variant
+- **Six variants**: Dark, Light, Royal, and three low-saturation Monochrome themes
 - Warm, ergonomic color palette designed for comfort
 - Optimized for readability and reduced eye strain
 - Minimal yet meaningful syntax highlighting

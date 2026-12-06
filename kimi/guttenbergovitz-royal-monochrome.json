@@ -1,0 +1,26 @@
+{
+  "name": "guttenbergovitz-royal-monochrome",
+  "displayName": "Guttenbergovitz Royal Monochrome",
+  "base": "dark",
+  "colors": {
+    "primary": "#b1a5bd",
+    "accent": "#bcb3c7",
+    "text": "#d7d1de",
+    "textStrong": "#e5deed",
+    "textDim": "#97939c",
+    "textMuted": "#6b676f",
+    "border": "#403d43",
+    "borderFocus": "#b1a5bd",
+    "success": "#c8bbd6",
+    "warning": "#bfb0ce",
+    "error": "#a494b4",
+    "diffAdded": "#b3aabc",
+    "diffRemoved": "#9b90a6",
+    "diffAddedStrong": "#c8bbd6",
+    "diffRemovedStrong": "#a494b4",
+    "diffGutter": "#97939c",
+    "diffMeta": "#aaa5b0",
+    "roleUser": "#c6bcd1",
+    "shellMode": "#bbaec9"
+  }
+}

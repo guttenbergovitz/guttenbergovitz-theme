@@ -1,0 +1,23 @@
+# Guttenbergovitz theme for Ghostty terminal (light-monochrome variant)
+background = #f5f3f0
+foreground = #534c41
+cursor-color = #534c41
+selection-background = #e9e6e2
+selection-foreground = #f5f3f0
+
+palette = 0=#342d21
+palette = 1=#6b5f4c
+palette = 2=#877c6b
+palette = 3=#8f816d
+palette = 4=#7d6f5b
+palette = 5=#837560
+palette = 6=#968a7a
+palette = 7=#746e63
+palette = 8=#534c41
+palette = 9=#98866b
+palette = 10=#9d907d
+palette = 11=#bcab92
+palette = 12=#9c8d76
+palette = 13=#94846b
+palette = 14=#a99d8a
+palette = 15=#f5f3f0

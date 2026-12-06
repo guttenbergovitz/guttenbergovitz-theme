@@ -1,0 +1,23 @@
+# guttenbergovitz-light-monochrome theme for Herdr
+# Herdr has no external theme files - paste this into ~/.config/herdr/config.toml
+# (or install with: make install). Existing [theme.custom] entries are replaced.
+[theme]
+name = "terminal"
+
+[theme.custom]
+accent = "#958772"
+panel_bg = "#f5f3f0"
+surface0 = "#ffffff"
+surface1 = "#e9e6e2"
+surface_dim = "#eae8e5"
+overlay0 = "#a29e98"
+overlay1 = "#746e63"
+text = "#534c41"
+subtext0 = "#a29e98"
+mauve = "#837560"
+green = "#877c6b"
+yellow = "#8f816d"
+red = "#7f6b4d"
+blue = "#7d6f5b"
+teal = "#968a7a"
+peach = "#958772"

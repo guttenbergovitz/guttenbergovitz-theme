@@ -1,0 +1,26 @@
+{
+  "name": "guttenbergovitz-monochrome",
+  "displayName": "Guttenbergovitz Monochrome",
+  "base": "dark",
+  "colors": {
+    "primary": "#a8a8c0",
+    "accent": "#a3a2b6",
+    "text": "#c3c3d0",
+    "textStrong": "#d2d2e3",
+    "textDim": "#6e6e76",
+    "textMuted": "#606067",
+    "border": "#3a3a3f",
+    "borderFocus": "#a8a8c0",
+    "success": "#b1b1cd",
+    "warning": "#a5a4c3",
+    "error": "#8685a7",
+    "diffAdded": "#9d9cae",
+    "diffRemoved": "#7e7e93",
+    "diffAddedStrong": "#b1b1cd",
+    "diffRemovedStrong": "#8685a7",
+    "diffGutter": "#6e6e76",
+    "diffMeta": "#9d9da8",
+    "roleUser": "#b5b5ca",
+    "shellMode": "#908fa9"
+  }
+}

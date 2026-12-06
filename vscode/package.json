@@ -2,7 +2,7 @@
     "name": "guttenbergovitz",
     "displayName": "Guttenbergovitz",
     "description": "A minimal, ergonomic theme inspired by vintage printing and jazz aesthetics",
-    "version": "1.5.0",
+    "version": "1.6.0",
     "publisher": "guttenbergovitz",
     "engines": {
         "vscode": "^1.60.0",
@@ -34,6 +34,21 @@
                 "label": "Guttenbergovitz Royal",
                 "uiTheme": "vs-dark",
                 "path": "./themes/guttenbergovitz-royal-color-theme.json"
+            },
+            {
+                "label": "Guttenbergovitz Monochrome",
+                "uiTheme": "vs-dark",
+                "path": "./themes/guttenbergovitz-monochrome-color-theme.json"
+            },
+            {
+                "label": "Guttenbergovitz Light Monochrome",
+                "uiTheme": "vs",
+                "path": "./themes/guttenbergovitz-light-monochrome-color-theme.json"
+            },
+            {
+                "label": "Guttenbergovitz Royal Monochrome",
+                "uiTheme": "vs-dark",
+                "path": "./themes/guttenbergovitz-royal-monochrome-color-theme.json"
             }
         ]
     },

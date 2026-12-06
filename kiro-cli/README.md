@@ -52,6 +52,9 @@ Without this flag, Kiro CLI keeps using its built-in `default` or `classic` them
 KIRO_ENABLED_FEATURES='["themes_v2"]' kiro-cli _ theme set guttenbergovitz dark
 KIRO_ENABLED_FEATURES='["themes_v2"]' kiro-cli _ theme set guttenbergovitz light
 KIRO_ENABLED_FEATURES='["themes_v2"]' kiro-cli _ theme set guttenbergovitz royal
+KIRO_ENABLED_FEATURES='["themes_v2"]' kiro-cli _ theme set guttenbergovitz monochrome
+KIRO_ENABLED_FEATURES='["themes_v2"]' kiro-cli _ theme set guttenbergovitz light-monochrome
+KIRO_ENABLED_FEATURES='["themes_v2"]' kiro-cli _ theme set guttenbergovitz royal-monochrome
 ```
 
 Verify the active theme:
@@ -64,7 +67,7 @@ KIRO_ENABLED_FEATURES='["themes_v2"]' kiro-cli _ theme get
 
 ## Notes
 
-- All three variants live in one file: `guttenbergovitz.json`.
+- All six variants live in one file: `guttenbergovitz.json`.
 - The theme extends the built-in `classic` theme for its TUI presentation and overrides the colour tokens with values from [`palette.json`](../palette.json).
 - `KIRO_THEME` and `KIRO_THEME_VARIANT` environment variables override the saved selection. Unset them if the wrong theme or variant keeps appearing.
 - Custom themes are an experimental Kiro CLI feature; the hidden `_ theme` commands and the feature flag may change in future releases.

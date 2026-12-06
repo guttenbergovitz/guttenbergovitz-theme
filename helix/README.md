@@ -37,13 +37,16 @@ curl -o ~/.config/helix/themes/guttenbergovitz.toml https://raw.githubuserconten
 
 ### Variants
 
-Three variants are available:
+Six variants are available:
 
 | File | Theme name |
 |------|------------|
 | `guttenbergovitz.toml` | `guttenbergovitz` (Dark, default) |
 | `guttenbergovitz-light.toml` | `guttenbergovitz-light` (Light) |
 | `guttenbergovitz-royal.toml` | `guttenbergovitz-royal` (Royal, purple) |
+| `guttenbergovitz-monochrome.toml` | `guttenbergovitz-monochrome` (Monochrome) |
+| `guttenbergovitz-light-monochrome.toml` | `guttenbergovitz-light-monochrome` (Light Monochrome) |
+| `guttenbergovitz-royal-monochrome.toml` | `guttenbergovitz-royal-monochrome` (Royal Monochrome) |
 
 Download or copy the matching file into `~/.config/helix/themes/` and set its theme name in `config.toml`.
 

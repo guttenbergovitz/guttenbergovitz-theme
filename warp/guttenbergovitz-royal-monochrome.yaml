@@ -1,0 +1,25 @@
+name: "Guttenbergovitz Royal Monochrome"
+accent: "#b1a5bd"
+background: "#32243f"
+cursor: "#d7d1de"
+details: darker
+foreground: "#d7d1de"
+terminal_colors:
+  bright:
+    black: "#97939c"
+    blue: "#cdc2da"
+    cyan: "#c9bfd5"
+    green: "#c3b9ce"
+    magenta: "#b8abc6"
+    red: "#ab9fb8"
+    white: "#e5deed"
+    yellow: "#ddd3e7"
+  normal:
+    black: "#281c34"
+    blue: "#b1a5bd"
+    cyan: "#bcb3c7"
+    green: "#b3aabc"
+    magenta: "#bbaec9"
+    red: "#9b90a6"
+    white: "#d7d1de"
+    yellow: "#c6bcd1"

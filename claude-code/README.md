@@ -9,6 +9,9 @@ mkdir -p ~/.claude/themes
 cp guttenbergovitz.json ~/.claude/themes/
 cp guttenbergovitz-light.json ~/.claude/themes/
 cp guttenbergovitz-royal.json ~/.claude/themes/
+cp guttenbergovitz-monochrome.json ~/.claude/themes/
+cp guttenbergovitz-light-monochrome.json ~/.claude/themes/
+cp guttenbergovitz-royal-monochrome.json ~/.claude/themes/
 ```
 
 Then in Claude Code:
@@ -16,7 +19,7 @@ Then in Claude Code:
 /theme
 ```
 
-Select "Guttenbergovitz", "Guttenbergovitz Light", or "Guttenbergovitz Royal".
+Select "Guttenbergovitz", "Guttenbergovitz Light", "Guttenbergovitz Royal", or one of the "Monochrome" variants.
 
 ## Alternative: tweakcc
 

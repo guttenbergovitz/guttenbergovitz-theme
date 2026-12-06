@@ -1,0 +1,25 @@
+name: "Guttenbergovitz Monochrome"
+accent: "#a8a8c0"
+background: "#232326"
+cursor: "#c3c3d0"
+details: darker
+foreground: "#c3c3d0"
+terminal_colors:
+  bright:
+    black: "#6e6e76"
+    blue: "#bbbbd3"
+    cyan: "#afafc4"
+    green: "#adadc2"
+    magenta: "#9c9bb7"
+    red: "#8d8ca5"
+    white: "#d2d2e3"
+    yellow: "#cccce0"
+  normal:
+    black: "#1d1d20"
+    blue: "#aaaac2"
+    cyan: "#a3a2b6"
+    green: "#9d9cae"
+    magenta: "#908fa9"
+    red: "#7e7e93"
+    white: "#c3c3d0"
+    yellow: "#b5b5ca"

@@ -14,12 +14,39 @@ from typing import Dict, List, Tuple
 ROOT = Path(__file__).parent.parent
 PALETTE_FILE = ROOT / "palette.json"
 
-VARIANTS = ("dark", "light", "royal")
+VARIANTS = (
+    "dark",
+    "light",
+    "royal",
+    "monochrome",
+    "light-monochrome",
+    "royal-monochrome",
+)
 
 
 def variant_suffix(variant: str) -> str:
     """Return the filename suffix used for a palette variant."""
     return "" if variant == "dark" else f"-{variant}"
+
+
+def is_light(variant: str) -> bool:
+    """Return True when a variant uses light UI semantics."""
+    return variant in ("light", "light-monochrome")
+
+
+def variant_from_name(name: str, appearance: str = "") -> str:
+    """Resolve a combined theme's display name to its palette variant key."""
+    mapping = {
+        "Guttenbergovitz": "dark",
+        "Guttenbergovitz Light": "light",
+        "Guttenbergovitz Royal": "royal",
+        "Guttenbergovitz Monochrome": "monochrome",
+        "Guttenbergovitz Light Monochrome": "light-monochrome",
+        "Guttenbergovitz Royal Monochrome": "royal-monochrome",
+    }
+    if name in mapping:
+        return mapping[name]
+    return "light" if appearance == "light" else "dark"
 
 
 class ColorValidator:
@@ -406,7 +433,7 @@ class ColorValidator:
         found_variants = []
         for theme in data.get("themes", []):
             name = theme.get("name", "")
-            variant = "royal" if "Royal" in name else theme.get("appearance", "")
+            variant = variant_from_name(name, theme.get("appearance", ""))
             found_variants.append(variant)
             if variant not in VARIANTS:
                 continue
@@ -707,10 +734,6 @@ class ColorValidator:
             )
             return False
 
-        with open(opencode_file) as f:
-            data = json.load(f)
-
-        theme = data.get("theme", {})
         all_ok = True
 
         mapping = {
@@ -731,37 +754,43 @@ class ColorValidator:
             "syntaxPunctuation": ("semantic", "punctuation"),
         }
 
-        for variant in ("dark", "light"):
-            palette = self.palette[variant]
-            for key, (section, color_key) in mapping.items():
-                entry = theme.get(key, {})
-                actual = entry.get(variant, "")
-                expected = palette[section][color_key]
-                if not self.check_color(f"OpenCode ({variant})", key, expected, actual):
-                    all_ok = False
+        opencode_files = [
+            ("guttenbergovitz.json", {"dark": "dark", "light": "light"}),
+            ("guttenbergovitz-royal.json", {"dark": "royal", "light": "royal"}),
+            (
+                "guttenbergovitz-monochrome.json",
+                {"dark": "monochrome", "light": "light-monochrome"},
+            ),
+            (
+                "guttenbergovitz-royal-monochrome.json",
+                {"dark": "royal-monochrome", "light": "royal-monochrome"},
+            ),
+        ]
 
-        royal_file = ROOT / "opencode" / "guttenbergovitz-royal.json"
-        if not royal_file.exists():
-            self.issues.append(
-                {
-                    "severity": "error",
-                    "implementation": "OpenCode (royal)",
-                    "color_name": "theme file",
-                    "expected": "File exists",
-                    "actual": "NOT FOUND",
-                    "context": str(royal_file),
-                }
-            )
-            all_ok = False
-        else:
-            royal_theme = json.loads(royal_file.read_text()).get("theme", {})
-            royal_palette = self.palette["royal"]
-            for key, (section, color_key) in mapping.items():
-                entry = royal_theme.get(key, {})
-                expected = royal_palette[section][color_key]
-                for mode in ("dark", "light"):
+        for filename, slots in opencode_files:
+            opencode_file = ROOT / "opencode" / filename
+            if not opencode_file.exists():
+                self.issues.append(
+                    {
+                        "severity": "error",
+                        "implementation": f"OpenCode ({filename})",
+                        "color_name": "theme file",
+                        "expected": "File exists",
+                        "actual": "NOT FOUND",
+                        "context": str(opencode_file),
+                    }
+                )
+                all_ok = False
+                continue
+
+            file_theme = json.loads(opencode_file.read_text()).get("theme", {})
+            for mode, variant in slots.items():
+                palette = self.palette[variant]
+                for key, (section, color_key) in mapping.items():
+                    entry = file_theme.get(key, {})
+                    expected = palette[section][color_key]
                     if not self.check_color(
-                        f"OpenCode royal ({mode})",
+                        f"OpenCode ({variant}/{mode})",
                         key,
                         expected,
                         entry.get(mode, ""),
@@ -1144,7 +1173,7 @@ class ColorValidator:
                 ("accent", accents["cyan"]),
                 ("text", base["fg"]),
                 ("textStrong", base["fg_light"]),
-                ("textDim", base["fg_dim"] if variant != "light" else base["fg_dark"]),
+                ("textDim", base["fg_dark"] if is_light(variant) else base["fg_dim"]),
                 ("textMuted", palette["semantic"]["comment"]),
                 ("border", ui["border"]),
                 ("borderFocus", accents["orange"]),
@@ -1156,7 +1185,7 @@ class ColorValidator:
                 ("diffAddedStrong", status["success"]),
                 (
                     "diffRemovedStrong",
-                    status["error"] if variant != "light" else accents["red"],
+                    status["error"] if not is_light(variant) else accents["red"],
                 ),
                 ("diffGutter", base["fg_dim"]),
                 ("diffMeta", base["fg_dark"]),
@@ -1169,7 +1198,7 @@ class ColorValidator:
                 ):
                     all_ok = False
 
-            expected_base = "light" if variant == "light" else "dark"
+            expected_base = "light" if is_light(variant) else "dark"
             if data.get("base") != expected_base:
                 self.issues.append(
                     {
@@ -1321,6 +1350,9 @@ class ColorValidator:
                 "dark": "Guttenbergovitz.icls",
                 "light": "Guttenbergovitz-Light.icls",
                 "royal": "Guttenbergovitz-Royal.icls",
+                "monochrome": "Guttenbergovitz-Monochrome.icls",
+                "light-monochrome": "Guttenbergovitz-Light-Monochrome.icls",
+                "royal-monochrome": "Guttenbergovitz-Royal-Monochrome.icls",
             }[variant]
             jb_file = ROOT / "jetbrains" / filename
             if not jb_file.exists():

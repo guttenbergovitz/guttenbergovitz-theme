@@ -6,6 +6,7 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 ## [Unreleased]
 
 ### Added
+- **Monochrome variant family**: Added `monochrome`, `light-monochrome`, and `royal-monochrome` — low-saturation tonal siblings derived from each parent background hue — across all 20 ports, with palette blocks (`palette.json` 2.2.0), generators, installer support, validation, palette checks, VS Code contributions, Firefox packaging, and documentation. The new variants preserve parent lightness relationships while removing hue noise.
 - **Kiro CLI theme**: Added `kiro-cli/guttenbergovitz.json` with Dark, Light, and Royal variants, installer support, validation, palette checks, CI coverage, and documentation. Custom themes require Kiro CLI 3.7.1+ with `KIRO_ENABLED_FEATURES='["themes_v2"]'`.
 
 ## [1.5.0] - 2026-11-28

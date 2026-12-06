@@ -1,0 +1,22 @@
+{
+  "name": "Guttenbergovitz Light Monochrome",
+  "base": "light",
+  "overrides": {
+    "background": "#f5f3f0",
+    "text": "#534c41",
+    "subtle": "#a29e98",
+    "promptBackground": "#eae8e5",
+    "userMessageBackground": "#ffffff",
+    "assistantMessageBackground": "#f5f3f0",
+    "systemMessageBackground": "#eae8e5",
+    "accentPrimary": "#958772",
+    "accentSecondary": "#8f816d",
+    "success": "#877c6b",
+    "error": "#6b5f4c",
+    "warning": "#8f816d",
+    "info": "#968a7a",
+    "border": "#d9d6d2",
+    "selection": "#e9e6e2",
+    "highlight": "#958772"
+  }
+}
