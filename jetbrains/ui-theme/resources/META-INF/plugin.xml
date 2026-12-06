@@ -35,6 +35,11 @@
   ]]></description>
   
   <change-notes><![CDATA[
+    <h3>1.6.0</h3>
+    <ul>
+      <li>Added Monochrome, Light Monochrome, and Royal Monochrome color schemes with matching UI themes</li>
+    </ul>
+    <br/>
     <h3>1.5.0</h3>
     <ul>
       <li>Added Royal purple color scheme (Guttenbergovitz-Royal.icls) and matching Royal UI theme</li>
@@ -100,7 +105,7 @@
     </ul>
   ]]></change-notes>
   
-  <version>1.5.0</version>
+  <version>1.6.0</version>
   
   <idea-version since-build="233.0"/>
   
