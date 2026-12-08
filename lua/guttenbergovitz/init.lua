@@ -136,7 +136,6 @@ local function get_colors(variant)
     },
         }
         -- <<< variant: royal
-    end
     elseif variant == "monochrome" then
         -- >>> variant: monochrome
         return {
@@ -335,6 +334,7 @@ local function get_colors(variant)
     },
         }
         -- <<< variant: royal-monochrome
+    else
 
     -- >>> variant: dark
     return {
@@ -401,6 +401,7 @@ local function get_colors(variant)
     },
     }
     -- <<< variant: dark
+    end
 end
 
 -- Function to get highlight groups based on colors
