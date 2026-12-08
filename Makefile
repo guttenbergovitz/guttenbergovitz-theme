@@ -52,9 +52,10 @@ zip.jetbrains-ui:
 	cd jetbrains/ui-theme/resources && zip -qr ../guttenbergovitz-ui-theme.jar .
 	rm -f jetbrains/ui-theme/resources/*.icls
 	rm -rf jetbrains/ui-theme/.dist
-	mkdir -p jetbrains/ui-theme/.dist/lib
-	cp jetbrains/ui-theme/guttenbergovitz-ui-theme.jar jetbrains/ui-theme/.dist/lib/
-	cd jetbrains/ui-theme/.dist && zip -qr ../guttenbergovitz-ui-theme.zip lib
+	rm -f jetbrains/ui-theme/guttenbergovitz-ui-theme.zip
+	mkdir -p jetbrains/ui-theme/.dist/guttenbergovitz-ui-theme/lib
+	cp jetbrains/ui-theme/guttenbergovitz-ui-theme.jar jetbrains/ui-theme/.dist/guttenbergovitz-ui-theme/lib/
+	cd jetbrains/ui-theme/.dist && zip -qr ../guttenbergovitz-ui-theme.zip guttenbergovitz-ui-theme
 	rm -rf jetbrains/ui-theme/.dist
 	@echo "Created: jetbrains/ui-theme/guttenbergovitz-ui-theme.zip (Marketplace distribution)"
 	@echo "         jetbrains/ui-theme/guttenbergovitz-ui-theme.jar (install from disk)"

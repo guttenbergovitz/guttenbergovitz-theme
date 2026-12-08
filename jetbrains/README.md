@@ -261,7 +261,7 @@ cd jetbrains/ui-theme/resources
 zip -r ../guttenbergovitz-ui-theme.jar META-INF themes
 ```
 
-> **Note:** The Marketplace requires a distribution zip with the plugin JAR inside `lib/` — `make zip.jetbrains-ui` produces that. For manual installation, use the `.jar`. Both are ZIP archives underneath.
+> **Note:** The Marketplace requires a Gradle-style distribution zip: `<plugin-name>/lib/<plugin>.jar`. `make zip.jetbrains-ui` produces that. For manual installation, use the `.jar`. Both are ZIP archives underneath.
 
 **Step 2: Install the plugin**
 
