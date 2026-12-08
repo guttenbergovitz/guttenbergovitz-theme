@@ -252,14 +252,16 @@ If you want to theme the **entire IDE** (not just the editor), you can install t
 ```bash
 # From repository root
 make zip.jetbrains-ui
-# This creates: jetbrains/ui-theme/guttenbergovitz-ui-theme.jar
+# This creates:
+#   jetbrains/ui-theme/guttenbergovitz-ui-theme.zip (JetBrains Marketplace upload)
+#   jetbrains/ui-theme/guttenbergovitz-ui-theme.jar (install from disk)
 
 # Or manually
 cd jetbrains/ui-theme/resources
 zip -r ../guttenbergovitz-ui-theme.jar META-INF themes
 ```
 
-> **Note:** JetBrains plugins use `.jar` extension, but they're actually ZIP files. Both work!
+> **Note:** The Marketplace requires a distribution zip with the plugin JAR inside `lib/` — `make zip.jetbrains-ui` produces that. For manual installation, use the `.jar`. Both are ZIP archives underneath.
 
 **Step 2: Install the plugin**
 

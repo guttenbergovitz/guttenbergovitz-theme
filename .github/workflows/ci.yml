@@ -116,9 +116,7 @@ jobs:
 
       - name: Zip JetBrains UI plugin (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          cd jetbrains/ui-theme/resources
-          zip -r ../guttenbergovitz-ui-theme.zip .
+        run: make zip.jetbrains-ui
 
       - name: Upload JetBrains UI theme zip
         if: startsWith(github.ref, 'refs/tags/v')
