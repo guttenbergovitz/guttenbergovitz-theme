@@ -9,7 +9,7 @@
     <br/>
     <p><strong>Features:</strong></p>
     <ul>
-      <li>🌙 <strong>Dark, Light + Royal variants</strong> — three meticulously crafted versions included</li>
+      <li>🌙 <strong>Six variants</strong> — Dark, Light, Royal and their Monochrome siblings, all included</li>
       <li>🏝️ <strong>Full Islands Theme support</strong> — native experience on JetBrains 2025.3+ with floating panels, proper border radius, and transparent sidebar borders</li>
       <li>✨ <strong>New UI ready</strong> — complete support for the modern JetBrains UI (2023.3+)</li>
       <li>🎨 <strong>60+ themed components</strong> — tool windows, tabs, menus, dialogs, popups, notifications, welcome screen, search everywhere, and more</li>
@@ -35,6 +35,11 @@
   ]]></description>
   
   <change-notes><![CDATA[
+    <h3>1.6.2</h3>
+    <ul>
+      <li>Registered the Monochrome, Light Monochrome, and Royal Monochrome UI themes so all six variants are selectable in Settings &rarr; Appearance</li>
+    </ul>
+    <br/>
     <h3>1.6.0</h3>
     <ul>
       <li>Added Monochrome, Light Monochrome, and Royal Monochrome color schemes with matching UI themes</li>
@@ -105,7 +110,7 @@
     </ul>
   ]]></change-notes>
   
-  <version>1.6.1</version>
+  <version>1.6.2</version>
   
   <idea-version since-build="233.0"/>
   
@@ -115,5 +120,8 @@
     <themeProvider id="guttenbergovitz-ui" path="/themes/Guttenbergovitz.theme.json"/>
     <themeProvider id="guttenbergovitz-light-ui" path="/themes/Guttenbergovitz-Light.theme.json"/>
     <themeProvider id="guttenbergovitz-royal-ui" path="/themes/Guttenbergovitz-Royal.theme.json"/>
+    <themeProvider id="guttenbergovitz-monochrome-ui" path="/themes/Guttenbergovitz-Monochrome.theme.json"/>
+    <themeProvider id="guttenbergovitz-light-monochrome-ui" path="/themes/Guttenbergovitz-Light-Monochrome.theme.json"/>
+    <themeProvider id="guttenbergovitz-royal-monochrome-ui" path="/themes/Guttenbergovitz-Royal-Monochrome.theme.json"/>
   </extensions>
 </idea-plugin>
