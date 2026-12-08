@@ -130,8 +130,16 @@ jobs:
       - name: Publish JetBrains plugin to Marketplace
         if: startsWith(github.ref, 'refs/tags/v')
         run: |
-          curl --fail --location --header "Authorization: Bearer ${{ secrets.JETBRAINS_MARKETPLACE_TOKEN }}" \
+          http_code=$(curl --silent --show-error --location \
+            --output /tmp/jetbrains-response.json --write-out "%{http_code}" \
+            --header "Authorization: Bearer ${{ secrets.JETBRAINS_MARKETPLACE_TOKEN }}" \
             -F xmlId=com.guttenbergovitz.theme.ui \
             -F file=@jetbrains/ui-theme/guttenbergovitz-ui-theme.zip \
-            https://plugins.jetbrains.com/plugin/uploadPlugin
+            https://plugins.jetbrains.com/api/updates/upload)
+          cat /tmp/jetbrains-response.json
+          if [ "$http_code" -ge 300 ]; then
+            echo "::error::JetBrains Marketplace upload failed with HTTP $http_code (check JETBRAINS_MARKETPLACE_TOKEN and plugin ownership)"
+            exit 1
+          fi
+          echo "JetBrains Marketplace upload accepted (HTTP $http_code)"
 
