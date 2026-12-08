@@ -5,6 +5,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.1] - 2026-12-08
+
+### Fixed
+- **Neovim**: Fixed a syntax error in `lua/guttenbergovitz/init.lua` where a stray `end` after the `royal` palette closed the `if` chain early. The `monochrome` variants added in 1.6.0 were appended after that `end`, making the module invalid Lua, so `colorscheme guttenbergovitz` failed with "could not load the colorscheme". Restored the `elseif` chain and added the missing `else`/`end` for the `dark` fallback; all six variants now load correctly.
+
+### Added
+- **CI**: Added `make check.lua` and a corresponding CI step that runs `luac -p` over every `.lua` file, plus wired the check into the optional pre-commit hook.
+
 ## [1.6.0] - 2026-12-06
 
 ### Added
