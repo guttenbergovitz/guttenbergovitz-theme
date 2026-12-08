@@ -1,12 +1,15 @@
 SHELL := /bin/bash
 
-.PHONY: help validate package.vscode package.firefox zip.jetbrains-ui gen.iterm check.palette clean install install.herdr install-hook
+.PHONY: help validate check.lua package.vscode package.firefox zip.jetbrains-ui gen.iterm check.palette clean install install.herdr install-hook
+
+LUAC ?= luac
 
 help:
 	@echo "Guttenbergovitz Theme - Build, Validation & Install"
 	@echo ""
 	@echo "Validation:"
 	@echo "  validate           - Validate color consistency across all themes"
+	@echo "  check.lua          - Check Lua syntax of the Neovim theme"
 	@echo "  check.palette      - Validate theme files use allowed palette"
 	@echo ""
 	@echo "Build:"
@@ -26,6 +29,10 @@ help:
 validate:
 	@echo "Running consistency validation..."
 	@python3 scripts/validate_consistency.py
+
+check.lua:
+	@echo "Checking Lua syntax..."
+	@find . -name '*.lua' -not -path './.git/*' -print0 | xargs -0 -n1 $(LUAC) -p
 
 package.vscode:
 	cd vscode && npm install && npm run package
@@ -60,7 +67,7 @@ install.herdr:
 install-hook:
 	@echo "Installing git pre-commit hook..."
 	@mkdir -p .git/hooks
-	@printf '#!/bin/bash\necho "🎨 Validating theme consistency..."\nmake validate && make check.palette\nif [ $$? -ne 0 ]; then\n  echo "❌ Error: Theme validation failed. Commit aborted."\n  exit 1\nfi\n' > .git/hooks/pre-commit
+	@printf '#!/bin/bash\necho "🎨 Validating theme consistency..."\nmake validate && make check.palette && make check.lua\nif [ $$? -ne 0 ]; then\n  echo "❌ Error: Theme validation failed. Commit aborted."\n  exit 1\nfi\n' > .git/hooks/pre-commit
 	@chmod +x .git/hooks/pre-commit
 	@echo "Git pre-commit hook installed successfully!"
 

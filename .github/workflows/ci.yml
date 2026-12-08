@@ -88,6 +88,12 @@ jobs:
               print('TOML OK:', f)
           PY
 
+      - name: Validate Lua syntax
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq lua5.4
+          make check.lua LUAC=luac5.4
+
       - name: Package VS Code extension (on tag)
         if: startsWith(github.ref, 'refs/tags/v')
         uses: actions/setup-node@v4
