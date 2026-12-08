@@ -5,6 +5,14 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.6.2] - 2026-12-08
+
+### Fixed
+- **JetBrains UI**: Registered the `Monochrome`, `Light Monochrome`, and `Royal Monochrome` theme providers in `plugin.xml`. The `.theme.json` files shipped since 1.6.0 but had no `<themeProvider>` entries, so those UI themes were not selectable in Settings → Appearance.
+
+### Changed
+- **JetBrains Marketplace publishing**: Switched CI to the current `POST /api/updates/upload` endpoint with Bearer auth, and upload a Gradle-style distribution zip (`<plugin>/lib/<plugin>.jar`). The archive now also includes the six `.icls` editor schemes, which the previous ad-hoc zip step omitted.
+
 ## [1.6.1] - 2026-12-08
 
 ### Fixed
