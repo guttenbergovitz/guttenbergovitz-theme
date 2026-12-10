@@ -5,6 +5,11 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-10
+
+### Added
+- **Codex CLI theme**: Added six generated TextMate themes from `palette.json`, installer support for `$CODEX_HOME/themes`, consistency and palette validation, CI coverage, and Codex CLI installation documentation.
+
 ## [1.6.2] - 2026-12-08
 
 ### Fixed

@@ -5,6 +5,7 @@ Reference: palette.json (which mirrors VSCode theme)
 """
 
 import json
+import plistlib
 import re
 import sys
 from pathlib import Path
@@ -803,6 +804,108 @@ class ColorValidator:
             print("  ❌ OpenCode theme has inconsistencies")
         return all_ok
 
+    def validate_codex(self) -> bool:
+        """Validate Codex CLI TextMate themes against every palette variant."""
+        print("\n🔍 Validating Codex CLI themes...")
+        all_ok = True
+        scope_tokens = {
+            "comment": ("semantic", "comment"),
+            "keyword": ("semantic", "keyword"),
+            "keyword.operator": ("semantic", "operator"),
+            "string": ("semantic", "string"),
+            "constant.numeric": ("semantic", "number"),
+            "entity.name.type": ("semantic", "type"),
+            "entity.name.function": ("semantic", "function"),
+            "variable": ("semantic", "variable"),
+            "variable.parameter": ("semantic", "parameter"),
+            "variable.other.property": ("semantic", "property"),
+            "constant.language.boolean": ("semantic", "boolean"),
+            "entity.other.attribute-name": ("semantic", "attribute"),
+            "entity.name.tag": ("semantic", "tag"),
+            "punctuation": ("semantic", "punctuation"),
+            "constant.language": ("semantic", "special"),
+            "entity.name.macro": ("accents", "cyan"),
+            "string.regexp": ("accents", "cyan"),
+        }
+
+        for variant in VARIANTS:
+            filename = f"guttenbergovitz{variant_suffix(variant)}.tmTheme"
+            theme_path = ROOT / "codex" / filename
+            if not theme_path.exists():
+                self.issues.append(
+                    {
+                        "severity": "error",
+                        "implementation": f"Codex CLI ({variant})",
+                        "color_name": "theme file",
+                        "expected": "File exists",
+                        "actual": "NOT FOUND",
+                        "context": str(theme_path),
+                    }
+                )
+                all_ok = False
+                continue
+
+            theme = plistlib.loads(theme_path.read_bytes())
+            expected_name = {
+                "dark": "Guttenbergovitz",
+                "light": "Guttenbergovitz Light",
+                "royal": "Guttenbergovitz Royal",
+                "monochrome": "Guttenbergovitz Monochrome",
+                "light-monochrome": "Guttenbergovitz Light Monochrome",
+                "royal-monochrome": "Guttenbergovitz Royal Monochrome",
+            }[variant]
+            if theme.get("name") != expected_name:
+                self.issues.append(
+                    {
+                        "severity": "error",
+                        "implementation": f"Codex CLI ({variant})",
+                        "color_name": "name",
+                        "expected": expected_name,
+                        "actual": theme.get("name", "MISSING"),
+                        "context": filename,
+                    }
+                )
+                all_ok = False
+
+            variant_palette = self.palette[variant]
+            base = next(
+                (
+                    entry.get("settings", {})
+                    for entry in theme["settings"]
+                    if "scope" not in entry
+                ),
+                {},
+            )
+            for key, palette_key in (("background", "bg"), ("foreground", "fg")):
+                if not self.check_color(
+                    f"Codex CLI ({variant})",
+                    key,
+                    variant_palette["base"][palette_key],
+                    base.get(key, ""),
+                ):
+                    all_ok = False
+
+            scope_colors = {
+                scope: entry.get("settings", {}).get("foreground", "")
+                for entry in theme["settings"]
+                for scope in entry.get("scope", [])
+            }
+            for scope, (section, token) in scope_tokens.items():
+                if not self.check_color(
+                    f"Codex CLI ({variant})",
+                    f"scope:{scope}",
+                    variant_palette[section][token],
+                    scope_colors.get(scope, ""),
+                ):
+                    all_ok = False
+
+        print(
+            "  ✅ Codex CLI themes are consistent"
+            if all_ok
+            else "  ❌ Codex CLI themes have inconsistencies"
+        )
+        return all_ok
+
     def validate_herdr(self) -> bool:
         """Validate both dark and light Herdr [theme.custom] fragments against the palette.
 
@@ -1549,6 +1652,7 @@ class ColorValidator:
         results.append(self.validate_tmux())
         results.append(self.validate_herdr())
         results.append(self.validate_opencode())
+        results.append(self.validate_codex())
         results.append(self.validate_claude_code())
         results.append(self.validate_pi())
         results.append(self.validate_kimi())

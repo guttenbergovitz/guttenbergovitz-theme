@@ -82,6 +82,13 @@ FILES = [
     ROOT / "opencode/guttenbergovitz-monochrome.json",
     ROOT / "opencode/guttenbergovitz-royal-monochrome.json",
     ROOT / "kiro-cli/guttenbergovitz.json",
+    # Codex CLI
+    ROOT / "codex/guttenbergovitz.tmTheme",
+    ROOT / "codex/guttenbergovitz-light.tmTheme",
+    ROOT / "codex/guttenbergovitz-royal.tmTheme",
+    ROOT / "codex/guttenbergovitz-monochrome.tmTheme",
+    ROOT / "codex/guttenbergovitz-light-monochrome.tmTheme",
+    ROOT / "codex/guttenbergovitz-royal-monochrome.tmTheme",
     # AI Tools
     ROOT / "claude-code/guttenbergovitz.json",
     ROOT / "claude-code/guttenbergovitz-light.json",

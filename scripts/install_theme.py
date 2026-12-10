@@ -335,6 +335,39 @@ PLATFORMS = {
         ],
         "instructions": "Enable custom themes with `export KIRO_ENABLED_FEATURES='[\"themes_v2\"]'`, then run `kiro-cli _ theme set guttenbergovitz dark` (or `light`, `royal`, `monochrome`, `light-monochrome`, `royal-monochrome`). See kiro-cli/README.md.",
     },
+    "21": {
+        "name": "Codex CLI",
+        "aliases": ("codex",),
+        "dest_dir": Path(os.environ.get("CODEX_HOME") or "~/.codex").expanduser()
+        / "themes",
+        "files": [
+            (
+                ROOT / "codex" / "guttenbergovitz.tmTheme",
+                "guttenbergovitz.tmTheme",
+            ),
+            (
+                ROOT / "codex" / "guttenbergovitz-light.tmTheme",
+                "guttenbergovitz-light.tmTheme",
+            ),
+            (
+                ROOT / "codex" / "guttenbergovitz-royal.tmTheme",
+                "guttenbergovitz-royal.tmTheme",
+            ),
+            (
+                ROOT / "codex" / "guttenbergovitz-monochrome.tmTheme",
+                "guttenbergovitz-monochrome.tmTheme",
+            ),
+            (
+                ROOT / "codex" / "guttenbergovitz-light-monochrome.tmTheme",
+                "guttenbergovitz-light-monochrome.tmTheme",
+            ),
+            (
+                ROOT / "codex" / "guttenbergovitz-royal-monochrome.tmTheme",
+                "guttenbergovitz-royal-monochrome.tmTheme",
+            ),
+        ],
+        "instructions": 'Start Codex CLI, run `/theme`, and select one of the Guttenbergovitz variants. Themes style code blocks and diffs; terminal colors control the rest of the TUI.',
+    },
 }
 
 
@@ -611,7 +644,11 @@ def main():
     if len(sys.argv) > 1:
         targets = sys.argv[1:]
         # Map target names to registry keys
-        name_to_key = {p["name"].lower(): k for k, p in PLATFORMS.items()}
+        name_to_key = {}
+        for key, platform in PLATFORMS.items():
+            name_to_key[platform["name"].lower()] = key
+            for alias in platform.get("aliases", ()):
+                name_to_key[alias] = key
 
         i = 0
         while i < len(targets):

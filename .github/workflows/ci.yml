@@ -66,6 +66,28 @@ jobs:
               print('JSON OK:', f)
           PY
 
+      - name: Validate Codex TextMate themes
+        run: |
+          python - <<'PY'
+          import plistlib
+          from pathlib import Path
+
+          expected_names = {
+              'guttenbergovitz.tmTheme': 'Guttenbergovitz',
+              'guttenbergovitz-light.tmTheme': 'Guttenbergovitz Light',
+              'guttenbergovitz-royal.tmTheme': 'Guttenbergovitz Royal',
+              'guttenbergovitz-monochrome.tmTheme': 'Guttenbergovitz Monochrome',
+              'guttenbergovitz-light-monochrome.tmTheme': 'Guttenbergovitz Light Monochrome',
+              'guttenbergovitz-royal-monochrome.tmTheme': 'Guttenbergovitz Royal Monochrome',
+          }
+          for filename, expected_name in expected_names.items():
+              path = Path('codex') / filename
+              theme = plistlib.loads(path.read_bytes())
+              assert theme.get('name') == expected_name, path
+              assert isinstance(theme.get('settings'), list) and theme['settings'], path
+              print('plist OK:', path)
+          PY
+
       - name: Validate TOML (Helix & Herdr)
         run: |
           python - <<'PY'

@@ -2,7 +2,7 @@
 
 > *"It's not the notes you play, it's the notes you don't play."* — Miles Davis
 
-A warm, low-contrast color theme inspired by vintage book printing, aged paper, and late-night jazz aesthetics. Designed to cut harsh blue light and visual noise without sacrificing clarity — available in **Dark**, **Light**, purple-toned **Royal**, and low-saturation **Monochrome** variants across 20 editors, terminals, multiplexers, browsers, and AI coding tools.
+A warm, low-contrast color theme inspired by vintage book printing, aged paper, and late-night jazz aesthetics. Designed to cut harsh blue light and visual noise without sacrificing clarity — available in **Dark**, **Light**, purple-toned **Royal**, and low-saturation **Monochrome** variants across 21 editors, terminals, multiplexers, browsers, and AI coding tools.
 
 ---
 
@@ -22,6 +22,7 @@ A warm, low-contrast color theme inspired by vintage book printing, aged paper, 
 | [Helix](helix/README.md) | [Warp](warp/README.md) | | [OpenCode](opencode/README.md) | |
 | [Zed](zed/README.md) | | | [Kimi Code](kimi/README.md) | |
 | [JetBrains](jetbrains/README.md) | | | [Kiro CLI](kiro-cli/README.md) | |
+| | | | [Codex CLI](codex/README.md) | |
 
 ## Quick Install
 
@@ -31,11 +32,12 @@ cd guttenbergovitz-theme
 make install
 ```
 
-Interactive CLI installer supporting all 20 platforms. You can also target a single platform directly:
+Interactive CLI installer supporting all 21 platforms. You can also target a single platform directly:
 
 ```bash
 python3 scripts/install_theme.py neovim
 python3 scripts/install_theme.py herdr light
+python3 scripts/install_theme.py codex
 ```
 
 ## Palette
@@ -140,7 +142,7 @@ First-class TextMate, Tree-sitter, and LSP semantic token rules for **Rust, Go, 
 ```bash
 make validate        # Verify color consistency across all theme families
 make check.palette   # Ensure all theme files only use palette.json colors
-make gen.iterm       # Regenerate terminal, Zed, VS Code, and Firefox themes from palette.json
+make gen.iterm       # Regenerate generated platform themes from palette.json
 make package.firefox # Build Firefox .xpi packages (all six variants)
 ```
 

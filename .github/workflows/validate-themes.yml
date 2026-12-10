@@ -22,6 +22,7 @@ on:
       - 'claude-code/**'
       - 'kimi/**'
       - 'kiro-cli/**'
+      - 'codex/**'
       - 'scripts/validate_consistency.py'
       - 'scripts/check_palette.py'
       - '.github/workflows/validate-themes.yml'
@@ -46,6 +47,7 @@ on:
       - 'claude-code/**'
       - 'kimi/**'
       - 'kiro-cli/**'
+      - 'codex/**'
       - 'scripts/validate_consistency.py'
       - 'scripts/check_palette.py'
   workflow_dispatch:

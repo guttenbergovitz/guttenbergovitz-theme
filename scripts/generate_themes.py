@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """
 Unified theme generator from palette.json.
-Generates terminal themes (Kitty, Ghostty, Warp, Zellij, iTerm) and renders
-editor templates (VS Code, Cursor, Kiro, Zed) for every palette variant.
+Generates terminal themes (Kitty, Ghostty, Warp, Zellij, iTerm), Codex CLI
+TextMate themes, and editor templates (VS Code, Cursor, Kiro, Zed) for every
+palette variant.
 """
 
 import copy
 import json
+import plistlib
 import re
 from pathlib import Path
+from typing import Mapping, TypedDict
+from uuid import NAMESPACE_URL, uuid5
 
 ROOT = Path(__file__).resolve().parents[1]
 PALETTE_FILE = ROOT / "palette.json"
@@ -53,6 +57,27 @@ def template_variant(variant: str) -> str:
     if variant in ("royal", "royal-monochrome"):
         return "royal"
     return "dark"
+
+
+class TextMateSettings(TypedDict, total=False):
+    """Color and style values for one TextMate scope rule."""
+
+    background: str
+    foreground: str
+    fontStyle: str
+
+
+class TextMateDefaults(TypedDict):
+    """Default foreground and background for a TextMate theme."""
+
+    settings: TextMateSettings
+
+
+class TextMateScopeRule(TypedDict):
+    """A TextMate scope selector and its style values."""
+
+    scope: tuple[str, ...]
+    settings: TextMateSettings
 
 
 # plist templates for iTerm colors generation
@@ -563,6 +588,93 @@ def generate_opencode(palette: dict, palette_variants=("dark", "light")) -> str:
     return json.dumps(theme, indent=4) + "\n"
 
 
+def generate_codex(
+    palette: Mapping[str, Mapping[str, Mapping[str, str]]], variant: str
+) -> bytes:
+    """Generate a Codex CLI TextMate theme plist for one palette variant."""
+    colors = palette[variant]
+    scopes = (
+        ("semantic", "comment", ("comment", "comment.block", "comment.line"), True),
+        (
+            "semantic",
+            "keyword",
+            ("keyword", "keyword.control", "storage", "storage.type"),
+            False,
+        ),
+        ("semantic", "operator", ("keyword.operator",), False),
+        ("semantic", "string", ("string", "string.quoted", "string.template"), False),
+        (
+            "semantic",
+            "number",
+            ("constant.numeric", "constant.language.null"),
+            False,
+        ),
+        (
+            "semantic",
+            "type",
+            ("entity.name.type", "entity.name.class", "support.type"),
+            False,
+        ),
+        (
+            "semantic",
+            "function",
+            ("entity.name.function", "support.function"),
+            False,
+        ),
+        ("semantic", "variable", ("variable", "variable.other"), False),
+        ("semantic", "parameter", ("variable.parameter",), False),
+        ("semantic", "property", ("variable.other.property",), False),
+        ("semantic", "boolean", ("constant.language.boolean",), False),
+        (
+            "semantic",
+            "attribute",
+            ("entity.other.attribute-name", "entity.name.decorator"),
+            False,
+        ),
+        ("semantic", "tag", ("entity.name.tag",), False),
+        ("semantic", "punctuation", ("punctuation",), False),
+        (
+            "semantic",
+            "special",
+            ("constant.language", "variable.language", "support.constant"),
+            False,
+        ),
+        (
+            "accents",
+            "cyan",
+            ("entity.name.macro", "entity.name.function.macro", "support.function.macro"),
+            False,
+        ),
+        ("accents", "cyan", ("string.regexp", "string.regex"), False),
+    )
+    settings: list[TextMateDefaults | TextMateScopeRule] = [
+        {
+            "settings": {
+                "background": colors["base"]["bg"],
+                "foreground": colors["base"]["fg"],
+            }
+        }
+    ]
+    for section, token, token_scopes, italic in scopes:
+        rule: TextMateScopeRule = {
+            "scope": token_scopes,
+            "settings": {"foreground": colors[section][token]},
+        }
+        if italic:
+            rule["settings"]["fontStyle"] = "italic"
+        settings.append(rule)
+
+    theme = {
+        "name": variant_name(variant),
+        "semanticClass": "theme.guttenbergovitz",
+        "uuid": str(uuid5(NAMESPACE_URL, f"guttenbergovitz/codex/{variant}")),
+        "colorSpace": "srgb",
+        "settings": settings,
+        "version": 2,
+    }
+    return plistlib.dumps(theme, fmt=plistlib.FMT_XML, sort_keys=False)
+
+
 def get_nested_val(data, path_str):
     """Retrieve nested dictionary value using a dot-separated path string."""
     parts = path_str.split(".")
@@ -686,7 +798,17 @@ def main():
     )
     print(f"  ✔ OpenCode Royal Monochrome: {opencode_royal_mono_path.name}")
 
-    # 4. Generate Firefox Themes
+    # 4. Generate Codex CLI TextMate Themes
+    print("\nGenerating Codex CLI themes...")
+    codex_dir = ROOT / "codex"
+    codex_dir.mkdir(exist_ok=True)
+    for variant in VARIANTS:
+        suffix = variant_suffix(variant)
+        codex_path = codex_dir / f"guttenbergovitz{suffix}.tmTheme"
+        codex_path.write_bytes(generate_codex(palette, variant))
+        print(f"  ✔ Codex CLI ({variant}): {codex_path.name}")
+
+    # 5. Generate Firefox Themes
     print("\nGenerating Firefox themes...")
     for variant in VARIANTS:
         firefox_dir = ROOT / "firefox" / variant
