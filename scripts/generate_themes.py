@@ -22,6 +22,7 @@ VARIANTS = (
     "dark",
     "light",
     "royal",
+    "como",
     "monochrome",
     "light-monochrome",
     "royal-monochrome",
@@ -39,6 +40,7 @@ def variant_name(variant: str) -> str:
         "dark": "Guttenbergovitz",
         "light": "Guttenbergovitz Light",
         "royal": "Guttenbergovitz Royal",
+        "como": "Guttenbergovitz Como",
         "monochrome": "Guttenbergovitz Monochrome",
         "light-monochrome": "Guttenbergovitz Light Monochrome",
         "royal-monochrome": "Guttenbergovitz Royal Monochrome",
@@ -642,7 +644,11 @@ def generate_codex(
         (
             "accents",
             "cyan",
-            ("entity.name.macro", "entity.name.function.macro", "support.function.macro"),
+            (
+                "entity.name.macro",
+                "entity.name.function.macro",
+                "support.function.macro",
+            ),
             False,
         ),
         ("accents", "cyan", ("string.regexp", "string.regex"), False),
@@ -787,6 +793,9 @@ def main():
     opencode_royal_path = opencode_dir / "guttenbergovitz-royal.json"
     opencode_royal_path.write_text(generate_opencode(palette, ("royal", "royal")))
     print(f"  ✔ OpenCode Royal: {opencode_royal_path.name}")
+    opencode_como_path = opencode_dir / "guttenbergovitz-como.json"
+    opencode_como_path.write_text(generate_opencode(palette, ("como", "como")))
+    print(f"  ✔ OpenCode Como: {opencode_como_path.name}")
     opencode_mono_path = opencode_dir / "guttenbergovitz-monochrome.json"
     opencode_mono_path.write_text(
         generate_opencode(palette, ("monochrome", "light-monochrome"))
@@ -843,6 +852,12 @@ def main():
         royal_theme["appearance"] = "dark"
         royal_theme["style"] = render_template_obj(zed_style_template, palette, "royal")
         zed_tmpl.setdefault("themes", []).append(royal_theme)
+
+        como_theme = copy.deepcopy(zed_source)
+        como_theme["name"] = variant_name("como")
+        como_theme["appearance"] = "dark"
+        como_theme["style"] = render_template_obj(zed_style_template, palette, "como")
+        zed_tmpl.setdefault("themes", []).append(como_theme)
 
         for mono_variant in ("monochrome", "light-monochrome", "royal-monochrome"):
             source = zed_light_source if is_light(mono_variant) else zed_source

@@ -5,6 +5,9 @@ This project adheres to [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+- **Como variant**: Added `como` — a dark Lake Como-inspired teal-slate variant with muted azure accents — across all 21 ports (VS Code, Neovim, Vim, Helix, Zed, JetBrains `.icls` + UI theme, Kitty, iTerm2, Ghostty, Warp, tmux, Zellij, Firefox, Codex CLI, Claude Code, Pi, OpenCode, Kimi Code, Herdr, and Kiro CLI), with palette validation, installer support, CI coverage, and documentation.
+
 ## [1.7.0] - 2026-12-10
 
 ### Added

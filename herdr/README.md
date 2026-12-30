@@ -37,6 +37,7 @@ Choose **Herdr** from the list (you'll be asked for a variant), or pass it direc
 python3 scripts/install_theme.py herdr          # dark (default)
 python3 scripts/install_theme.py herdr light    # light
 python3 scripts/install_theme.py herdr royal    # royal
+python3 scripts/install_theme.py herdr como     # como
 python3 scripts/install_theme.py herdr monochrome
 python3 scripts/install_theme.py herdr light-monochrome
 python3 scripts/install_theme.py herdr royal-monochrome
@@ -57,13 +58,14 @@ The theme applies after reloading the config:
 herdr server reload-config
 ```
 
-## Six variants
+## Seven variants
 
-All six fragments are shipped: dark, light, royal, monochrome, light-monochrome, and royal-monochrome. Herdr 0.8.0 keeps exactly one active `[theme.custom]` table, and its `auto_switch` (`dark_name`/`light_name`) only selects built-in themes — so the variants cannot auto-follow your terminal's light/dark appearance. Switch between them with:
+All seven fragments are shipped: dark, light, royal, como, monochrome, light-monochrome, and royal-monochrome. Herdr 0.8.0 keeps exactly one active `[theme.custom]` table, and its `auto_switch` (`dark_name`/`light_name`) only selects built-in themes — so the variants cannot auto-follow your terminal's light/dark appearance. Switch between them with:
 
 ```bash
 python3 scripts/install_theme.py herdr light
 python3 scripts/install_theme.py herdr royal
+python3 scripts/install_theme.py herdr como
 python3 scripts/install_theme.py herdr monochrome
 python3 scripts/install_theme.py herdr light-monochrome
 python3 scripts/install_theme.py herdr royal-monochrome

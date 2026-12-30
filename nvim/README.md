@@ -80,6 +80,9 @@ vim.cmd.colorscheme('guttenbergovitz-light')
 -- Royal theme
 vim.cmd.colorscheme('guttenbergovitz-royal')
 
+-- Como theme
+vim.cmd.colorscheme('guttenbergovitz-como')
+
 -- Monochrome themes
 vim.cmd.colorscheme('guttenbergovitz-monochrome')
 vim.cmd.colorscheme('guttenbergovitz-light-monochrome')
@@ -88,7 +91,7 @@ vim.cmd.colorscheme('guttenbergovitz-royal-monochrome')
 
 ## Theme Variants
 
-The Guttenbergovitz theme is available in **dark**, **light**, **royal**, and three **monochrome** variants:
+The Guttenbergovitz theme is available in **dark**, **light**, **royal**, **como**, and three **monochrome** variants:
 
 ### Dark Theme (Default)
 ```lua
@@ -106,6 +109,12 @@ vim.cmd.colorscheme("guttenbergovitz-light")
 ```lua
 require("guttenbergovitz").setup()
 vim.cmd.colorscheme("guttenbergovitz-royal")
+```
+
+### Como Theme
+```lua
+require("guttenbergovitz").setup()
+vim.cmd.colorscheme("guttenbergovitz-como")
 ```
 
 ### Monochrome Themes
@@ -128,6 +137,9 @@ guttenbergovitz.set_variant("light")
 
 -- Switch to royal theme
 guttenbergovitz.set_variant("royal")
+
+-- Switch to como theme
+guttenbergovitz.set_variant("como")
 
 -- Switch to monochrome themes
 guttenbergovitz.set_variant("monochrome")
@@ -157,14 +169,14 @@ require("guttenbergovitz").setup()
 
 #### Available Options
 
-- **`vim.g.guttenbergovitz_variant`**: `"dark"` (default), `"light"`, `"royal"`, `"monochrome"`, `"light-monochrome"`, or `"royal-monochrome"`
+- **`vim.g.guttenbergovitz_variant`**: `"dark"` (default), `"light"`, `"royal"`, `"como"`, `"monochrome"`, `"light-monochrome"`, or `"royal-monochrome"`
 - **`vim.g.guttenbergovitz_italics`**: `false` (default) or `true`
   - When `true`, enables italics for comments, documentation comments, and text emphasis
   - Disabled by default for maximum terminal/font compatibility
 
 ## Features
 
-- **Six variants**: Dark, Light, Royal, and three low-saturation Monochrome themes
+- **Seven variants**: Dark, Light, Royal, Como, and three low-saturation Monochrome themes
 - Warm, ergonomic color palette designed for comfort
 - Optimized for readability and reduced eye strain
 - Minimal yet meaningful syntax highlighting

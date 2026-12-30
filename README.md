@@ -2,7 +2,7 @@
 
 > *"It's not the notes you play, it's the notes you don't play."* — Miles Davis
 
-A warm, low-contrast color theme inspired by vintage book printing, aged paper, and late-night jazz aesthetics. Designed to cut harsh blue light and visual noise without sacrificing clarity — available in **Dark**, **Light**, purple-toned **Royal**, and low-saturation **Monochrome** variants across 21 editors, terminals, multiplexers, browsers, and AI coding tools.
+A warm, low-contrast color theme inspired by vintage book printing, aged paper, and late-night jazz aesthetics. Designed to cut harsh blue light and visual noise without sacrificing clarity — available in **Dark**, **Light**, purple-toned **Royal**, Lake Como-inspired **Como**, and low-saturation **Monochrome** variants across 21 editors, terminals, multiplexers, browsers, and AI coding tools.
 
 ---
 
@@ -84,6 +84,22 @@ python3 scripts/install_theme.py codex
 | ![#c79bcd](https://placehold.co/16x16/c79bcd/c79bcd.png) | `#c79bcd` | Booleans, attributes, decorators |
 | ![#93b8b0](https://placehold.co/16x16/93b8b0/93b8b0.png) | `#93b8b0` | Macros, regex |
 
+### Como
+
+Lake Como-inspired dark variant with deep teal-slate surfaces and muted azure accents.
+
+| Swatch | Hex | Role |
+|--------|-----|------|
+| ![#0e2e34](https://placehold.co/16x16/0e2e34/0e2e34.png) | `#0e2e34` | Background |
+| ![#d6c4a4](https://placehold.co/16x16/d6c4a4/d6c4a4.png) | `#d6c4a4` | Foreground, variables, punctuation |
+| ![#596c6f](https://placehold.co/16x16/596c6f/596c6f.png) | `#596c6f` | Comments, docstrings *(italic)* |
+| ![#c27268](https://placehold.co/16x16/c27268/c27268.png) | `#c27268` | Keywords, operators, tags |
+| ![#93ad7e](https://placehold.co/16x16/93ad7e/93ad7e.png) | `#93ad7e` | Strings |
+| ![#d4b575](https://placehold.co/16x16/d4b575/d4b575.png) | `#d4b575` | Types, classes, constants, numbers |
+| ![#d39362](https://placehold.co/16x16/d39362/d39362.png) | `#d39362` | Functions, methods |
+| ![#b58cb3](https://placehold.co/16x16/b58cb3/b58cb3.png) | `#b58cb3` | Booleans, attributes, decorators |
+| ![#82b7b0](https://placehold.co/16x16/82b7b0/82b7b0.png) | `#82b7b0` | Macros, regex |
+
 ### Monochrome
 
 Low-saturation tonal siblings derived from each parent background hue. Lightness relationships are preserved, so contrast stays familiar while hue noise disappears.
@@ -134,7 +150,7 @@ Low-saturation tonal siblings derived from each parent background hue. Lightness
 
 First-class TextMate, Tree-sitter, and LSP semantic token rules for **Rust, Go, Python, Ruby, PHP, Java, C#, TypeScript/TSX, Lua, Shell, YAML, JSON, TOML, CSS, and Regex**.
 
-- **Warm ANSI remap** *(dark and royal variants)*: blue → orange, magenta → red, cyan → green so terminal output stays warm and cohesive. Light keeps standard ANSI mappings. Monochrome variants use a low-saturation tonal ANSI ramp built from the same background hue.
+- **Warm ANSI remap** *(dark, royal, and como variants)*: blue → orange, magenta → red, cyan → green so terminal output stays warm and cohesive. Light keeps standard ANSI mappings. Monochrome variants use a low-saturation tonal ANSI ramp built from the same background hue.
 - **Italics**: Comments and docstrings use italics across editors. In Neovim, set `vim.g.guttenbergovitz_italics = true` before `:colorscheme guttenbergovitz`.
 
 ## Development & Validation
@@ -143,7 +159,7 @@ First-class TextMate, Tree-sitter, and LSP semantic token rules for **Rust, Go, 
 make validate        # Verify color consistency across all theme families
 make check.palette   # Ensure all theme files only use palette.json colors
 make gen.iterm       # Regenerate generated platform themes from palette.json
-make package.firefox # Build Firefox .xpi packages (all six variants)
+make package.firefox # Build Firefox .xpi packages (all seven variants)
 ```
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines on adding ports or modifying colors.

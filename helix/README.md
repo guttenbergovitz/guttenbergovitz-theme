@@ -37,13 +37,14 @@ curl -o ~/.config/helix/themes/guttenbergovitz.toml https://raw.githubuserconten
 
 ### Variants
 
-Six variants are available:
+Seven variants are available:
 
 | File | Theme name |
 |------|------------|
 | `guttenbergovitz.toml` | `guttenbergovitz` (Dark, default) |
 | `guttenbergovitz-light.toml` | `guttenbergovitz-light` (Light) |
 | `guttenbergovitz-royal.toml` | `guttenbergovitz-royal` (Royal, purple) |
+| `guttenbergovitz-como.toml` | `guttenbergovitz-como` (Como, Lake Como teal) |
 | `guttenbergovitz-monochrome.toml` | `guttenbergovitz-monochrome` (Monochrome) |
 | `guttenbergovitz-light-monochrome.toml` | `guttenbergovitz-light-monochrome` (Light Monochrome) |
 | `guttenbergovitz-royal-monochrome.toml` | `guttenbergovitz-royal-monochrome` (Royal Monochrome) |

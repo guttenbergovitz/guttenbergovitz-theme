@@ -36,6 +36,11 @@
                 "path": "./themes/guttenbergovitz-royal-color-theme.json"
             },
             {
+                "label": "Guttenbergovitz Como",
+                "uiTheme": "vs-dark",
+                "path": "./themes/guttenbergovitz-como-color-theme.json"
+            },
+            {
                 "label": "Guttenbergovitz Monochrome",
                 "uiTheme": "vs-dark",
                 "path": "./themes/guttenbergovitz-monochrome-color-theme.json"

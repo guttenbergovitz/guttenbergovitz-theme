@@ -1,0 +1,25 @@
+name: "Guttenbergovitz Como"
+accent: "#d39362"
+background: "#0e2e34"
+cursor: "#d6c4a4"
+details: darker
+foreground: "#d6c4a4"
+terminal_colors:
+  bright:
+    black: "#7c8c8b"
+    blue: "#d39362"
+    cyan: "#93ad7e"
+    green: "#93ad7e"
+    magenta: "#c27268"
+    red: "#c27268"
+    white: "#d6c4a4"
+    yellow: "#d4b575"
+  normal:
+    black: "#092226"
+    blue: "#d39362"
+    cyan: "#93ad7e"
+    green: "#93ad7e"
+    magenta: "#c27268"
+    red: "#c27268"
+    white: "#d6c4a4"
+    yellow: "#d4b575"

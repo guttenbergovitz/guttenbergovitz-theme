@@ -1,0 +1,26 @@
+{
+  "name": "guttenbergovitz-como",
+  "displayName": "Guttenbergovitz Como",
+  "base": "dark",
+  "colors": {
+    "primary": "#d39362",
+    "accent": "#82b7b0",
+    "text": "#d6c4a4",
+    "textStrong": "#e6d6b4",
+    "textDim": "#7c8c8b",
+    "textMuted": "#596c6f",
+    "border": "#1b444b",
+    "borderFocus": "#d39362",
+    "success": "#a8bd7e",
+    "warning": "#d9a56f",
+    "error": "#d47a72",
+    "diffAdded": "#93ad7e",
+    "diffRemoved": "#c27268",
+    "diffAddedStrong": "#a8bd7e",
+    "diffRemovedStrong": "#d47a72",
+    "diffGutter": "#7c8c8b",
+    "diffMeta": "#a9aca0",
+    "roleUser": "#d4b575",
+    "shellMode": "#b58cb3"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "name": "Guttenbergovitz Como",
+  "base": "dark",
+  "overrides": {
+    "background": "#0e2e34",
+    "text": "#d6c4a4",
+    "subtle": "#7c8c8b",
+    "promptBackground": "#092226",
+    "userMessageBackground": "#163c42",
+    "assistantMessageBackground": "#0e2e34",
+    "systemMessageBackground": "#092226",
+    "accentPrimary": "#d39362",
+    "accentSecondary": "#d4b575",
+    "success": "#93ad7e",
+    "error": "#c27268",
+    "warning": "#d4b575",
+    "info": "#82b7b0",
+    "border": "#1b444b",
+    "selection": "#1b444b",
+    "highlight": "#d39362"
+  }
+}

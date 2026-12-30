@@ -287,6 +287,99 @@
       "conflict": "#d87b87"
     }
   },
+  "como": {
+    "base": {
+      "bg": "#0e2e34",
+      "bg_dark": "#092226",
+      "bg_light": "#163c42",
+      "fg": "#d6c4a4",
+      "fg_dim": "#7c8c8b",
+      "fg_light": "#e6d6b4",
+      "fg_dark": "#a9aca0"
+    },
+    "accents": {
+      "red": "#c27268",
+      "green": "#93ad7e",
+      "yellow": "#d4b575",
+      "orange": "#d39362",
+      "purple": "#b58cb3",
+      "cyan": "#82b7b0",
+      "blue": "#7fa3c4"
+    },
+    "ui": {
+      "border": "#1b444b",
+      "line_number": "#7c8c8b",
+      "line_number_active": "#d6c4a4",
+      "line_highlight": "#163c42",
+      "selection": "#1b444b",
+      "cursor": "#d6c4a4",
+      "whitespace": "#1b444b"
+    },
+    "semantic": {
+      "comment": "#596c6f",
+      "keyword": "#c27268",
+      "operator": "#c27268",
+      "function": "#d39362",
+      "method": "#d39362",
+      "string": "#93ad7e",
+      "type": "#d4b575",
+      "class": "#d4b575",
+      "constant": "#d4b575",
+      "number": "#d4b575",
+      "boolean": "#b58cb3",
+      "variable": "#d6c4a4",
+      "parameter": "#d6c4a4",
+      "property": "#d6c4a4",
+      "punctuation": "#d6c4a4",
+      "tag": "#c27268",
+      "attribute": "#b58cb3",
+      "special": "#d39362"
+    },
+    "status": {
+      "error": "#d47a72",
+      "warning": "#d9a56f",
+      "info": "#86a8c8",
+      "hint": "#91c2bb",
+      "success": "#a8bd7e"
+    },
+    "terminal": {
+      "ansi": {
+        "black": "#092226",
+        "red": "#c27268",
+        "green": "#93ad7e",
+        "yellow": "#d4b575",
+        "blue": "#d39362",
+        "magenta": "#c27268",
+        "cyan": "#93ad7e",
+        "white": "#d6c4a4"
+      },
+      "ansi_bright": {
+        "black": "#7c8c8b",
+        "red": "#c27268",
+        "green": "#93ad7e",
+        "yellow": "#d4b575",
+        "blue": "#d39362",
+        "magenta": "#c27268",
+        "cyan": "#93ad7e",
+        "white": "#d6c4a4"
+      }
+    },
+    "diff": {
+      "add": "#263d36",
+      "delete": "#402f31",
+      "change": "#3e3a2b",
+      "text": "#4e4930"
+    },
+    "git": {
+      "added": "#93ad7e",
+      "modified": "#d4b575",
+      "deleted": "#c27268",
+      "renamed": "#d39362",
+      "untracked": "#7c8c8b",
+      "ignored": "#3b4f52",
+      "conflict": "#d47a72"
+    }
+  },
   "monochrome": {
     "base": {
       "bg": "#232326",
