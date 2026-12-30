@@ -20,7 +20,7 @@ help:
 	@echo ""
 	@echo "Install:"
 	@echo "  install            - Run interactive CLI installer for editors/terminals"
-	@echo "  install.herdr      - Install/switch Herdr theme (dark|light|royal|como|monochrome|light-monochrome|royal-monochrome via VARIANT=)"
+	@echo "  install.herdr      - Install/switch Herdr theme (dark|light|royal|como|como-monochrome|monochrome|light-monochrome|royal-monochrome via VARIANT=)"
 	@echo "  install-hook       - Install git pre-commit hook for auto-validation"
 	@echo ""
 	@echo "Maintenance:"
@@ -42,10 +42,11 @@ package.firefox:
 	cd firefox/light && zip -r ../guttenbergovitz-light.xpi manifest.json
 	cd firefox/royal && zip -r ../guttenbergovitz-royal.xpi manifest.json
 	cd firefox/como && zip -r ../guttenbergovitz-como.xpi manifest.json
+	cd firefox/como-monochrome && zip -r ../guttenbergovitz-como-monochrome.xpi manifest.json
 	cd firefox/monochrome && zip -r ../guttenbergovitz-monochrome.xpi manifest.json
 	cd firefox/light-monochrome && zip -r ../guttenbergovitz-light-monochrome.xpi manifest.json
 	cd firefox/royal-monochrome && zip -r ../guttenbergovitz-royal-monochrome.xpi manifest.json
-	@echo "Created: firefox/guttenbergovitz-{dark,light,royal,como,monochrome,light-monochrome,royal-monochrome}.xpi"
+	@echo "Created: firefox/guttenbergovitz-{dark,light,royal,como,como-monochrome,monochrome,light-monochrome,royal-monochrome}.xpi"
 
 zip.jetbrains-ui:
 	cp jetbrains/*.icls jetbrains/ui-theme/resources/

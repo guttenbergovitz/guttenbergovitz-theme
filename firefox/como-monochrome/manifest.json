@@ -1,0 +1,57 @@
+{
+  "manifest_version": 2,
+  "name": "Guttenbergovitz Como Monochrome",
+  "version": "2.2.0",
+  "description": "A minimalist, ergonomic theme inspired by vintage printing and jazz aesthetics",
+  "author": "Guttenbergovitz",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "guttenbergovitz-como-monochrome@guttenbergovitz.dev"
+    }
+  },
+  "theme": {
+    "properties": {
+      "color_scheme": "dark"
+    },
+    "colors": {
+      "frame": "#092226",
+      "frame_inactive": "#092226",
+      "tab_background_text": "#9fa8aa",
+      "tab_text": "#d3e3e7",
+      "tab_selected": "#0e2e34",
+      "tab_line": "#96aeb2",
+      "tab_loading": "#96aeb2",
+      "toolbar": "#0e2e34",
+      "toolbar_text": "#c9d6d8",
+      "toolbar_field": "#092226",
+      "toolbar_field_text": "#c9d6d8",
+      "toolbar_field_border": "#3b3f40",
+      "toolbar_field_focus": "#163c42",
+      "toolbar_field_text_focus": "#d3e3e7",
+      "toolbar_field_border_focus": "#96aeb2",
+      "toolbar_field_highlight": "#3b3f40",
+      "toolbar_field_highlight_text": "#d3e3e7",
+      "toolbar_top_separator": "#3b3f40",
+      "toolbar_bottom_separator": "#3b3f40",
+      "toolbar_vertical_separator": "#3b3f40",
+      "bookmark_text": "#c9d6d8",
+      "icons": "#9fa8aa",
+      "icons_attention": "#96aeb2",
+      "button_background_hover": "#3b3f40",
+      "button_background_active": "#3b3f40",
+      "popup": "#163c42",
+      "popup_text": "#c9d6d8",
+      "popup_border": "#3b3f40",
+      "popup_highlight": "#3b3f40",
+      "popup_highlight_text": "#d3e3e7",
+      "sidebar": "#092226",
+      "sidebar_text": "#c9d6d8",
+      "sidebar_border": "#3b3f40",
+      "sidebar_highlight": "#3b3f40",
+      "sidebar_highlight_text": "#d3e3e7",
+      "ntp_background": "#0e2e34",
+      "ntp_text": "#c9d6d8",
+      "ntp_card_background": "#163c42"
+    }
+  }
+}

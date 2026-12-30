@@ -1,0 +1,22 @@
+{
+  "name": "Guttenbergovitz Como Monochrome",
+  "base": "dark",
+  "overrides": {
+    "background": "#0e2e34",
+    "text": "#c9d6d8",
+    "subtle": "#8f9698",
+    "promptBackground": "#092226",
+    "userMessageBackground": "#163c42",
+    "assistantMessageBackground": "#0e2e34",
+    "systemMessageBackground": "#092226",
+    "accentPrimary": "#96aeb2",
+    "accentSecondary": "#aec3c8",
+    "success": "#a0b0b4",
+    "error": "#83979c",
+    "warning": "#aec3c8",
+    "info": "#a6babe",
+    "border": "#3b3f40",
+    "selection": "#3b3f40",
+    "highlight": "#96aeb2"
+  }
+}

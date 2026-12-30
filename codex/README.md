@@ -30,6 +30,7 @@ Open Codex CLI, run `/theme`, preview the available themes, and select a Guttenb
 | Light | `guttenbergovitz-light.tmTheme` |
 | Royal | `guttenbergovitz-royal.tmTheme` |
 | Como | `guttenbergovitz-como.tmTheme` |
+| Como Monochrome | `guttenbergovitz-como-monochrome.tmTheme` |
 | Monochrome | `guttenbergovitz-monochrome.tmTheme` |
 | Light Monochrome | `guttenbergovitz-light-monochrome.tmTheme` |
 | Royal Monochrome | `guttenbergovitz-royal-monochrome.tmTheme` |

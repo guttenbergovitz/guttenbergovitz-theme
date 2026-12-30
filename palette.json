@@ -658,5 +658,98 @@
       "ignored": "#4a4550",
       "conflict": "#a494b4"
     }
+  },
+  "como-monochrome": {
+    "base": {
+      "bg": "#0e2e34",
+      "bg_dark": "#092226",
+      "bg_light": "#163c42",
+      "fg": "#c9d6d8",
+      "fg_dim": "#8f9698",
+      "fg_light": "#d3e3e7",
+      "fg_dark": "#9fa8aa"
+    },
+    "accents": {
+      "red": "#83979c",
+      "green": "#a0b0b4",
+      "yellow": "#aec3c8",
+      "orange": "#96aeb2",
+      "purple": "#9cb8bd",
+      "cyan": "#a6babe",
+      "blue": "#90a7ac"
+    },
+    "ui": {
+      "border": "#3b3f40",
+      "line_number": "#8f9698",
+      "line_number_active": "#c9d6d8",
+      "line_highlight": "#163c42",
+      "selection": "#3b3f40",
+      "cursor": "#c9d6d8",
+      "whitespace": "#3b3f40"
+    },
+    "semantic": {
+      "comment": "#63696b",
+      "keyword": "#83979c",
+      "operator": "#83979c",
+      "function": "#96aeb2",
+      "method": "#96aeb2",
+      "string": "#a0b0b4",
+      "type": "#aec3c8",
+      "class": "#aec3c8",
+      "constant": "#aec3c8",
+      "number": "#aec3c8",
+      "boolean": "#9cb8bd",
+      "variable": "#c9d6d8",
+      "parameter": "#c9d6d8",
+      "property": "#c9d6d8",
+      "punctuation": "#c9d6d8",
+      "tag": "#83979c",
+      "attribute": "#9cb8bd",
+      "special": "#96aeb2"
+    },
+    "status": {
+      "error": "#80a0a6",
+      "warning": "#9cbbc2",
+      "info": "#94aaaf",
+      "hint": "#adc0c4",
+      "success": "#a8c5cb"
+    },
+    "terminal": {
+      "ansi": {
+        "black": "#092226",
+        "red": "#83979c",
+        "green": "#a0b0b4",
+        "yellow": "#aec3c8",
+        "blue": "#96aeb2",
+        "magenta": "#9cb8bd",
+        "cyan": "#a6babe",
+        "white": "#c9d6d8"
+      },
+      "ansi_bright": {
+        "black": "#8f9698",
+        "red": "#90a8ad",
+        "green": "#acc0c5",
+        "yellow": "#c4dbdf",
+        "blue": "#b1cad0",
+        "magenta": "#99b5ba",
+        "cyan": "#b0c7cb",
+        "white": "#d3e3e7"
+      }
+    },
+    "diff": {
+      "add": "#323b3c",
+      "delete": "#303839",
+      "change": "#353c3e",
+      "text": "#3f494b"
+    },
+    "git": {
+      "added": "#a0b0b4",
+      "modified": "#aec3c8",
+      "deleted": "#83979c",
+      "renamed": "#96aeb2",
+      "untracked": "#8f9698",
+      "ignored": "#40484a",
+      "conflict": "#80a0a6"
+    }
   }
 }

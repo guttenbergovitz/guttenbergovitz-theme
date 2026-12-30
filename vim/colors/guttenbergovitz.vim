@@ -26,7 +26,7 @@ if exists('syntax_on')
 endif
 
 " Determine variant: explicit g:guttenbergovitz_variant wins over 'background'
-if exists('g:guttenbergovitz_variant') && index(['light', 'royal', 'como', 'monochrome', 'light-monochrome', 'royal-monochrome'], g:guttenbergovitz_variant) >= 0
+if exists('g:guttenbergovitz_variant') && index(['light', 'royal', 'como', 'como-monochrome', 'monochrome', 'light-monochrome', 'royal-monochrome'], g:guttenbergovitz_variant) >= 0
     let s:variant = g:guttenbergovitz_variant
 elseif &background ==# 'light'
     let s:variant = 'light'
@@ -353,6 +353,57 @@ elseif s:variant ==# 'royal-monochrome'
             \ 'none': 'NONE'
         \ }
     " <<< variant: royal-monochrome
+elseif s:variant ==# 'como-monochrome'
+    " >>> variant: como-monochrome
+        let s:colors = {
+            \ 'bg': '#0e2e34',
+            \ 'bg_dark': '#092226',
+            \ 'bg_light': '#163c42',
+            \ 'fg': '#c9d6d8',
+            \ 'fg_dark': '#9fa8aa',
+            \ 'fg_light': '#d3e3e7',
+            \ 'red': '#83979c',
+            \ 'green': '#a0b0b4',
+            \ 'yellow': '#aec3c8',
+            \ 'blue': '#90a7ac',
+            \ 'orange': '#96aeb2',
+            \ 'purple': '#9cb8bd',
+            \ 'cyan': '#a6babe',
+            \ 'selection': '#3b3f40',
+            \ 'comment': '#63696b',
+            \ 'cursor': '#c9d6d8',
+            \ 'border': '#3b3f40',
+            \ 'error': '#80a0a6',
+            \ 'warn': '#9cbbc2',
+            \ 'info': '#94aaaf',
+            \ 'hint': '#adc0c4',
+            \ 'ok': '#a8c5cb',
+            \ 'diff_add': '#323b3c',
+            \ 'diff_delete': '#303839',
+            \ 'diff_change': '#353c3e',
+            \ 'diff_text': '#3f494b',
+            \ 'git_add': '#a0b0b4',
+            \ 'git_change': '#aec3c8',
+            \ 'git_delete': '#83979c',
+            \ 't_black': '#092226',
+            \ 't_red': '#83979c',
+            \ 't_green': '#a0b0b4',
+            \ 't_yellow': '#aec3c8',
+            \ 't_blue': '#96aeb2',
+            \ 't_magenta': '#9cb8bd',
+            \ 't_cyan': '#a6babe',
+            \ 't_white': '#c9d6d8',
+            \ 't_bright_black': '#8f9698',
+            \ 't_bright_red': '#90a8ad',
+            \ 't_bright_green': '#acc0c5',
+            \ 't_bright_yellow': '#c4dbdf',
+            \ 't_bright_blue': '#b1cad0',
+            \ 't_bright_magenta': '#99b5ba',
+            \ 't_bright_cyan': '#b0c7cb',
+            \ 't_bright_white': '#d3e3e7',
+            \ 'none': 'NONE',
+        \ }
+    " <<< variant: como-monochrome
 else
     " >>> variant: dark
         let s:colors = {

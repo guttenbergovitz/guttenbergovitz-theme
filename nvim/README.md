@@ -83,6 +83,9 @@ vim.cmd.colorscheme('guttenbergovitz-royal')
 -- Como theme
 vim.cmd.colorscheme('guttenbergovitz-como')
 
+-- Como Monochrome theme
+vim.cmd.colorscheme('guttenbergovitz-como-monochrome')
+
 -- Monochrome themes
 vim.cmd.colorscheme('guttenbergovitz-monochrome')
 vim.cmd.colorscheme('guttenbergovitz-light-monochrome')
@@ -91,7 +94,7 @@ vim.cmd.colorscheme('guttenbergovitz-royal-monochrome')
 
 ## Theme Variants
 
-The Guttenbergovitz theme is available in **dark**, **light**, **royal**, **como**, and three **monochrome** variants:
+The Guttenbergovitz theme is available in **dark**, **light**, **royal**, **como**, **como-monochrome**, and three **monochrome** variants:
 
 ### Dark Theme (Default)
 ```lua
@@ -117,6 +120,12 @@ require("guttenbergovitz").setup()
 vim.cmd.colorscheme("guttenbergovitz-como")
 ```
 
+### Como Monochrome Theme
+```lua
+require("guttenbergovitz").setup()
+vim.cmd.colorscheme("guttenbergovitz-como-monochrome")
+```
+
 ### Monochrome Themes
 ```lua
 require("guttenbergovitz").setup()
@@ -140,6 +149,9 @@ guttenbergovitz.set_variant("royal")
 
 -- Switch to como theme
 guttenbergovitz.set_variant("como")
+
+-- Switch to como monochrome theme
+guttenbergovitz.set_variant("como-monochrome")
 
 -- Switch to monochrome themes
 guttenbergovitz.set_variant("monochrome")
@@ -169,14 +181,14 @@ require("guttenbergovitz").setup()
 
 #### Available Options
 
-- **`vim.g.guttenbergovitz_variant`**: `"dark"` (default), `"light"`, `"royal"`, `"como"`, `"monochrome"`, `"light-monochrome"`, or `"royal-monochrome"`
+- **`vim.g.guttenbergovitz_variant`**: `"dark"` (default), `"light"`, `"royal"`, `"como"`, `"como-monochrome"`, `"monochrome"`, `"light-monochrome"`, or `"royal-monochrome"`
 - **`vim.g.guttenbergovitz_italics`**: `false` (default) or `true`
   - When `true`, enables italics for comments, documentation comments, and text emphasis
   - Disabled by default for maximum terminal/font compatibility
 
 ## Features
 
-- **Seven variants**: Dark, Light, Royal, Como, and three low-saturation Monochrome themes
+- **Eight variants**: Dark, Light, Royal, Como, Como Monochrome, and three low-saturation Monochrome themes
 - Warm, ergonomic color palette designed for comfort
 - Optimized for readability and reduced eye strain
 - Minimal yet meaningful syntax highlighting

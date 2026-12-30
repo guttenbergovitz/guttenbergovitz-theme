@@ -23,6 +23,7 @@ VARIANTS = (
     "monochrome",
     "light-monochrome",
     "royal-monochrome",
+    "como-monochrome",
 )
 
 
@@ -46,6 +47,7 @@ def variant_from_name(name: str, appearance: str = "") -> str:
         "Guttenbergovitz Monochrome": "monochrome",
         "Guttenbergovitz Light Monochrome": "light-monochrome",
         "Guttenbergovitz Royal Monochrome": "royal-monochrome",
+        "Guttenbergovitz Como Monochrome": "como-monochrome",
     }
     if name in mapping:
         return mapping[name]
@@ -762,6 +764,10 @@ class ColorValidator:
             ("guttenbergovitz-royal.json", {"dark": "royal", "light": "royal"}),
             ("guttenbergovitz-como.json", {"dark": "como", "light": "como"}),
             (
+                "guttenbergovitz-como-monochrome.json",
+                {"dark": "como-monochrome", "light": "como-monochrome"},
+            ),
+            (
                 "guttenbergovitz-monochrome.json",
                 {"dark": "monochrome", "light": "light-monochrome"},
             ),
@@ -857,6 +863,7 @@ class ColorValidator:
                 "monochrome": "Guttenbergovitz Monochrome",
                 "light-monochrome": "Guttenbergovitz Light Monochrome",
                 "royal-monochrome": "Guttenbergovitz Royal Monochrome",
+                "como-monochrome": "Guttenbergovitz Como Monochrome",
             }[variant]
             if theme.get("name") != expected_name:
                 self.issues.append(
@@ -1461,6 +1468,7 @@ class ColorValidator:
                 "monochrome": "Guttenbergovitz-Monochrome.icls",
                 "light-monochrome": "Guttenbergovitz-Light-Monochrome.icls",
                 "royal-monochrome": "Guttenbergovitz-Royal-Monochrome.icls",
+                "como-monochrome": "Guttenbergovitz-Como-Monochrome.icls",
             }[variant]
             jb_file = ROOT / "jetbrains" / filename
             if not jb_file.exists():

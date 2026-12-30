@@ -14,7 +14,7 @@ A warm, vintage-inspired theme for JetBrains IDEs (IntelliJ IDEA, PyCharm, WebSt
 
 ### Variants
 
-Seven editor schemes ship with the theme:
+Eight editor schemes ship with the theme:
 
 | Variant | Editor scheme | UI theme |
 |---------|---------------|----------|
@@ -22,11 +22,12 @@ Seven editor schemes ship with the theme:
 | Light | `Guttenbergovitz-Light.icls` | `Guttenbergovitz Light UI` |
 | Royal | `Guttenbergovitz-Royal.icls` | `Guttenbergovitz Royal UI` |
 | Como | `Guttenbergovitz-Como.icls` | `Guttenbergovitz Como UI` |
+| Como Monochrome | `Guttenbergovitz-Como-Monochrome.icls` | `Guttenbergovitz Como Monochrome UI` |
 | Monochrome | `Guttenbergovitz-Monochrome.icls` | `Guttenbergovitz Monochrome UI` |
 | Light Monochrome | `Guttenbergovitz-Light-Monochrome.icls` | `Guttenbergovitz Light Monochrome UI` |
 | Royal Monochrome | `Guttenbergovitz-Royal-Monochrome.icls` | `Guttenbergovitz Royal Monochrome UI` |
 
-Import the `.icls` file for the variant you want; each appears under its own name in the color scheme dropdown. The optional UI plugin includes all seven matching UI themes.
+Import the `.icls` file for the variant you want; each appears under its own name in the color scheme dropdown. The optional UI plugin includes all eight matching UI themes.
 
 ## About
 

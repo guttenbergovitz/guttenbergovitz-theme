@@ -1,0 +1,25 @@
+name: "Guttenbergovitz Como Monochrome"
+accent: "#96aeb2"
+background: "#0e2e34"
+cursor: "#c9d6d8"
+details: darker
+foreground: "#c9d6d8"
+terminal_colors:
+  bright:
+    black: "#8f9698"
+    blue: "#b1cad0"
+    cyan: "#b0c7cb"
+    green: "#acc0c5"
+    magenta: "#99b5ba"
+    red: "#90a8ad"
+    white: "#d3e3e7"
+    yellow: "#c4dbdf"
+  normal:
+    black: "#092226"
+    blue: "#96aeb2"
+    cyan: "#a6babe"
+    green: "#a0b0b4"
+    magenta: "#9cb8bd"
+    red: "#83979c"
+    white: "#c9d6d8"
+    yellow: "#aec3c8"

@@ -400,6 +400,72 @@ local function get_colors(variant)
     },
         }
         -- <<< variant: royal-monochrome
+    elseif variant == "como-monochrome" then
+        -- >>> variant: como-monochrome
+        return {
+    -- Base colors (dark theme)
+    bg = "#0e2e34",
+    bg_dark = "#092226",
+    bg_light = "#163c42",
+    fg = "#c9d6d8",
+    fg_dark = "#9fa8aa",
+    fg_light = "#d3e3e7",
+
+    -- Core colors
+    red = "#83979c",
+    green = "#a0b0b4",
+    yellow = "#aec3c8",
+    blue = "#90a7ac",
+    orange = "#96aeb2",
+    purple = "#9cb8bd",
+    cyan = "#a6babe",
+
+    -- UI colors
+    selection = "#3b3f40",
+    comment = "#63696b",
+    cursor = "#c9d6d8",
+    border = "#3b3f40",
+    type_hint = "#40484a",
+
+    -- Status colors
+    error = "#80a0a6",
+    warn = "#9cbbc2",
+    info = "#94aaaf",
+    hint = "#adc0c4",
+    ok = "#a8c5cb",
+
+    -- Diff colors
+    diff_add = "#323b3c",
+    diff_delete = "#303839",
+    diff_change = "#353c3e",
+    diff_text = "#3f494b",
+
+    -- Git colors
+    git_add = "#a0b0b4",
+    git_change = "#aec3c8",
+    git_delete = "#83979c",
+
+    -- Terminal colors (16 ANSI colors)
+    terminal = {
+        black = "#092226",
+        red = "#83979c",
+        green = "#a0b0b4",
+        yellow = "#aec3c8",
+        blue = "#96aeb2",
+        magenta = "#9cb8bd",
+        cyan = "#a6babe",
+        white = "#c9d6d8",
+        bright_black = "#8f9698",
+        bright_red = "#90a8ad",
+        bright_green = "#acc0c5",
+        bright_yellow = "#c4dbdf",
+        bright_blue = "#b1cad0",
+        bright_magenta = "#99b5ba",
+        bright_cyan = "#b0c7cb",
+        bright_white = "#d3e3e7",
+    },
+        }
+        -- <<< variant: como-monochrome
     else
 
     -- >>> variant: dark
@@ -1196,7 +1262,7 @@ function M.toggle()
         vim.g.guttenbergovitz_variant = "dark"
     elseif current_variant == "light-monochrome" then
         vim.g.guttenbergovitz_variant = "monochrome"
-    elseif current_variant == "monochrome" or current_variant == "royal-monochrome" then
+    elseif current_variant == "monochrome" or current_variant == "royal-monochrome" or current_variant == "como-monochrome" then
         vim.g.guttenbergovitz_variant = "light-monochrome"
     else
         vim.g.guttenbergovitz_variant = "light"
@@ -1211,6 +1277,7 @@ function M.set_variant(variant)
         dark = true,
         royal = true,
         como = true,
+        ["como-monochrome"] = true,
         monochrome = true,
         ["light-monochrome"] = true,
         ["royal-monochrome"] = true,
@@ -1220,7 +1287,7 @@ function M.set_variant(variant)
         M.setup()
     else
         vim.notify(
-            "guttenbergovitz.nvim: Invalid variant. Use 'light', 'dark', 'royal', 'como', 'monochrome', 'light-monochrome' or 'royal-monochrome'",
+            "guttenbergovitz.nvim: Invalid variant. Use 'light', 'dark', 'royal', 'como', 'como-monochrome', 'monochrome', 'light-monochrome' or 'royal-monochrome'",
             vim.log.levels.ERROR
         )
     end

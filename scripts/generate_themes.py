@@ -26,6 +26,7 @@ VARIANTS = (
     "monochrome",
     "light-monochrome",
     "royal-monochrome",
+    "como-monochrome",
 )
 
 
@@ -44,6 +45,7 @@ def variant_name(variant: str) -> str:
         "monochrome": "Guttenbergovitz Monochrome",
         "light-monochrome": "Guttenbergovitz Light Monochrome",
         "royal-monochrome": "Guttenbergovitz Royal Monochrome",
+        "como-monochrome": "Guttenbergovitz Como Monochrome",
     }[variant]
 
 
@@ -796,6 +798,11 @@ def main():
     opencode_como_path = opencode_dir / "guttenbergovitz-como.json"
     opencode_como_path.write_text(generate_opencode(palette, ("como", "como")))
     print(f"  ✔ OpenCode Como: {opencode_como_path.name}")
+    opencode_como_mono_path = opencode_dir / "guttenbergovitz-como-monochrome.json"
+    opencode_como_mono_path.write_text(
+        generate_opencode(palette, ("como-monochrome", "como-monochrome"))
+    )
+    print(f"  ✔ OpenCode Como Monochrome: {opencode_como_mono_path.name}")
     opencode_mono_path = opencode_dir / "guttenbergovitz-monochrome.json"
     opencode_mono_path.write_text(
         generate_opencode(palette, ("monochrome", "light-monochrome"))
@@ -859,7 +866,7 @@ def main():
         como_theme["style"] = render_template_obj(zed_style_template, palette, "como")
         zed_tmpl.setdefault("themes", []).append(como_theme)
 
-        for mono_variant in ("monochrome", "light-monochrome", "royal-monochrome"):
+        for mono_variant in ("monochrome", "light-monochrome", "royal-monochrome", "como-monochrome"):
             source = zed_light_source if is_light(mono_variant) else zed_source
             style_template = (
                 zed_light_style_template

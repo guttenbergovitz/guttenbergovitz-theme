@@ -10,6 +10,7 @@ cp guttenbergovitz.json ~/.kimi-code/themes/
 cp guttenbergovitz-light.json ~/.kimi-code/themes/
 cp guttenbergovitz-royal.json ~/.kimi-code/themes/
 cp guttenbergovitz-como.json ~/.kimi-code/themes/
+cp guttenbergovitz-como-monochrome.json ~/.kimi-code/themes/
 cp guttenbergovitz-monochrome.json ~/.kimi-code/themes/
 cp guttenbergovitz-light-monochrome.json ~/.kimi-code/themes/
 cp guttenbergovitz-royal-monochrome.json ~/.kimi-code/themes/
@@ -27,7 +28,7 @@ Then in Kimi Code:
 /theme
 ```
 
-Select `Custom: guttenbergovitz`, `Custom: guttenbergovitz-light`, `Custom: guttenbergovitz-royal`, `Custom: guttenbergovitz-como`, or a `Custom: *-monochrome` variant.
+Select `Custom: guttenbergovitz`, `Custom: guttenbergovitz-light`, `Custom: guttenbergovitz-royal`, `Custom: guttenbergovitz-como`, `Custom: guttenbergovitz-como-monochrome`, or a `Custom: *-monochrome` variant.
 
 ## Alternative: tui.toml
 
@@ -39,5 +40,5 @@ theme = "guttenbergovitz"
 
 ## Notes
 
-- All seven themes (dark, light, royal, como, and three monochrome variants) override all built-in color tokens (`primary`, `accent`, text, borders, diffs, `roleUser`, `shellMode`) with colors from [`palette.json`](../palette.json).
+- All eight themes (dark, light, royal, como, como-monochrome, and three monochrome variants) override all built-in color tokens (`primary`, `accent`, text, borders, diffs, `roleUser`, `shellMode`) with colors from [`palette.json`](../palette.json).
 - Editing the active theme file requires `/reload-tui` (or switching themes back and forth) to apply changes.

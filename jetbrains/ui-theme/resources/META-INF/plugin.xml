@@ -9,7 +9,7 @@
     <br/>
     <p><strong>Features:</strong></p>
     <ul>
-      <li>🌙 <strong>Seven variants</strong> — Dark, Light, Royal, Como and their Monochrome siblings, all included</li>
+      <li>🌙 <strong>Eight variants</strong> — Dark, Light, Royal, Como and their Monochrome siblings, all included</li>
       <li>🏝️ <strong>Full Islands Theme support</strong> — native experience on JetBrains 2025.3+ with floating panels, proper border radius, and transparent sidebar borders</li>
       <li>✨ <strong>New UI ready</strong> — complete support for the modern JetBrains UI (2023.3+)</li>
       <li>🎨 <strong>60+ themed components</strong> — tool windows, tabs, menus, dialogs, popups, notifications, welcome screen, search everywhere, and more</li>
@@ -121,6 +121,7 @@
     <themeProvider id="guttenbergovitz-light-ui" path="/themes/Guttenbergovitz-Light.theme.json"/>
     <themeProvider id="guttenbergovitz-royal-ui" path="/themes/Guttenbergovitz-Royal.theme.json"/>
     <themeProvider id="guttenbergovitz-como-ui" path="/themes/Guttenbergovitz-Como.theme.json"/>
+    <themeProvider id="guttenbergovitz-como-monochrome-ui" path="/themes/Guttenbergovitz-Como-Monochrome.theme.json"/>
     <themeProvider id="guttenbergovitz-monochrome-ui" path="/themes/Guttenbergovitz-Monochrome.theme.json"/>
     <themeProvider id="guttenbergovitz-light-monochrome-ui" path="/themes/Guttenbergovitz-Light-Monochrome.theme.json"/>
     <themeProvider id="guttenbergovitz-royal-monochrome-ui" path="/themes/Guttenbergovitz-Royal-Monochrome.theme.json"/>

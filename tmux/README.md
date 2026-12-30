@@ -17,6 +17,9 @@ source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-royal.tmux.conf
 # Or como theme
 source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-como.tmux.conf
 
+# Or como monochrome theme
+source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-como-monochrome.tmux.conf
+
 # Or a monochrome theme
 source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-monochrome.tmux.conf
 source-file /path/to/guttenbergovitz-theme/tmux/guttenbergovitz-light-monochrome.tmux.conf

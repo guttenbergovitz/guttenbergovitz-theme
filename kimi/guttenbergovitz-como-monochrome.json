@@ -1,0 +1,26 @@
+{
+  "name": "guttenbergovitz-como-monochrome",
+  "displayName": "Guttenbergovitz Como Monochrome",
+  "base": "dark",
+  "colors": {
+    "primary": "#96aeb2",
+    "accent": "#a6babe",
+    "text": "#c9d6d8",
+    "textStrong": "#d3e3e7",
+    "textDim": "#8f9698",
+    "textMuted": "#63696b",
+    "border": "#3b3f40",
+    "borderFocus": "#96aeb2",
+    "success": "#a8c5cb",
+    "warning": "#9cbbc2",
+    "error": "#80a0a6",
+    "diffAdded": "#a0b0b4",
+    "diffRemoved": "#83979c",
+    "diffAddedStrong": "#a8c5cb",
+    "diffRemovedStrong": "#80a0a6",
+    "diffGutter": "#8f9698",
+    "diffMeta": "#9fa8aa",
+    "roleUser": "#aec3c8",
+    "shellMode": "#9cb8bd"
+  }
+}

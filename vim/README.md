@@ -89,7 +89,7 @@ colorscheme guttenbergovitz
 
 ### Switching Variants
 
-The theme dynamically branches on Vim's `background` setting (`light` vs `dark`). Royal, Como and Monochrome variants have dedicated colorschemes. You can switch variants dynamically or configure your preferred default variant in your `~/.vimrc`:
+The theme dynamically branches on Vim's `background` setting (`light` vs `dark`). Royal, Como, Como Monochrome and Monochrome variants have dedicated colorschemes. You can switch variants dynamically or configure your preferred default variant in your `~/.vimrc`:
 
 ```vim
 " To use the Dark variant (default)
@@ -105,6 +105,9 @@ colorscheme guttenbergovitz-royal
 
 " To use the Como variant
 colorscheme guttenbergovitz-como
+
+" To use the Como Monochrome variant
+colorscheme guttenbergovitz-como-monochrome
 
 " To use a Monochrome variant
 colorscheme guttenbergovitz-monochrome

@@ -1,6 +1,6 @@
 # Guttenbergovitz for Firefox
 
-Warm, low-contrast static WebExtension themes for Firefox in **Dark**, **Light**, **Royal**, **Como**, and three **Monochrome** variants, generated from [`palette.json`](../palette.json).
+Warm, low-contrast static WebExtension themes for Firefox in **Dark**, **Light**, **Royal**, **Como**, and four **Monochrome** variants, generated from [`palette.json`](../palette.json).
 
 ## Variants
 
@@ -8,6 +8,7 @@ Warm, low-contrast static WebExtension themes for Firefox in **Dark**, **Light**
 - `firefox/light/manifest.json` — **Guttenbergovitz Light** (`guttenbergovitz-light@guttenbergovitz.dev`)
 - `firefox/royal/manifest.json` — **Guttenbergovitz Royal** (`guttenbergovitz-royal@guttenbergovitz.dev`)
 - `firefox/como/manifest.json` — **Guttenbergovitz Como** (`guttenbergovitz-como@guttenbergovitz.dev`)
+- `firefox/como-monochrome/manifest.json` — **Guttenbergovitz Como Monochrome** (`guttenbergovitz-como-monochrome@guttenbergovitz.dev`)
 - `firefox/monochrome/manifest.json` — **Guttenbergovitz Monochrome** (`guttenbergovitz-monochrome@guttenbergovitz.dev`)
 - `firefox/light-monochrome/manifest.json` — **Guttenbergovitz Light Monochrome** (`guttenbergovitz-light-monochrome@guttenbergovitz.dev`)
 - `firefox/royal-monochrome/manifest.json` — **Guttenbergovitz Royal Monochrome** (`guttenbergovitz-royal-monochrome@guttenbergovitz.dev`)
@@ -16,7 +17,7 @@ Warm, low-contrast static WebExtension themes for Firefox in **Dark**, **Light**
 
 1. Open `about:debugging#/runtime/this-firefox` in Firefox.
 2. Click **Load Temporary Add-on...**.
-3. Select `firefox/dark/manifest.json`, `firefox/light/manifest.json`, `firefox/royal/manifest.json`, `firefox/como/manifest.json`, or one of the `monochrome` manifests.
+3. Select `firefox/dark/manifest.json`, `firefox/light/manifest.json`, `firefox/royal/manifest.json`, `firefox/como/manifest.json`, `firefox/como-monochrome/manifest.json`, or one of the `monochrome` manifests.
 
 ## Package for AMO (addons.mozilla.org)
 
@@ -31,6 +32,7 @@ This creates:
 - `firefox/guttenbergovitz-light.xpi`
 - `firefox/guttenbergovitz-royal.xpi`
 - `firefox/guttenbergovitz-como.xpi`
+- `firefox/guttenbergovitz-como-monochrome.xpi`
 - `firefox/guttenbergovitz-monochrome.xpi`
 - `firefox/guttenbergovitz-light-monochrome.xpi`
 - `firefox/guttenbergovitz-royal-monochrome.xpi`

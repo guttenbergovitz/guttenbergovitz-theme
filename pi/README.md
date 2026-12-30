@@ -26,6 +26,7 @@ cp pi/guttenbergovitz.json ~/.pi/agent/themes/
 cp pi/guttenbergovitz-light.json ~/.pi/agent/themes/
 cp pi/guttenbergovitz-royal.json ~/.pi/agent/themes/
 cp pi/guttenbergovitz-como.json ~/.pi/agent/themes/
+cp pi/guttenbergovitz-como-monochrome.json ~/.pi/agent/themes/
 cp pi/guttenbergovitz-monochrome.json ~/.pi/agent/themes/
 cp pi/guttenbergovitz-light-monochrome.json ~/.pi/agent/themes/
 cp pi/guttenbergovitz-royal-monochrome.json ~/.pi/agent/themes/
@@ -35,7 +36,7 @@ cp pi/guttenbergovitz-royal-monochrome.json ~/.pi/agent/themes/
 
 1. Open Pi
 2. Run `/settings`
-3. Select `guttenbergovitz` (dark), `guttenbergovitz-light`, `guttenbergovitz-royal`, `guttenbergovitz-como`, or a `*-monochrome` variant as your theme
+3. Select `guttenbergovitz` (dark), `guttenbergovitz-light`, `guttenbergovitz-royal`, `guttenbergovitz-como`, `guttenbergovitz-como-monochrome`, or a `*-monochrome` variant as your theme
 
 Or set it in `~/.pi/agent/settings.json`:
 
@@ -58,6 +59,9 @@ Purple-toned variant of the dark theme. Background `#32243f`, foreground `#e2d2b
 
 ### Guttenbergovitz Como
 Lake Como-inspired variant of the dark theme. Background `#0e2e34`, foreground `#d6c4a4`.
+
+### Guttenbergovitz Como Monochrome
+Low-saturation teal-gray variant of Como. Background `#0e2e34`, foreground `#c9d6d8`.
 
 ### Guttenbergovitz Monochrome
 Low-saturation tonal variant. Background `#232326`, foreground `#c3c3d0`.
